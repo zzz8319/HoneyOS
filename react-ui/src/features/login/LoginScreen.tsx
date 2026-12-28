@@ -241,9 +241,9 @@ export function LoginScreen({ viewState = 'normal', onSuccess, onForgotPassword,
 
       {/* ── フッター ── */}
       <footer className={styles.footer}>
-        <button type="button" className={styles.footerLink}>利用規約</button>
+        <button type="button" className={styles.footerLink} onClick={() => alert('利用規約は準備中です。')}>利用規約</button>
         <span className={styles.footerSep} aria-hidden>|</span>
-        <button type="button" className={styles.footerLink}>プライバシーポリシー</button>
+        <button type="button" className={styles.footerLink} onClick={() => alert('プライバシーポリシーは準備中です。')}>プライバシーポリシー</button>
       </footer>
     </div>
   )

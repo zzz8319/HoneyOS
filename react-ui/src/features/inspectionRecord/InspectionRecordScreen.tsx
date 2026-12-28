@@ -255,6 +255,7 @@ function StageAccordion({
         </button>
         <button
           className={styles.stageMenuBtn}
+          style={{ visibility: 'hidden' }}
           onClick={e => { e.stopPropagation(); onStageMenu() }}
           aria-label={`${stage.label}のメニュー`}
           type="button"

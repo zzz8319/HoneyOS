@@ -231,7 +231,7 @@ function ScreenHeader({ onBack }: { onBack: () => void }) {
           <div className={styles.headerSubtitle}>解析内容を確認</div>
         </div>
         {/* 三点メニュー: 利用可能な操作が未接続のため表示のみ */}
-        <button className={styles.iconBtn} aria-label="メニュー" disabled>
+        <button style={{ visibility: 'hidden' }} className={styles.iconBtn} aria-label="メニュー" disabled>
           <MoreIcon/>
         </button>
       </div>

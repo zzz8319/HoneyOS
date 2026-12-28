@@ -127,6 +127,7 @@ export function ColonyComparisonScreen({
   }, [viewState, retryKey])
 
   // dropdown open state
+  const [menuOpen, setMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<'date' | 'apiary' | 'status' | 'apiaryFilter' | 'insp' | null>(null)
 
   const rankingRef = useRef<HTMLDivElement>(null)
@@ -177,10 +178,22 @@ export function ColonyComparisonScreen({
       <button
         className={styles.iconBtn}
         aria-label="その他のメニュー"
-        onClick={() => alert('メニュー（未実装）')}
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(o => !o)}
       >
         <IconMore />
       </button>
+      {menuOpen && (
+        <button
+          type="button"
+          style={{ position: 'absolute', top: '100%', right: 8, zIndex: 20, padding: '10px 14px', border: '1px solid var(--color-border)', borderRadius: 8, background: 'var(--color-surface)' }}
+          onClick={() => {
+            setRefDate(DROPDOWN_DATES[0]); setTopApiary(null); setApiaryFilter('all'); setStatusFilter('all'); setMenuOpen(false)
+          }}
+        >
+          条件をリセット
+        </button>
+      )}
     </header>
   )
 

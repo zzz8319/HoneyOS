@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
-import { Search, Map, Plus, ChevronDown } from 'lucide-react'
+import { Search, Map, Plus } from 'lucide-react'
 import { AppHeader, BottomNav, EmptyState, ErrorBanner } from '../../components'
 import type { TabId } from '../../components'
 import { ColonyCard } from './ColonyCard'
@@ -12,10 +12,14 @@ export type ColonyListViewState = 'normal' | 'empty' | 'loading' | 'error' | 'of
 
 type ApiaryTab = 'all' | string  // 'all' または apiaryId
 
-type SortKey = 'inspection'      // 今後拡張可能
+type SortKey = 'inspection' | 'recent' | 'name'
+
+const STATUS_LABELS: Record<string, string> = { good: '良好', warn: '注意', danger: '危険', unknown: '評価前' }
 
 const SORT_LABELS: Record<SortKey, string> = {
   inspection: '最終内検順',
+  recent: '新しい内検順',
+  name: '名前順',
 }
 
 interface ColonySummaryScreenProps {
@@ -25,6 +29,7 @@ interface ColonySummaryScreenProps {
   onNotifClick?: () => void
   onColonyClick?: (colonyId: string) => void
   onAddColony?: () => void
+  onOpenMap?: () => void
 }
 
 function sortByOldestInspection(a: ColonyListItem, b: ColonyListItem) {
@@ -65,10 +70,14 @@ export function ColonySummaryScreen({
   onNotifClick,
   onColonyClick,
   onAddColony,
+  onOpenMap,
 }: ColonySummaryScreenProps) {
   const [apiaryTab, setApiaryTab] = useState<ApiaryTab>('all')
   const [query, setQuery] = useState('')
-  const [sortKey] = useState<SortKey>('inspection')
+  const [sortKey, setSortKey] = useState<SortKey>('inspection')
+  const [statusFilter, setStatusFilter] = useState('')
+  const [ageFilter, setAgeFilter] = useState('')
+  const [openedAt] = useState(() => Date.now())
   const [listData, setListData] = useState<ColonyListData | null>(null)
   const [dataError, setDataError] = useState(false)
 
@@ -115,8 +124,16 @@ export function ColonySummaryScreen({
       const q = query.trim().toLowerCase()
       list = list.filter(c => c.name.toLowerCase().includes(q))
     }
+    if (statusFilter) list = list.filter(c => c.status === statusFilter)
+    if (ageFilter) {
+      // 未内検 (empty date) counts as overdue
+      const limit = openedAt - Number(ageFilter) * 86400000
+      list = list.filter(c => !(Date.parse(c.lastInspectedAt) > limit))
+    }
+    if (sortKey === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name))
+    if (sortKey === 'recent') list = [...list].sort((a, b) => sortByOldestInspection(b, a))
     return list
-  }, [allColonies, apiaryTab, query])
+  }, [allColonies, apiaryTab, query, statusFilter, ageFilter, sortKey, openedAt])
 
   // フィルタ済みを養蜂場ごとにグループ化
   const filteredApiaries = useMemo(() =>
@@ -153,7 +170,7 @@ export function ColonySummaryScreen({
           <div className={styles.titleRow}>
             <h1 className={styles.screenTitle}>蜂群一覧</h1>
             <div className={styles.headerActions}>
-              <button className={styles.iconBtn} aria-label="養蜂場配置・地図">
+              <button className={styles.iconBtn} aria-label="養蜂場配置・地図" onClick={onOpenMap}>
                 <Map size={18} aria-hidden />
               </button>
               <button className={styles.addBtn} aria-label="蜂群を追加" onClick={() => onAddColony?.()}>
@@ -193,17 +210,24 @@ export function ColonySummaryScreen({
           {/* フィルターチップ + 並べ替え */}
           <div className={styles.filterRow}>
             <div className={styles.filterChips}>
-              {(['状態', '巣箱タイプ', '最終内検'] as const).map(label => (
-                <button key={label} className={styles.filterChip} aria-haspopup="listbox">
-                  {label} <ChevronDown size={10} aria-hidden />
-                </button>
-              ))}
+              <select className={styles.filterChip} aria-label="状態" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+                <option value="">状態</option>
+                {Array.from(new globalThis.Map(allColonies.map(c => [c.status, STATUS_LABELS[c.status] ?? c.status]))).map(([v, label]) => (
+                  <option key={v} value={v}>{label}</option>
+                ))}
+              </select>
+              <select className={styles.filterChip} aria-label="最終内検" value={ageFilter} onChange={e => setAgeFilter(e.target.value)}>
+                <option value="">最終内検</option>
+                <option value="7">7日以上前</option>
+                <option value="14">14日以上前</option>
+                <option value="30">30日以上前</option>
+              </select>
             </div>
             <div className={styles.sortLabel}>
               <span className={styles.sortKey}>並べ替え</span>
-              <button className={styles.sortVal}>
-                {SORT_LABELS[sortKey]} <ChevronDown size={10} aria-hidden />
-              </button>
+              <select className={styles.sortVal} aria-label="並べ替え" value={sortKey} onChange={e => setSortKey(e.target.value as SortKey)}>
+                {Object.entries(SORT_LABELS).map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+              </select>
             </div>
           </div>
         </div>
@@ -222,7 +246,7 @@ export function ColonySummaryScreen({
             title="蜂群がまだありません"
             description="最初の蜂群を追加して管理を始めましょう。"
             actionLabel="＋ 蜂群を追加"
-            onAction={() => {}}
+            onAction={onAddColony}
           />
         )}
 

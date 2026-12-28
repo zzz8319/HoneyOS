@@ -23,10 +23,11 @@ interface ColonyTrendScreenProps {
   onInspectionHistory: (colonyId: string) => void
   onColonyComparison?: () => void
   onCreateColony?: () => void
+  onStartInspection?: () => void
 }
 
 export function ColonyTrendScreen({
-  viewState, onTabChange, onColonyDetail, onInspectionHistory, onColonyComparison, onCreateColony,
+  viewState, onTabChange, onColonyDetail, onInspectionHistory, onColonyComparison, onCreateColony, onStartInspection,
 }: ColonyTrendScreenProps) {
 
   // ── Local state ──────────────────────────────────────────────────────────
@@ -145,7 +146,7 @@ export function ColonyTrendScreen({
   if (viewState === 'loading') return <LoadingScreen onTabChange={onTabChange} onColonyComparison={onColonyComparison} />
   if (viewState === 'error' || (viewState === 'normal' && dataError)) return <ErrorScreen onTabChange={onTabChange} onColonyComparison={onColonyComparison} />
   if (viewState === 'offline') return <OfflineScreen  onTabChange={onTabChange} onColonyComparison={onColonyComparison} />
-  if (viewState === 'empty')   return <EmptyTrendScreen onTabChange={onTabChange} onColonyComparison={onColonyComparison} />
+  if (viewState === 'empty')   return <EmptyTrendScreen onStartInspection={onStartInspection} onTabChange={onTabChange} onColonyComparison={onColonyComparison} />
   if (viewState === 'normal' && trendData === null) return <LoadingScreen onTabChange={onTabChange} onColonyComparison={onColonyComparison} />
 
   // ── Normal state ─────────────────────────────────────────────────────────
@@ -220,7 +221,7 @@ export function ColonyTrendScreen({
           ))}
 
           {/* Calendar icon */}
-          <button className={styles.calBtn} aria-label="カレンダーで期間を指定">
+          <button style={{ visibility: 'hidden' }} className={styles.calBtn} aria-label="カレンダーで期間を指定">
             <Calendar size={16} aria-hidden />
           </button>
         </div>
@@ -441,7 +442,7 @@ function ErrorScreen({ onTabChange, onColonyComparison }: { onTabChange: (t: Tab
         <button className={styles.primaryBtn} onClick={() => window.location.reload()}>
           <RefreshCw size={15} aria-hidden /> 再試行
         </button>
-        <button className={styles.subBtn} onClick={() => history.back()}>戻る</button>
+        <button className={styles.subBtn} onClick={() => onTabChange('home')}>戻る</button>
       </main>
       <BottomNav activeTab="analytics" onTabChange={onTabChange} />
     </Shell>
@@ -462,7 +463,7 @@ function OfflineScreen({ onTabChange, onColonyComparison }: { onTabChange: (t: T
           <>
             <h2 className={styles.stateTitle}>保存済みのトレンドがありません</h2>
             <p className={styles.stateDesc}>オンライン時に蜂群トレンドを表示しておくと、オフラインでも確認できます。</p>
-            <button className={styles.subBtn} onClick={() => history.back()}>戻る</button>
+            <button className={styles.subBtn} onClick={() => onTabChange('home')}>戻る</button>
           </>
         )}
       </main>
@@ -471,14 +472,14 @@ function OfflineScreen({ onTabChange, onColonyComparison }: { onTabChange: (t: T
   )
 }
 
-function EmptyTrendScreen({ onTabChange, onColonyComparison }: { onTabChange: (t: TabId) => void; onColonyComparison?: () => void }) {
+function EmptyTrendScreen({ onTabChange, onColonyComparison, onStartInspection }: { onTabChange: (t: TabId) => void; onColonyComparison?: () => void; onStartInspection?: () => void }) {
   return (
     <Shell>
       <TrendHeader onColonyComparison={onColonyComparison} />
       <main className={styles.stateMain}>
         <h2 className={styles.stateTitle}>トレンドデータがありません</h2>
         <p className={styles.stateDesc}>比較できる蜂群の記録がありません。</p>
-        <button className={styles.primaryBtn}>内検記録を追加</button>
+        <button className={styles.primaryBtn} onClick={onStartInspection}>内検記録を追加</button>
       </main>
       <BottomNav activeTab="analytics" onTabChange={onTabChange} />
     </Shell>
