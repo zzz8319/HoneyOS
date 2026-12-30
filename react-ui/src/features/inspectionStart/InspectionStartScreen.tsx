@@ -1,10 +1,10 @@
 import { useState, useMemo, useEffect } from 'react'
 import {
-  X, Calendar, Sun, ChevronRight,
-  Search, SlidersHorizontal,
+  X, Calendar, Sun,
+  Search,
 } from 'lucide-react'
 import {
-  APIARIES, SORT_OPTIONS, sortColonies,
+  SORT_OPTIONS, sortColonies,
   type SelectableColony, type SortMode,
 } from './mockData'
 import styles from './InspectionStartScreen.module.css'
@@ -23,7 +23,7 @@ interface Props {
     statusLabel: string
     inspDate: string
     weather: string
-    temperature: number
+    temperature: number | null
     previousMode?: 'frame' | 'ratio'
   }) => void
 }
@@ -176,6 +176,12 @@ function Legend() {
   )
 }
 
+function todayIso() {
+  const d = new Date()
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
 export function InspectionStartScreen({
   viewState = 'normal',
   initialColonyId,
@@ -274,9 +280,16 @@ export function InspectionStartScreen({
 
   const colonies = useMemo(() => dbColonies ?? [], [dbColonies])
 
-  const inspDate    = '2026年9月8日（火）'
-  const weather     = '晴れ'
-  const temperature = 28
+  const [inspDate, setInspDate] = useState(todayIso)
+  const [weather, setWeather]   = useState('晴れ')
+  const [temperatureText, setTemperatureText] = useState('')
+  const temperature = temperatureText === '' ? null : Number(temperatureText)
+
+  const apiaryTabs = useMemo(() => [
+    { key: 'all', label: '全て' },
+    ...Array.from(new Map(colonies.map(c => [c.apiaryKey, c.apiaryName.replace(/養蜂場$/, '')])))
+      .map(([key, label]) => ({ key, label })),
+  ], [colonies])
 
   const filtered = useMemo(() => {
     let list = sortColonies(colonies, sortMode)
@@ -327,7 +340,7 @@ export function InspectionStartScreen({
 
         {/* 養蜂場タブ */}
         <div className={styles.apiaryTabs} role="tablist">
-          {APIARIES.map(a => (
+          {apiaryTabs.map(a => (
             <button
               key={a.key}
               role="tab"
@@ -352,9 +365,6 @@ export function InspectionStartScreen({
               onChange={e => setSearchQuery(e.target.value)}
             />
           </div>
-          <button className={styles.filterBtn} aria-label="フィルター">
-            <SlidersHorizontal size={18} aria-hidden />
-          </button>
         </div>
         <div className={styles.sortRow}>
           <span className={styles.sortLabel}>並び替え</span>
@@ -383,7 +393,7 @@ export function InspectionStartScreen({
         {isError && (
           <div className={styles.errorSection}>
             <span className={styles.errorMsg}>データの取得に失敗しました。</span>
-            <button className={styles.retryBtn}>再試行</button>
+            <button className={styles.retryBtn} onClick={() => window.location.reload()}>再試行</button>
           </div>
         )}
 
@@ -431,19 +441,28 @@ export function InspectionStartScreen({
         {/* 内検準備情報（loading / error以外は常時表示） */}
         {!isLoading && !isError && (
           <div className={styles.prepSection}>
-            <button className={styles.prepRow}>
+            <label className={styles.prepRow}>
               <Calendar size={18} className={styles.prepIcon} aria-hidden />
               <span className={styles.prepKey}>内検日</span>
-              <span className={styles.prepVal}>{inspDate}</span>
-              <ChevronRight size={16} className={styles.prepChevron} aria-hidden />
-            </button>
+              <span className={styles.prepVal}>
+                <input type="date" value={inspDate} onChange={e => setInspDate(e.target.value || todayIso())} />
+              </span>
+            </label>
             <div className={styles.prepDivider} />
-            <button className={styles.prepRow}>
+            <div className={styles.prepRow}>
               <Sun size={18} className={styles.prepIcon} aria-hidden />
               <span className={styles.prepKey}>天気</span>
-              <span className={styles.prepVal}>{weather} {temperature}℃（自動取得）</span>
-              <ChevronRight size={16} className={styles.prepChevron} aria-hidden />
-            </button>
+              <span className={styles.prepVal}>
+                <select value={weather} onChange={e => setWeather(e.target.value)} aria-label="天気">
+                  {['晴れ', '曇り', '雨', '雪'].map(w => <option key={w}>{w}</option>)}
+                </select>{' '}
+                <input
+                  type="number" inputMode="numeric" placeholder="気温" aria-label="気温（℃）"
+                  style={{ width: '4.5em' }}
+                  value={temperatureText} onChange={e => setTemperatureText(e.target.value)}
+                />℃
+              </span>
+            </div>
           </div>
         )}
 

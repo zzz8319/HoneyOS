@@ -714,7 +714,7 @@ export function SettingsScreen({
         <div className={styles.errorBody} role="alert">
           <p className={styles.errorTitle}>設定を取得できませんでした</p>
           <p className={styles.errorText}>ネットワーク接続を確認してから再度お試しください。</p>
-          <button className={styles.retryBtn}>再試行</button>
+          <button className={styles.retryBtn} onClick={() => window.location.reload()}>再試行</button>
         </div>
         <BottomNav activeTab={activeTab} onTabChange={onTabChange} />
       </div>
@@ -747,7 +747,7 @@ export function SettingsScreen({
         <div className={styles.syncErrorBanner} role="alert">
           <p className={styles.syncBannerTitle}>設定を同期できませんでした</p>
           <p className={styles.syncBannerDesc}>変更内容はこの端末に保存されています。通信状況を確認して再試行してください。</p>
-          <button className={styles.syncBannerRetryBtn}>再試行</button>
+          <button className={styles.syncBannerRetryBtn} onClick={() => window.location.reload()}>再試行</button>
         </div>
       )}
 
@@ -1041,7 +1041,7 @@ export function SettingsScreen({
                   : `同期に失敗しました（未送信 ${dataStatus.unsyncedCount} 件）`}
               </span>
               {!isOffline && (
-                <button className={styles.syncRetryBtn}>
+                <button className={styles.syncRetryBtn} onClick={() => window.location.reload()}>
                   {viewState === 'sync-error' ? '再試行' : '今すぐ同期'}
                 </button>
               )}

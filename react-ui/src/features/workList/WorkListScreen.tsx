@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import {
   Search,
-  MoreVertical,
   Calendar,
   List,
   ChevronDown,
@@ -17,7 +16,7 @@ import {
 import { BottomNav } from '../../components'
 import type { TabId } from '../../components'
 import type { WorkListViewState, WorkTask, TaskIconType } from './types'
-import { mapTask } from './taskMapper'
+import { mapTask, toTaskStatus } from './taskMapper'
 import styles from './WorkListScreen.module.css'
 
 interface Props {
@@ -29,16 +28,18 @@ interface Props {
 
 const WEEK_DAYS = ['月', '火', '水', '木', '金', '土', '日']
 
-// 2026-09-08..14 — initial selected = 8 (月)
-const WEEK_STRIP = [
-  { day: 8,  dayName: '月', dots: ['#DC2626'] },
-  { day: 9,  dayName: '火', dots: [] as string[] },
-  { day: 10, dayName: '水', dots: ['#16A34A'] },
-  { day: 11, dayName: '木', dots: ['#16A34A'] },
-  { day: 12, dayName: '金', dots: [] as string[] },
-  { day: 13, dayName: '土', dots: [] as string[] },
-  { day: 14, dayName: '日', dots: ['#DC2626', '#D97706'] },
-]
+function toIso(d: Date) {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+function addDays(d: Date, n: number) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+}
+
+const DOT_COLORS: Partial<Record<WorkTask['status'], string>> = {
+  overdue: '#DC2626', today: '#D97706', tomorrow: '#16A34A', upcoming: '#16A34A',
+}
 
 // ── Category icons (inline SVG, no emoji) ──────────────────────
 
@@ -99,12 +100,14 @@ function CategoryIcon({ iconType }: { iconType: TaskIconType }) {
   }
 }
 
-function DeadlineTag({ status }: { status: WorkTask['status'] }) {
+function DeadlineTag({ status, dueDate }: { status: WorkTask['status']; dueDate: string }) {
+  const today = new Date(); today.setHours(0, 0, 0, 0)
+  const days = Math.round((new Date(dueDate).setHours(0, 0, 0, 0) - today.getTime()) / 86400000)
   switch (status) {
-    case 'overdue':   return <span className={`${styles.deadlineTag} ${styles.deadlineOverdue}`}>期限切れ1日</span>
+    case 'overdue':   return <span className={`${styles.deadlineTag} ${styles.deadlineOverdue}`}>期限切れ{-days}日</span>
     case 'today':     return <span className={`${styles.deadlineTag} ${styles.deadlineToday}`}>今日</span>
     case 'tomorrow':  return <span className={`${styles.deadlineTag} ${styles.deadlineTomorrow}`}>明日</span>
-    case 'upcoming':  return <span className={`${styles.deadlineTag} ${styles.deadlineUpcoming}`}>3日後</span>
+    case 'upcoming':  return Number.isNaN(days) ? null : <span className={`${styles.deadlineTag} ${styles.deadlineUpcoming}`}>{days}日後</span>
     default:          return null
   }
 }
@@ -156,18 +159,22 @@ function TaskRow({
           {task.note && <span className={styles.rowNote}>{task.note}</span>}
         </div>
       </div>
-      <DeadlineTag status={task.status} />
-      <ChevronRight size={16} className={styles.rowChevron} />
+      <DeadlineTag status={task.status} dueDate={task.dueDate} />
     </div>
   )
 }
 
-function CalendarGrid({ selectedDay, onSelectDay }: { selectedDay: number; onSelectDay: (d: number) => void }) {
-  const startOffset = 1 // September 2026 starts on Tuesday (Mon-first)
-  const daysInMonth = 30
-  const cells: (number | null)[] = [
+function CalendarGrid({ month, selectedDate, taskDates, onSelect }: {
+  month: Date
+  selectedDate: string | null
+  taskDates: Set<string>
+  onSelect: (iso: string) => void
+}) {
+  const startOffset = (month.getDay() + 6) % 7 // Monday-first
+  const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
+  const cells: (string | null)[] = [
     ...Array(startOffset).fill(null),
-    ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
+    ...Array.from({ length: daysInMonth }, (_, i) => toIso(addDays(month, i))),
   ]
   while (cells.length % 7 !== 0) cells.push(null)
 
@@ -177,14 +184,15 @@ function CalendarGrid({ selectedDay, onSelectDay }: { selectedDay: number; onSel
         {WEEK_DAYS.map(d => <div key={d} className={styles.calendarWeekDay}>{d}</div>)}
       </div>
       <div className={styles.calendarDays}>
-        {cells.map((day, i) => (
+        {cells.map((iso, i) => (
           <button
             key={i}
-            className={`${styles.calendarDay} ${day === selectedDay ? styles.calendarDayActive : ''} ${day === null ? styles.calendarDayOtherMonth : ''}`}
-            onClick={() => day && onSelectDay(day)}
+            className={`${styles.calendarDay} ${iso !== null && iso === selectedDate ? styles.calendarDayActive : ''} ${iso === null ? styles.calendarDayOtherMonth : ''}`}
+            onClick={() => iso && onSelect(iso)}
+            disabled={iso === null}
           >
-            {day ?? ''}
-            {(day === 7 || day === 14) && <span className={styles.calendarDayDot} />}
+            {iso ? Number(iso.slice(8)) : ''}
+            {iso !== null && taskDates.has(iso) && <span className={styles.calendarDayDot} />}
           </button>
         ))}
       </div>
@@ -192,17 +200,16 @@ function CalendarGrid({ selectedDay, onSelectDay }: { selectedDay: number; onSel
   )
 }
 
-function Header() {
+function Header({ onSearch }: { onSearch?: () => void }) {
   return (
     <div className={styles.header}>
       <div className={styles.headerRow}>
         <span className={styles.headerTitle}>作業</span>
-        <button className={styles.iconBtn} aria-label="検索">
-          <Search size={20} />
-        </button>
-        <button className={styles.iconBtn} aria-label="メニュー">
-          <MoreVertical size={20} />
-        </button>
+        {onSearch && (
+          <button className={styles.iconBtn} aria-label="検索" onClick={onSearch}>
+            <Search size={20} />
+          </button>
+        )}
       </div>
     </div>
   )
@@ -211,12 +218,22 @@ function Header() {
 export function WorkListScreen({ viewState, onTabChange, onAddTask }: Props) {
   const isCalendarInit = viewState === 'calendar-view'
   const [view, setView] = useState<'list' | 'calendar'>(isCalendarInit ? 'calendar' : 'list')
-  const [selectedDay, setSelectedDay] = useState(isCalendarInit ? 14 : 8)
+  const [selectedDate, setSelectedDate] = useState<string | null>(null)
+  const [weekStart, setWeekStart] = useState(() => {
+    const now = new Date()
+    return addDays(now, -((now.getDay() + 6) % 7))
+  })
+  const [calendarMonth, setCalendarMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1))
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [statusFilter, setStatusFilter] = useState(viewState === 'overdue-filtered' ? 'overdue' : 'open')
+  const [tagFilter, setTagFilter] = useState('')
+  const [sortBy, setSortBy] = useState<'due' | 'title'>('due')
   const [completedOpen, setCompletedOpen] = useState(viewState === 'completed-expanded')
   const [updatingId, setUpdatingId] = useState<string | null>(
     viewState === 'updating-completion' ? 'task-2' : null,
   )
-  const [completedIds, setCompletedIds] = useState<Set<string>>(new Set())
+  const [overrides, setOverrides] = useState<Map<string, boolean>>(new Map())
   const [dbTasks, setDbTasks] = useState<WorkTask[] | null>(null)
 
   useEffect(() => {
@@ -236,12 +253,11 @@ export function WorkListScreen({ viewState, onTabChange, onAddTask }: Props) {
     setUpdatingId(id)
     try {
       const db = window.HoneyDB
-      if (db?.completeTask) await db.completeTask(id)
-      setCompletedIds(prev => {
-        const next = new Set(prev)
-        if (next.has(id)) next.delete(id); else next.add(id)
-        return next
-      })
+      const raw = dbTasks?.find(t => t.id === id)
+      const done = overrides.get(id) ?? raw?.status === 'completed'
+      if (done) await db?.updateTask?.(id, { isCompleted: false, completedAt: null })
+      else await db?.completeTask?.(id)
+      setOverrides(prev => new Map(prev).set(id, !done))
     } catch {
       // keep current state on failure
     } finally {
@@ -273,7 +289,7 @@ export function WorkListScreen({ viewState, onTabChange, onAddTask }: Props) {
           <AlertCircle size={40} className={styles.stateIcon} />
           <p className={styles.stateTitle}>読み込みに失敗しました</p>
           <p className={styles.stateDesc}>ネットワーク接続を確認してから再試行してください。</p>
-          <button className={styles.retryBtn}>再試行</button>
+          <button className={styles.retryBtn} onClick={() => window.location.reload()}>再試行</button>
         </div>
         <BottomNav activeTab="work" onTabChange={onTabChange ?? noop} />
       </div>
@@ -313,31 +329,56 @@ export function WorkListScreen({ viewState, onTabChange, onAddTask }: Props) {
   }
 
   // ── Normal / filtered states ────────────────────────────────
-  const tasks = (dbTasks ?? []).map(t =>
-    completedIds.has(t.id) ? { ...t, status: 'completed' as const } : t,
-  )
+  const tasks = (dbTasks ?? []).map(t => {
+    const done = overrides.get(t.id)
+    if (done === undefined) return t
+    return { ...t, status: toTaskStatus(t.dueDate || undefined, done) }
+  })
 
   const overdueCount = tasks.filter(t => t.status === 'overdue').length
-  const isOverdueFilter = viewState === 'overdue-filtered'
+  const isOverdueFilter = statusFilter === 'overdue'
   const isOffline = viewState === 'offline'
 
-  const todayTasks = isOverdueFilter
-    ? tasks.filter(t => t.status === 'overdue')
-    : tasks.filter(t => t.status === 'overdue' || t.status === 'today')
+  const q = query.trim().toLowerCase()
+  const visible = tasks
+    .filter(t => !tagFilter || t.tag === tagFilter)
+    .filter(t => !q || `${t.title} ${t.tag} ${t.note ?? ''}`.toLowerCase().includes(q))
+    .filter(t => !selectedDate || t.dueDate.slice(0, 10) === selectedDate)
+    .sort((a, b) => sortBy === 'title' ? a.title.localeCompare(b.title) : a.dueDate.localeCompare(b.dueDate))
 
-  const weekTasks = isOverdueFilter
+  // A picked date shows everything due that day in one list
+  const todayTasks = visible.filter(t => t.status !== 'completed' && (
+    selectedDate ? true
+      : isOverdueFilter ? t.status === 'overdue'
+      : t.status === 'overdue' || t.status === 'today'
+  ))
+
+  const weekTasks = selectedDate || statusFilter !== 'open'
     ? []
-    : tasks.filter(t => t.status === 'tomorrow' || t.status === 'upcoming')
+    : visible.filter(t => t.status === 'tomorrow' || t.status === 'upcoming')
 
-  const completedTasks = tasks.filter(t => t.status === 'completed')
+  const completedTasks = visible.filter(t => t.status === 'completed')
 
-  const todaySectionLabel = isOverdueFilter
-    ? `期限切れ（${todayTasks.length}件）`
-    : `今日（${todayTasks.length}件）`
+  const taskDates = new Set(tasks.filter(t => t.status !== 'completed').map(t => t.dueDate.slice(0, 10)))
+  const tags = Array.from(new Set(tasks.map(t => t.tag).filter(Boolean)))
+  const weekDates = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
+  const toggleDate = (iso: string) => setSelectedDate(prev => (prev === iso ? null : iso))
+
+  const sectionName = selectedDate
+    ? `${Number(selectedDate.slice(5, 7))}月${Number(selectedDate.slice(8))}日`
+    : isOverdueFilter ? '期限切れ' : '今日'
+  const todaySectionLabel = `${sectionName}（${todayTasks.length}件）`
 
   return (
     <div className={styles.screen}>
-      <Header />
+      <Header onSearch={() => { setSearchOpen(o => !o); setQuery('') }} />
+      {searchOpen && (
+        <input
+          type="search" autoFocus aria-label="作業を検索" placeholder="作業名・蜂群・メモを検索"
+          value={query} onChange={e => setQuery(e.target.value)}
+          style={{ margin: '8px 16px', padding: '8px 12px', font: 'inherit' }}
+        />
+      )}
 
       {/* Segment control */}
       <div className={styles.segmentRow}>
@@ -370,47 +411,64 @@ export function WorkListScreen({ viewState, onTabChange, onAddTask }: Props) {
 
       {/* Calendar tab */}
       {view === 'calendar' ? (
-        <CalendarGrid selectedDay={selectedDay} onSelectDay={setSelectedDay} />
+        <>
+          <div className={styles.calendarSection}>
+          <div className={styles.monthRow}>
+            <button className={styles.monthNavBtn} aria-label="前の月" onClick={() => setCalendarMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))}><ChevronLeft size={16} /></button>
+            <span className={styles.monthLabel}>{calendarMonth.getFullYear()}年{calendarMonth.getMonth() + 1}月</span>
+            <button className={styles.monthNavBtn} aria-label="次の月" onClick={() => setCalendarMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}><ChevronRight size={16} /></button>
+          </div>
+          </div>
+          <CalendarGrid month={calendarMonth} selectedDate={selectedDate} taskDates={taskDates} onSelect={toggleDate} />
+        </>
       ) : (
         <>
           {/* Month header + date strip */}
           <div className={styles.calendarSection}>
             <div className={styles.monthRow}>
-              <button className={styles.monthNavBtn}><ChevronLeft size={16} /></button>
-              <span className={styles.monthLabel}>2026年9月</span>
+              <button className={styles.monthNavBtn} aria-label="前の週" onClick={() => setWeekStart(d => addDays(d, -7))}><ChevronLeft size={16} /></button>
+              <span className={styles.monthLabel}>{weekStart.getFullYear()}年{weekStart.getMonth() + 1}月</span>
               <Calendar size={15} color="var(--color-text-secondary, #66707A)" />
-              <button className={styles.monthNavBtn}><ChevronRight size={16} /></button>
+              <button className={styles.monthNavBtn} aria-label="次の週" onClick={() => setWeekStart(d => addDays(d, 7))}><ChevronRight size={16} /></button>
             </div>
             <div className={styles.dateStrip}>
-              {WEEK_STRIP.map((d) => (
-                <button
-                  key={d.day}
-                  className={`${styles.dateCell} ${d.day === selectedDay ? styles.dateCellActive : ''}`}
-                  onClick={() => setSelectedDay(d.day)}
-                >
-                  <span className={styles.dateDayName}>{d.dayName}</span>
-                  <span className={styles.dateNum}>{d.day}</span>
-                  <div className={styles.dateDots}>
-                    {d.dots.map((color, j) => (
-                      <span key={j} className={styles.dateDot} style={{ background: color }} />
-                    ))}
-                  </div>
-                </button>
-              ))}
+              {weekDates.map((d, i) => {
+                const iso = toIso(d)
+                const active = selectedDate ? iso === selectedDate : iso === toIso(new Date())
+                return (
+                  <button
+                    key={iso}
+                    className={`${styles.dateCell} ${active ? styles.dateCellActive : ''}`}
+                    aria-pressed={iso === selectedDate}
+                    onClick={() => toggleDate(iso)}
+                  >
+                    <span className={styles.dateDayName}>{WEEK_DAYS[i]}</span>
+                    <span className={styles.dateNum}>{d.getDate()}</span>
+                    <div className={styles.dateDots}>
+                      {tasks.filter(t => t.status !== 'completed' && t.dueDate.slice(0, 10) === iso).slice(0, 3).map(t => (
+                        <span key={t.id} className={styles.dateDot} style={{ background: DOT_COLORS[t.status] }} />
+                      ))}
+                    </div>
+                  </button>
+                )
+              })}
             </div>
           </div>
 
           {/* Filter chips */}
           <div className={styles.filterRow}>
-            <button className={`${styles.filterChip} ${isOverdueFilter ? styles.filterChipActive : ''}`}>
-              {isOverdueFilter ? '期限切れ' : '未完了'} <ChevronDown size={12} />
-            </button>
-            <button className={styles.filterChip}>
-              全養蜂場 <ChevronDown size={12} />
-            </button>
-            <button className={styles.filterChip}>
-              期限順 <ChevronDown size={12} />
-            </button>
+            <select className={`${styles.filterChip} ${isOverdueFilter ? styles.filterChipActive : ''}`} aria-label="状態" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+              <option value="open">未完了</option>
+              <option value="overdue">期限切れ</option>
+            </select>
+            <select className={styles.filterChip} aria-label="対象" value={tagFilter} onChange={e => setTagFilter(e.target.value)}>
+              <option value="">すべての対象</option>
+              {tags.map(t => <option key={t} value={t}>{t}</option>)}
+            </select>
+            <select className={styles.filterChip} aria-label="並び順" value={sortBy} onChange={e => setSortBy(e.target.value as 'due' | 'title')}>
+              <option value="due">期限順</option>
+              <option value="title">名前順</option>
+            </select>
           </div>
         </>
       )}
@@ -419,11 +477,14 @@ export function WorkListScreen({ viewState, onTabChange, onAddTask }: Props) {
       <div className={styles.content}>
         {/* Overdue banner */}
         {!isOverdueFilter && overdueCount > 0 && (
-          <div className={styles.overdueBanner}>
+          <button
+            type="button" className={styles.overdueBanner} style={{ width: 'calc(100% - 24px)', font: 'inherit' }}
+            onClick={() => { setSelectedDate(null); setStatusFilter('overdue') }}
+          >
             <AlertTriangle size={16} className={styles.overdueIcon} />
             <span className={styles.overdueText}>期限切れ {overdueCount}件</span>
             <ChevronRight size={16} className={styles.overdueChevron} />
-          </div>
+          </button>
         )}
 
         {/* Today / overdue section */}

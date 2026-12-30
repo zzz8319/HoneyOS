@@ -69,7 +69,7 @@ function StageSection({ stage, frameOffset, selectedFrameIndex, onFrameSelect }:
           <span className={styles.stageIndicator} aria-hidden />
           <span className={styles.stageName}>{stage.label}{'　'}{stage.frameCount}枠</span>
         </div>
-        <button className={styles.stageMenuBtn} type="button" aria-label={`${stage.label}のメニュー`} disabled>
+        <button style={{ visibility: 'hidden' }} className={styles.stageMenuBtn} type="button" aria-label={`${stage.label}のメニュー`} disabled>
           <MoreVertical size={16} aria-hidden />
         </button>
       </div>
@@ -241,7 +241,7 @@ export function FrameViewerScreen({
           <ArrowLeft size={20} aria-hidden />
         </button>
         <h1 className={styles.headerTitle}>{record.colonyLabel} 枠ビューア</h1>
-        <button className={styles.menuBtn} type="button" aria-label="メニュー" disabled>
+        <button style={{ visibility: 'hidden' }} className={styles.menuBtn} type="button" aria-label="メニュー" disabled>
           <MoreVertical size={20} aria-hidden />
         </button>
       </header>
@@ -343,7 +343,7 @@ export function FrameViewerScreen({
             <span className={styles.stateIcon}>⚠️</span>
             <h2 className={styles.stateTitle}>記録を取得できませんでした</h2>
             <p className={styles.stateDesc}>ネットワークエラーが発生しました。</p>
-            <button className={styles.retryBtn} type="button" onClick={() => {}}>再試行</button>
+            <button className={styles.retryBtn} type="button" onClick={() => window.location.reload()}>再試行</button>
           </div>
         )}
 

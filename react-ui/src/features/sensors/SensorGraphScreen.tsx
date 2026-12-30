@@ -223,7 +223,7 @@ export function SensorGraphScreen({
           <h1 className={styles.title}>{cfg.label}</h1>
           <p className={styles.subtitle}>{colony.name} センサー</p>
         </div>
-        <button className={styles.moreBtn} aria-label="メニュー" disabled>
+        <button style={{ visibility: 'hidden' }} className={styles.moreBtn} aria-label="メニュー" disabled>
           <MoreVertical size={20} aria-hidden />
         </button>
       </header>

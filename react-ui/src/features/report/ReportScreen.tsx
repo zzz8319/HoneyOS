@@ -275,7 +275,7 @@ function ReportHeader() {
   return (
     <header className={styles.header}>
       <h1 className={styles.headerTitle}>レポート</h1>
-      <button className={styles.headerBtn} aria-label="メニュー">
+      <button style={{ visibility: 'hidden' }} className={styles.headerBtn} aria-label="メニュー">
         <IconMore/>
       </button>
     </header>
@@ -288,6 +288,7 @@ export interface ReportScreenProps {
   viewState?: ReportViewState
   onBack?: () => void
   onViewHistory?: () => void
+  onAddRecord?: () => void
   onTabChange?: (tab: import('../../components').TabId) => void
 }
 
@@ -297,6 +298,7 @@ export function ReportScreen({
   viewState = 'normal',
   onBack,
   onViewHistory,
+  onAddRecord,
   onTabChange,
 }: ReportScreenProps) {
   const noop = () => {}
@@ -432,7 +434,7 @@ export function ReportScreen({
           <p className={styles.stateTitle}>レポートを取得できませんでした</p>
           <p className={styles.stateText}>ネットワーク接続を確認してから再度お試しください。</p>
           <div className={styles.stateActions}>
-            <button className={styles.primaryBtn}>再試行</button>
+            <button className={styles.primaryBtn} onClick={() => window.location.reload()}>再試行</button>
             <button className={styles.outlineBtn} onClick={onBack}>戻る</button>
           </div>
         </div>
@@ -469,7 +471,7 @@ export function ReportScreen({
           <p className={styles.stateTitle}>レポートデータがありません</p>
           <p className={styles.stateText}>選択した期間の作業記録がありません。</p>
           <div className={styles.stateActions}>
-            <button className={styles.primaryBtn}>作業記録を追加</button>
+            <button className={styles.primaryBtn} onClick={onAddRecord}>作業記録を追加</button>
           </div>
         </div>
         <div className={styles.navSpacer}/>

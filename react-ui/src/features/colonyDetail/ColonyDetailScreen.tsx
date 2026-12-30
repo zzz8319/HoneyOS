@@ -236,7 +236,7 @@ export function ColonyDetailScreen({
           )}
 
           <button className={styles.betaNote}
-            onClick={() => alert('簡易指標β 算出方法の説明（未実装）')}>
+            onClick={() => alert('直近の内検の枠平均から「蜂量×0.6＋育児量×0.4」で計算しています。季節による補正はありません。')}>
             簡易指標β・季節補正なし — 算出方法を確認 ›
           </button>
         </section>
@@ -248,7 +248,7 @@ export function ColonyDetailScreen({
           <div className={styles.errorSection}>
             <span className={styles.errorMsg}>センサー情報の取得に失敗しました。</span>
             <button className={styles.retryBtn}
-              onClick={() => alert('再試行（未実装）')}>再試行</button>
+              onClick={() => window.location.reload()}>再試行</button>
           </div>
         ) : colony ? (
           <SensorSummary

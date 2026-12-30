@@ -126,7 +126,7 @@ function ScreenHeader({ onBack, subtitle }: { onBack: () => void; subtitle: stri
           <div className={styles.headerSubtitle}>{subtitle}</div>
         </div>
         {/* 三点メニュー: 利用可能な操作が未接続のため表示のみ */}
-        <button className={styles.moreBtn} aria-label="メニュー" disabled>
+        <button style={{ visibility: 'hidden' }} className={styles.moreBtn} aria-label="メニュー" disabled>
           <MoreIcon/>
         </button>
       </div>
@@ -494,7 +494,7 @@ export function CameraImagesScreen({ viewState, onBack, onAnalyze }: Props) {
             <div className={styles.headerSubtitle}>{data.colonyLabel}・{data.apiaryName}</div>
           </div>
           {/* 三点メニュー: 利用可能な操作が未接続のため表示のみ */}
-          <button className={styles.moreBtn} aria-label="メニュー" disabled>
+          <button style={{ visibility: 'hidden' }} className={styles.moreBtn} aria-label="メニュー" disabled>
             <MoreIcon/>
           </button>
         </div>

@@ -110,10 +110,10 @@ export default function App() {
   )
   const [previousInspectionMode, setPreviousInspectionMode] = useState<'frame' | 'ratio' | undefined>(undefined)
   const [inspectionSession, setInspectionSession] = useState<InspectionSession | null>(null)
-  const [inspectionTemperature, setInspectionTemperature] = useState<number>(0)
+  const [inspectionTemperature, setInspectionTemperature] = useState<number | null>(null)
   const [completedInspData, setCompletedInspData] = useState<InspectionCompleteData | null>(null)
   const [addStageRecord, setAddStageRecord] = useState<InspectionRecord | null>(null)
-  const [previousScreen, setPreviousScreen] = useState<Screen>('home')
+  const [history, setHistory] = useState<Screen[]>([])
   const [newApiaryId, setNewApiaryId] = useState<string | null>(null)
   const [authState, setAuthState] = useState<AuthState>(() =>
     resolveInitialAuthState(import.meta.env.DEV),
@@ -137,8 +137,26 @@ export default function App() {
   const [onboardingRetryCount, setOnboardingRetryCount] = useState(0)
 
   function navigateTo(next: Screen) {
-    setPreviousScreen(screen)
+    setHistory(h => [...h, screen])
     setScreen(next)
+  }
+
+  function goBack() {
+    setScreen(history[history.length - 1] ?? 'home')
+    setHistory(history.slice(0, -1))
+  }
+
+  // These two values are set by app actions and must not leak into other screens
+  function clearTransientState() {
+    setViewState(v => (v === 'normal-manual' || v === 'save-error' ? 'normal' : v))
+  }
+
+  // Tabs live on the root screen, so switching tabs must also leave any sub screen
+  function goTab(tab: TabId) {
+    setActiveTab(tab)
+    setHistory([])
+    setScreen('home')
+    clearTransientState()
   }
 
   async function handleOnboardingComplete() {
@@ -437,12 +455,12 @@ export default function App() {
         <SensorGraphScreen
           viewState={sensorGraphState}
           colony={sensorGraphColony ?? undefined}
-          onBack={() => setScreen(previousScreen)}
+          onBack={goBack}
         />
       ) : screen === 'sensor-detail' ? (
         <SensorDetailScreen
           viewState={sensorState}
-          onBack={() => setScreen(previousScreen)}
+          onBack={goBack}
           onNavigateToGraph={(payload) => {
             setSensorGraphColony({ id: payload.colonyId, name: '', apiaryName: '' })
             navigateTo('sensor-graph')
@@ -451,7 +469,7 @@ export default function App() {
       ) : screen === 'notification-center' ? (
         <NotificationCenterScreen
           viewState={notifState}
-          onBack={() => setScreen(previousScreen)}
+          onBack={goBack}
           onNavigate={handleNotifNavigate}
         />
       ) : screen === 'onboarding-3' ? (
@@ -494,7 +512,7 @@ export default function App() {
       ) : screen === 'password-reset' ? (
         <PasswordResetScreen
           viewState={passwordResetState}
-          onBack={() => setScreen(previousScreen)}
+          onBack={goBack}
           onSuccess={() => setScreen('home')}
           recoveryMode={recoveryMode}
           onRecoveryComplete={() => {
@@ -515,18 +533,18 @@ export default function App() {
       ) : screen === 'apiary-create' ? (
         <ApiaryCreateScreen
           viewState={apiaryCreateState}
-          onBack={() => setScreen(previousScreen)}
+          onBack={goBack}
           onSuccess={(apiary) => {
-            if (previousScreen === 'colony-create' && apiary.id) {
+            if (history[history.length - 1] === 'colony-create' && apiary.id) {
               setNewApiaryId(String(apiary.id))
             }
-            setScreen(previousScreen)
+            goBack()
           }}
         />
       ) : screen === 'colony-create' ? (
         <ColonyCreateScreen
           viewState={createState}
-          onBack={() => setScreen(previousScreen)}
+          onBack={goBack}
           onSuccess={(id) => { setSelectedColonyId(id); setScreen('colony-detail') }}
           onAddApiary={() => navigateTo('apiary-create')}
           newApiaryId={newApiaryId}
@@ -536,52 +554,54 @@ export default function App() {
         <ColonyComparisonScreen
           viewState={compState}
           activeTab={activeTab}
-          onTabChange={setActiveTab}
+          onTabChange={goTab}
           onColonyDetail={(id) => { setSelectedColonyId(id); setScreen('colony-detail') }}
         />
       ) : screen === 'colony-trend' ? (
         <ColonyTrendScreen
           viewState={trendState}
           activeTab={activeTab}
-          onTabChange={setActiveTab}
+          onTabChange={goTab}
           onColonyDetail={(id) => { setSelectedColonyId(id); setScreen('colony-detail') }}
           onInspectionHistory={(id) => { setSelectedColonyId(id); setScreen('colony-detail') }}
           onColonyComparison={() => setScreen('colony-comparison')}
           onCreateColony={() => navigateTo('colony-create')}
+          onStartInspection={() => { setSelectedColonyId(null); setScreen('inspection-start') }}
         />
       ) : screen === 'report' ? (
         <ReportScreen
           viewState={reportState}
-          onBack={() => setScreen(previousScreen)}
+          onBack={goBack}
           onViewHistory={() => navigateTo('work-history')}
-          onTabChange={setActiveTab}
+          onAddRecord={() => navigateTo('work-record')}
+          onTabChange={goTab}
         />
       ) : screen === 'work-history' ? (
         <WorkHistoryScreen
           viewState={workHistoryState}
-          onBack={() => setScreen(previousScreen)}
+          onBack={goBack}
           onAddRecord={() => navigateTo('work-record')}
           onRecordTap={() => navigateTo('work-record')}
           onAnalyze={() => navigateTo('report')}
-          onTabChange={setActiveTab}
+          onTabChange={goTab}
         />
       ) : screen === 'work-record' ? (
         <WorkRecordScreen
           viewState={workRecordState}
-          onBack={() => setScreen('work')}
-          onSuccess={() => setScreen('work')}
+          onBack={goBack}
+          onSuccess={() => goTab('work')}
         />
       ) : screen === 'task-create' ? (
         <TaskCreateScreen
           viewState={taskCreateState}
-          onBack={() => setScreen('work')}
-          onSuccess={() => setScreen('work')}
+          onBack={() => { clearTransientState(); goBack() }}
+          onSuccess={() => goTab('work')}
         />
       ) : screen === 'work' ? (
         <WorkListScreen
           viewState={workListState}
-          onTabChange={setActiveTab}
-          onAddTask={() => { setScreen('task-create'); setViewState('normal-manual') }}
+          onTabChange={goTab}
+          onAddTask={() => { navigateTo('task-create'); setViewState('normal-manual') }}
         />
       ) : screen === 'recommended-work' ? (
         <RecommendedWorkScreen
@@ -626,6 +646,7 @@ export default function App() {
           viewState={mapState}
           onBack={() => { setScreen('home'); setActiveTab('farms') }}
           onViewColonyList={() => { setScreen('home'); setActiveTab('farms') }}
+          onTabChange={goTab}
         />
       ) : screen === 'add-stage' && addStageRecord ? (
         <AddStageScreen
@@ -646,7 +667,7 @@ export default function App() {
           session={inspectionSession ?? undefined}
           previousMode={previousInspectionMode}
           initialMode={defaultInspectionMode}
-          onBack={() => setScreen('inspection-start')}
+          onBack={() => { clearTransientState(); setScreen('inspection-start') }}
           onReselect={() => setScreen('inspection-start')}
           onSave={async ({ stages, queenStatus, effectiveMode }) => {
             const db = window.HoneyDB
@@ -665,10 +686,10 @@ export default function App() {
                   time,
                   weather: inspectionSession.weather,
                   frames,
-                  count_mode: effectiveMode,
-                  queen_status: queenStatus,
-                  queen_present: queenStatus !== null,
-                  bees_total: frames.reduce((s, f) => s + f.bee, 0),
+                  countMode: effectiveMode,
+                  queenStatus,
+                  queenPresent: queenStatus !== null,
+                  beesTotal: frames.reduce((s, f) => s + f.bee, 0),
                   temperature: inspectionTemperature,
                 })
               } catch {
@@ -744,10 +765,7 @@ export default function App() {
         <SettingsScreen
           viewState={settingsState}
           activeTab="settings"
-          onTabChange={(tab) => {
-            setActiveTab(tab)
-            if (tab !== 'settings') setScreen('home')
-          }}
+          onTabChange={goTab}
           onColonyCreate={() => navigateTo('colony-create')}
           onApiaryCreate={() => navigateTo('apiary-create')}
           onPasswordReset={() => navigateTo('password-reset')}
@@ -778,9 +796,11 @@ export default function App() {
             <DashboardScreen
               viewState={dashState}
               activeTab={activeTab}
-              onTabChange={setActiveTab}
+              onTabChange={goTab}
               onStartInspection={() => { setSelectedColonyId(null); setScreen('inspection-start') }}
               onNotifClick={() => navigateTo('notification-center')}
+              onAddColony={() => navigateTo('colony-create')}
+              onMethodClick={() => alert('蜂群の強さは、直近の内検の枠平均から「蜂量×0.6＋育児量×0.4」で計算した簡易指標です。')}
               onAlertColonies={() => {
                 setActiveTab('farms')
                 setViewState('normal')
@@ -792,26 +812,28 @@ export default function App() {
             <ColonySummaryScreen
               viewState={colonyState}
               activeTab={activeTab}
-              onTabChange={setActiveTab}
+              onTabChange={goTab}
               onNotifClick={() => navigateTo('notification-center')}
               onColonyClick={(id) => { setSelectedColonyId(id); setScreen('colony-detail') }}
               onAddColony={() => { navigateTo('colony-create') }}
+              onOpenMap={() => navigateTo('apiary-map')}
             />
           )}
 
           {activeTab === 'analytics' && (
             <ReportScreen
               viewState={reportState}
-              onBack={() => setActiveTab('home')}
-              onViewHistory={() => setScreen('work-history')}
-              onTabChange={setActiveTab}
+              onBack={() => goTab('home')}
+              onViewHistory={() => navigateTo('work-history')}
+              onAddRecord={() => navigateTo('work-record')}
+              onTabChange={goTab}
             />
           )}
 
           {activeTab === 'work' && (
             <WorkListScreen
               viewState={workListState}
-              onTabChange={setActiveTab}
+              onTabChange={goTab}
               onAddTask={() => { navigateTo('task-create'); setViewState('normal-manual') }}
             />
           )}
@@ -820,10 +842,7 @@ export default function App() {
             <SettingsScreen
               viewState={settingsState}
               activeTab={activeTab}
-              onTabChange={(tab) => {
-                setActiveTab(tab)
-                if (tab !== 'settings') setScreen('home')
-              }}
+              onTabChange={goTab}
               onColonyCreate={() => navigateTo('colony-create')}
               onApiaryCreate={() => navigateTo('apiary-create')}
               onPasswordReset={() => navigateTo('password-reset')}

@@ -325,9 +325,10 @@ interface Props {
   viewState?: ApiaryMapViewState
   onBack?: () => void
   onViewColonyList?: (apiaryId: string) => void
+  onTabChange?: (tab: import('../../components').TabId) => void
 }
 
-export function ApiaryMapScreen({ viewState = 'normal', onBack, onViewColonyList }: Props) {
+export function ApiaryMapScreen({ viewState = 'normal', onBack, onViewColonyList, onTabChange }: Props) {
   const [layer, setLayer] = useState<LayerType>(() => {
     if (viewState === 'nectar') return 'nectar'
     if (viewState === 'alert')  return 'alert'
@@ -384,7 +385,7 @@ export function ApiaryMapScreen({ viewState = 'normal', onBack, onViewColonyList
           <ArrowLeft size={20} aria-hidden />
         </button>
         <h1 className={styles.headerTitle}>養蜂場マップ</h1>
-        <button className={styles.headerBtn} type="button" aria-label="リスト表示">
+        <button className={styles.headerBtn} type="button" aria-label="リスト表示" onClick={() => onTabChange?.('farms')}>
           <AlignJustify size={20} aria-hidden />
         </button>
       </header>
@@ -466,7 +467,7 @@ export function ApiaryMapScreen({ viewState = 'normal', onBack, onViewColonyList
           <div className={styles.mapState}>
             <AlertTriangle size={40} className={styles.errorIcon} aria-hidden />
             <p className={styles.stateText}>地図データを取得できませんでした</p>
-            <button className={styles.retryBtn} type="button" onClick={() => {}}>
+            <button className={styles.retryBtn} type="button" onClick={() => window.location.reload()}>
               再試行
             </button>
           </div>
@@ -552,7 +553,7 @@ export function ApiaryMapScreen({ viewState = 'normal', onBack, onViewColonyList
       </div>
 
       {/* Bottom nav — fixed positioned, 72px */}
-      <BottomNav activeTab="farms" onTabChange={() => {}} />
+      <BottomNav activeTab="farms" onTabChange={tab => onTabChange?.(tab)} />
     </div>
   )
 }

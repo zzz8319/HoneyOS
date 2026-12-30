@@ -257,7 +257,7 @@ function buildMeta(rec: WorkHistoryRecord): string | null {
 function isWithinPeriod(date: string, period: PeriodOption, start: string, end: string): boolean {
   if (period === 'all') return true
   const d = new Date(date)
-  const now = new Date('2026-09-16')
+  const now = new Date()
   if (period === '7d') {
     const ago = new Date(now); ago.setDate(ago.getDate() - 7)
     return d >= ago && d <= now
@@ -446,8 +446,8 @@ export function WorkHistoryScreen({
           <button className={styles.headerBtn} onClick={onBack} aria-label="戻る"><BackIcon /></button>
           <h1 className={styles.headerTitle}>作業履歴</h1>
           <div className={styles.headerRight}>
-            <button className={styles.headerBtn} aria-label="検索"><SearchIcon /></button>
-            <button className={styles.headerBtn} aria-label="メニュー"><MoreIcon /></button>
+            <button style={{ visibility: 'hidden' }} className={styles.headerBtn} aria-label="検索"><SearchIcon /></button>
+            <button style={{ visibility: 'hidden' }} className={styles.headerBtn} aria-label="メニュー"><MoreIcon /></button>
           </div>
         </header>
         <div className={styles.loadingBody}>
@@ -466,15 +466,15 @@ export function WorkHistoryScreen({
           <button className={styles.headerBtn} onClick={onBack} aria-label="戻る"><BackIcon /></button>
           <h1 className={styles.headerTitle}>作業履歴</h1>
           <div className={styles.headerRight}>
-            <button className={styles.headerBtn} aria-label="検索"><SearchIcon /></button>
-            <button className={styles.headerBtn} aria-label="メニュー"><MoreIcon /></button>
+            <button style={{ visibility: 'hidden' }} className={styles.headerBtn} aria-label="検索"><SearchIcon /></button>
+            <button style={{ visibility: 'hidden' }} className={styles.headerBtn} aria-label="メニュー"><MoreIcon /></button>
           </div>
         </header>
         <div className={styles.errorBody} role="alert">
           <p className={styles.errorTitle}>作業履歴を取得できませんでした</p>
           <p className={styles.errorText}>ネットワーク接続を確認してから再度お試しください。</p>
           <div className={styles.errorActions}>
-            <button className={styles.retryBtn}>再試行</button>
+            <button className={styles.retryBtn} onClick={() => window.location.reload()}>再試行</button>
             <button className={styles.backLinkBtn} onClick={onBack}>戻る</button>
           </div>
         </div>
@@ -490,8 +490,8 @@ export function WorkHistoryScreen({
           <button className={styles.headerBtn} onClick={onBack} aria-label="戻る"><BackIcon /></button>
           <h1 className={styles.headerTitle}>作業履歴</h1>
           <div className={styles.headerRight}>
-            <button className={styles.headerBtn} aria-label="検索"><SearchIcon /></button>
-            <button className={styles.headerBtn} aria-label="メニュー"><MoreIcon /></button>
+            <button style={{ visibility: 'hidden' }} className={styles.headerBtn} aria-label="検索"><SearchIcon /></button>
+            <button style={{ visibility: 'hidden' }} className={styles.headerBtn} aria-label="メニュー"><MoreIcon /></button>
           </div>
         </header>
         <div className={styles.errorBody}>

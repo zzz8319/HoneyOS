@@ -193,7 +193,7 @@ function ScreenHeader({
           <div className={styles.headerTitle}>AI診断結果</div>
           <div className={styles.headerSubtitle}>{colonyLabel}・{dateLabel}</div>
         </div>
-        <button className={styles.iconBtn} aria-label="メニュー" disabled>
+        <button style={{ visibility: 'hidden' }} className={styles.iconBtn} aria-label="メニュー" disabled>
           <MoreIcon/>
         </button>
       </div>

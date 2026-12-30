@@ -121,7 +121,7 @@ export function SensorDetailScreen({
             {colony.name}・{colony.apiaryName}
           </p>
         </div>
-        <button className={styles.moreBtn} aria-label="メニュー">
+        <button style={{ visibility: 'hidden' }} className={styles.moreBtn} aria-label="メニュー">
           <MoreVertical size={20} aria-hidden />
         </button>
       </header>

@@ -20,6 +20,7 @@ interface DashboardScreenProps {
   onNotifClick?: () => void
   onAlertColonies?: () => void
   onMethodClick?: () => void
+  onAddColony?: () => void
 }
 
 export function DashboardScreen({
@@ -30,6 +31,7 @@ export function DashboardScreen({
   onNotifClick,
   onAlertColonies,
   onMethodClick,
+  onAddColony,
 }: DashboardScreenProps) {
   const [dashData, setDashData] = useState<DashboardData | null>(null)
   const [dataError, setDataError] = useState(false)
@@ -141,7 +143,7 @@ export function DashboardScreen({
             title="蜂群がまだありません"
             description="最初の蜂群を追加して内検記録を始めましょう。"
             actionLabel="＋ 蜂群を追加"
-            onAction={() => {}}
+            onAction={onAddColony}
           />
         )}
 
