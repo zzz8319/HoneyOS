@@ -15,6 +15,7 @@ import type { TaskCreateViewState, TaskPriority, Colony } from './types'
 import { AI_CONTEXT, MANUAL_CONTEXT } from './mockData'
 import styles from './TaskCreateScreen.module.css'
 import { parseFarmId } from './taskCreateUtils'
+import { safeApiaryName } from '../../lib/farmName'
 
 interface Props {
   viewState: TaskCreateViewState
@@ -278,7 +279,7 @@ export function TaskCreateScreen({ viewState, onBack, onSuccess }: Props) {
       .then(([farms, colonies]) => {
         const farmList = farms as Array<{ id: string; name: string }>
         const colonyList = colonies as Array<{ id: string; name: string; farmId: string | null }>
-        const farmMap = new Map(farmList.map(f => [String(f.id), f.name]))
+        const farmMap = new Map(farmList.map(f => [String(f.id), safeApiaryName(f.name)]))
         const built: Colony[] = colonyList.map(c => {
           const farmId = c.farmId ? String(c.farmId) : 'unknown'
           return { id: c.id, name: c.name, apiaryId: farmId, apiaryName: farmMap.get(farmId) ?? '養蜂場なし' }

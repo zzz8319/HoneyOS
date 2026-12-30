@@ -1,4 +1,5 @@
 import type { DashboardData, ColonySummaryItem, ColonyStatus, WeeklyStats } from './mockData'
+import { safeApiaryName } from '../../lib/farmName'
 
 interface RawFarm   { id: string; name: string; [k: string]: unknown }
 interface RawColony { id: string; name: string; farmId: string | null; [k: string]: unknown }
@@ -91,7 +92,7 @@ export function buildDashboardData(
   const recordList = inspRecords as RawInsp[]
   const workList = workRecords as RawWork[]
 
-  const farmName = farmList[0]?.name ?? '養蜂場'
+  const farmName = farmList[0] ? safeApiaryName(farmList[0].name) : '養蜂場'
 
   // Latest 2 records per colony
   const byColony = new Map<string, RawInsp[]>()

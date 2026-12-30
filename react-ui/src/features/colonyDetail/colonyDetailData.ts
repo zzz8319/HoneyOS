@@ -2,6 +2,7 @@
  * HoneyDB からの生データを ColonyDetail 形式へ変換するユーティリティ
  */
 import type { ColonyDetail, InspectionPoint } from './mockData'
+import { safeApiaryName } from '../../lib/farmName'
 
 interface RawColony { id: string; name: string; farmId: string | null; [k: string]: unknown }
 interface RawFarm   { id: string; name: string; [k: string]: unknown }
@@ -42,7 +43,8 @@ export function buildColonyDetail(
   if (!colony) return null
 
   const farmList = farms as RawFarm[]
-  const farmName = farmList.find(f => String(f.id) === String(colony.farmId))?.name ?? '養蜂場なし'
+  const farm = farmList.find(f => String(f.id) === String(colony.farmId))
+  const farmName = farm ? safeApiaryName(farm.name) : '養蜂場なし'
 
   const recs = (inspRecords as RawInspRecord[])
     .filter(r => r.colony === colonyId)

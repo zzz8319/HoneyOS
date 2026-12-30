@@ -1,4 +1,5 @@
 import type { ReportRecord, ReportApiary, ReportColony, StrengthEntry } from './types'
+import { safeApiaryName } from '../../lib/farmName'
 
 interface RawFarm   { id: string; name: string }
 interface RawColony { id: string; name: string; farmId: string | null }
@@ -43,7 +44,7 @@ export function buildReportData(
 
   const colonyMap  = new Map(colonyList.map(c => [String(c.id), c]))
 
-  const apiaries: ReportApiary[] = farmList.map(f => ({ id: String(f.id), name: f.name }))
+  const apiaries: ReportApiary[] = farmList.map(f => ({ id: String(f.id), name: safeApiaryName(f.name) }))
 
   const reportColonies: ReportColony[] = colonyList.map(c => ({
     id: c.id,
