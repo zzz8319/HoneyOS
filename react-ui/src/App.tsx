@@ -8,6 +8,8 @@ import type { ColonyDetailViewState } from './features/colonyDetail'
 import { InspectionStartScreen } from './features/inspectionStart'
 import type { InspectionStartViewState } from './features/inspectionStart'
 import { InspectionRecordScreen } from './features/inspectionRecord'
+import { DraftStore } from './features/inspectionRecord/InspectionDraftStore'
+import { draftKey } from './features/inspectionRecord/initialRecord'
 import type { RecordViewState } from './features/inspectionRecord'
 import { FrameViewerScreen } from './features/frameViewer'
 import type { ViewerViewState } from './features/frameViewer'
@@ -692,6 +694,7 @@ export default function App() {
                   beesTotal: frames.reduce((s, f) => s + f.bee, 0),
                   temperature: inspectionTemperature,
                 })
+                DraftStore.clear(draftKey(inspectionSession.colonyId))
               } catch {
                 setViewState('save-error')
                 return
