@@ -204,7 +204,7 @@
       date: r.date,
       time: r.time,
       weather: r.weather,
-      frames: r.frames || [],
+      frames: unpackFrames(r),
       countMode: r.count_mode || 'frame',
       frameDetails: r.frame_details || {},
       spaceCount: r.space_count || 10,
@@ -221,6 +221,24 @@
     }));
   }
 
+  // The React app passes frames as {bee, brood, honey}. The `frames` column cannot be
+  // relied on to hold objects, so store them in `frame_details` like the HTML version does.
+  function packFrames(record) {
+    const frames = record.frames || [];
+    if (!frames.length || typeof frames[0] !== 'object') {
+      return { frames, frame_details: record.frameDetails || {} };
+    }
+    const details = {};
+    frames.forEach((f, i) => { details[i + 1] = { bees: f.bee, brood: f.brood, honey: f.honey }; });
+    return { frames: [], frame_details: details };
+  }
+
+  function unpackFrames(row) {
+    if (row.frames && row.frames.length) return row.frames;
+    return Object.values(row.frame_details || {})
+      .map(f => ({ bee: f.bees || 0, brood: f.brood || 0, honey: f.honey || 0 }));
+  }
+
   async function saveInspRecord(record) {
     const session = await getSession();
     if (!session) throw new Error('ログインが必要です');
@@ -230,9 +248,8 @@
       date: record.date,
       time: record.time,
       weather: record.weather,
-      frames: record.frames || [],
+      ...packFrames(record),
       count_mode: record.countMode || 'frame',
-      frame_details: record.frameDetails || {},
       space_count: record.spaceCount || null,
       space_levels: record.spaceLevels || {},
       structure: record.structure || {},
@@ -253,9 +270,8 @@
       date: record.date,
       time: record.time,
       weather: record.weather,
-      frames: record.frames || [],
+      ...packFrames(record),
       count_mode: record.countMode || 'frame',
-      frame_details: record.frameDetails || {},
       space_count: record.spaceCount || null,
       space_levels: record.spaceLevels || {},
       structure: record.structure || {},

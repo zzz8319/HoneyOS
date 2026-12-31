@@ -1,7 +1,7 @@
 import { CloudSun as CloudSunGlyph } from 'lucide-react'
 import { Calendar as CalendarGlyph } from 'lucide-react'
 import { useState, useEffect, useCallback } from 'react'
-import { ArrowLeft, ChevronDown, Plus, MoreVertical } from 'lucide-react'
+import { ArrowLeft, ChevronDown, Plus } from 'lucide-react'
 import type { FrameRecord, StageRecord, QueenStatus, InspectionSession, RecordViewState } from './types'
 import { DEFAULT_SESSION, getInitialStages, getInitialEditPos } from './mockData'
 import { createEmptyStages, draftKey, loadTodaysDraft } from './initialRecord'
@@ -240,11 +240,10 @@ interface StageAccordionProps {
   onFrameSelect: (i: number) => void
   onFrameChange: (i: number, f: FrameRecord) => void
   onFrameNav: (dir: 'prev' | 'next') => void
-  onStageMenu: () => void
 }
 function StageAccordion({
   stage, isActiveStage, activeFrameIndex,
-  onToggle, onFrameSelect, onFrameChange, onFrameNav, onStageMenu,
+  onToggle, onFrameSelect, onFrameChange, onFrameNav,
 }: StageAccordionProps) {
   const recorded = stage.frames.filter(Boolean).length
   const activeFrame = stage.frames[activeFrameIndex]
@@ -267,15 +266,6 @@ function StageAccordion({
             className={`${styles.chevron} ${stage.isExpanded ? styles.chevronOpen : ''}`}
             aria-hidden
           />
-        </button>
-        <button
-          className={styles.stageMenuBtn}
-          style={{ visibility: 'hidden' }}
-          onClick={e => { e.stopPropagation(); onStageMenu() }}
-          aria-label={`${stage.label}のメニュー`}
-          type="button"
-        >
-          <MoreVertical size={16} aria-hidden />
         </button>
       </div>
 
@@ -349,7 +339,7 @@ interface Props {
     observations: string[]
     /** 実際に使用した記録方式（count_mode として保存すること） */
     effectiveMode: InspectionMode
-  }) => void
+  }) => void | Promise<void>
 }
 
 export function InspectionRecordScreen({
@@ -422,17 +412,15 @@ export function InspectionRecordScreen({
 
   // Stage toggling
   const toggleStage = useCallback((stageId: string) => {
-    setStages(prev => prev.map(s =>
-      s.id === stageId ? { ...s, isExpanded: !s.isExpanded } : s
-    ))
-  }, [])
+    const opening = !stages.find(s => s.id === stageId)?.isExpanded
+    setStages(prev => prev.map(s => ({ ...s, isExpanded: s.id === stageId && opening })))
+    if (opening) setEditPos({ stageId, frameIndex: 0 })
+  }, [stages])
 
   // Frame select (also sets active stage)
   const handleFrameSelect = useCallback((stageId: string, frameIndex: number) => {
     setEditPos({ stageId, frameIndex })
-    setStages(prev => prev.map(s =>
-      s.id === stageId ? { ...s, isExpanded: true } : s
-    ))
+    setStages(prev => prev.map(s => ({ ...s, isExpanded: s.id === stageId })))
   }, [])
 
   // Frame value update
@@ -464,9 +452,13 @@ export function InspectionRecordScreen({
       label: `${prev.length + 1}段目`,
       frameCount: 8,
       frames: Array(8).fill(null),
-      hasQueenExcluderAbove: prev.length > 0,
+      hasQueenExcluderAbove: false,
       isExpanded: true,
-    }, ...prev])
+    }, ...prev.map((s, i) => ({
+      ...s,
+      isExpanded: false,
+      hasQueenExcluderAbove: i === prev.length - 1, // only above the bottom box
+    }))])
     setEditPos({ stageId: newId, frameIndex: 0 })
   }
 
@@ -474,9 +466,15 @@ export function InspectionRecordScreen({
     if (!canSave) return
     setIsSaving(true)
     setSaveError(null)
-    setTimeout(() => {
-      setIsSaving(false)
-      onSave?.({ stages, queenStatus, observations, effectiveMode })
+    setTimeout(async () => {
+      try {
+        await onSave?.({ stages, queenStatus, observations, effectiveMode })
+      } catch (e) {
+        const detail = (e as { message?: string } | null)?.message
+        setSaveError(`保存できませんでした。入力内容は残っています。${detail ? `（${detail}）` : ''}`)
+      } finally {
+        setIsSaving(false)
+      }
     }, 800)
   }
 
@@ -517,12 +515,6 @@ export function InspectionRecordScreen({
           <div className={styles.draftBanner}>
             {draftMsg}
             <button className={styles.bannerClose} onClick={() => setDraftMsg(null)} type="button">×</button>
-          </div>
-        )}
-        {saveError && (
-          <div className={styles.errorBanner}>
-            <span>{saveError}</span>
-            <button className={styles.retryBtn} onClick={handleSave} type="button">再試行</button>
           </div>
         )}
 
@@ -586,7 +578,6 @@ export function InspectionRecordScreen({
                 onFrameSelect={i => handleFrameSelect(stage.id, i)}
                 onFrameChange={(i, f) => handleFrameChange(stage.id, i, f)}
                 onFrameNav={handleFrameNav}
-                onStageMenu={() => {/* TODO: stage menu */}}
               />
             </div>
           ))}
@@ -611,6 +602,12 @@ export function InspectionRecordScreen({
 
       {/* ===== Fixed CTA ===== */}
       <div className={styles.ctaWrap}>
+        {saveError && (
+          <div className={styles.errorBanner}>
+            <span>{saveError}</span>
+            <button className={styles.retryBtn} onClick={handleSave} type="button">再試行</button>
+          </div>
+        )}
         {!allFilled && (
           <p className={styles.ctaHint} data-testid="cta-hint">
             {totalFrames - allRecorded}枠が未入力です
