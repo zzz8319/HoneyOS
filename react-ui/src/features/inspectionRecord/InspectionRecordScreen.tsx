@@ -1,3 +1,5 @@
+import { CloudSun as CloudSunGlyph } from 'lucide-react'
+import { Calendar as CalendarGlyph } from 'lucide-react'
 import { useState, useEffect, useCallback } from 'react'
 import { ArrowLeft, ChevronDown, Plus, MoreVertical } from 'lucide-react'
 import type { FrameRecord, StageRecord, QueenStatus, InspectionSession, RecordViewState } from './types'
@@ -578,8 +580,8 @@ export function InspectionRecordScreen({
 
         {/* Inline session info */}
         <div className={styles.sessionInfo}>
-          <span className={styles.sessionItem}>📅 {session.inspDate}</span>
-          <span className={styles.sessionItem}>🌤 {session.weather}</span>
+          <span className={styles.sessionItem}><CalendarGlyph size={14} aria-hidden /> {session.inspDate}</span>
+          <span className={styles.sessionItem}><CloudSunGlyph size={14} aria-hidden /> {session.weather}</span>
         </div>
 
       </main>

@@ -1,3 +1,4 @@
+import { ClipboardCheck as ClipboardCheckGlyph, Sprout as SproutGlyph, Thermometer as ThermometerGlyph, Utensils as UtensilsGlyph, Wrench as WrenchGlyph } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import {
   Search,
@@ -45,48 +46,31 @@ const DOT_COLORS: Partial<Record<WorkTask['status'], string>> = {
 
 function IconInspection({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#B47D0E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <line x1="8" y1="8" x2="16" y2="8" />
-      <line x1="8" y1="12" x2="16" y2="12" />
-      <line x1="8" y1="16" x2="12" y2="16" />
-    </svg>
+    <ClipboardCheckGlyph size={size} color="#B47D0E" aria-hidden />
   )
 }
 
 function IconThermometer({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
-    </svg>
+    <ThermometerGlyph size={size} color="#DC2626" aria-hidden />
   )
 }
 
 function IconFeeding({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#B47D0E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M8 3h8l1 7H7L8 3z" />
-      <rect x="7" y="10" width="10" height="9" rx="1" />
-      <line x1="12" y1="10" x2="12" y2="19" />
-    </svg>
+    <UtensilsGlyph size={size} color="#B47D0E" aria-hidden />
   )
 }
 
 function IconSprout({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#16A34A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 22v-8" />
-      <path d="M12 14C12 8 7 5 3 6c0 4 3 8 9 8z" />
-      <path d="M12 14c0-6 5-9 9-8 0 4-3 8-9 8z" />
-    </svg>
+    <SproutGlyph size={size} color="#16A34A" aria-hidden />
   )
 }
 
 function IconTool({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#7C3AED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-    </svg>
+    <WrenchGlyph size={size} color="#7C3AED" aria-hidden />
   )
 }
 

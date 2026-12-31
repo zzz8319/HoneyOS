@@ -1,3 +1,4 @@
+import { ChartColumn as ChartColumnGlyph, ChevronDown as ChevronDownGlyph, ChevronLeft as ChevronLeftGlyph, ChevronRight as ChevronRightGlyph, ClipboardList as ClipboardListGlyph, Droplet as DropletGlyph, EllipsisVertical as EllipsisVerticalGlyph, FileSpreadsheet as FileSpreadsheetGlyph, FileText as FileTextGlyph, TriangleAlert as TriangleAlertGlyph } from 'lucide-react'
 import { useState, useMemo, useId, useEffect } from 'react'
 import type { ReportViewState, ReportPeriodMode, ReportAggUnit, ReportRecord, ReportApiary, ReportColony, StrengthEntry } from './types'
 import { buildReportData } from './reportData'
@@ -18,94 +19,62 @@ import styles from './ReportScreen.module.css'
 
 function IconMore() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="5" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="19" r="1.5" fill="currentColor"/>
-    </svg>
+    <EllipsisVerticalGlyph size={24} aria-hidden />
   )
 }
 
 function IconChevronLeft() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 4l-6 6 6 6"/>
-    </svg>
+    <ChevronLeftGlyph size={20} aria-hidden />
   )
 }
 
 function IconChevronRight() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M8 4l6 6-6 6"/>
-    </svg>
+    <ChevronRightGlyph size={20} aria-hidden />
   )
 }
 
 function IconSelectChevron() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 5l4 4 4-4"/>
-    </svg>
+    <ChevronDownGlyph size={14} aria-hidden />
   )
 }
 
 function IconHoney() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="5" y="8" width="4" height="9" rx="1" fill="#E39A16" opacity="0.6"/>
-      <rect x="11" y="4" width="4" height="13" rx="1" fill="#E39A16" opacity="0.85"/>
-    </svg>
+    <DropletGlyph size={20} color="#E39A16" aria-hidden />
   )
 }
 
 function IconClipboard() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#66707A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="4" y="4" width="12" height="14" rx="2"/>
-      <path d="M7 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/>
-      <path d="M7 9h6M7 12h4"/>
-    </svg>
+    <ClipboardListGlyph size={20} color="#66707A" aria-hidden />
   )
 }
 
 function IconBarChart() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#66707A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="10" width="3" height="7" rx="1"/>
-      <rect x="8.5" y="6" width="3" height="11" rx="1"/>
-      <rect x="14" y="3" width="3" height="14" rx="1"/>
-    </svg>
+    <ChartColumnGlyph size={20} color="#66707A" aria-hidden />
   )
 }
 
 function IconAlert() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#DC2626" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M10 3L2 16h16L10 3z"/>
-      <path d="M10 9v4M10 14.5v.5"/>
-    </svg>
+    <TriangleAlertGlyph size={20} color="#DC2626" aria-hidden />
   )
 }
 
 
 function IconFilePdf() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6L9 2z"/>
-      <path d="M9 2v4h4"/>
-      <path d="M5 9h1.5a1 1 0 0 1 0 2H5V9zM9 9h1c.6 0 1 .4 1 1s-.4 1-1 1"/>
-    </svg>
+    <FileTextGlyph size={16} aria-hidden />
   )
 }
 
 function IconFileCsv() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6L9 2z"/>
-      <path d="M9 2v4h4"/>
-      <path d="M5 10c0-.6.4-1 1-1h.5M11 9l-.5 2.5L9.5 9 9 11.5"/>
-    </svg>
+    <FileSpreadsheetGlyph size={16} aria-hidden />
   )
 }
 

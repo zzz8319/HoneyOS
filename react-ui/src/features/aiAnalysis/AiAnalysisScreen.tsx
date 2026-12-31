@@ -1,3 +1,4 @@
+import { ArrowLeft as ArrowLeftGlyph, Calculator as CalculatorGlyph, Camera as CameraGlyph, CameraOff as CameraOffGlyph, Check as CheckGlyph, ChevronRight as ChevronRightGlyph, CircleAlert as CircleAlertGlyph, ClipboardCheck as ClipboardCheckGlyph, Clock as ClockGlyph, Droplet as DropletGlyph, EllipsisVertical as EllipsisVerticalGlyph, Hexagon as HexagonGlyph, Image as ImageGlyph, Lock as LockGlyph, Play as PlayGlyph, Plus as PlusGlyph, TriangleAlert as TriangleAlertGlyph, WifiOff as WifiOffGlyph, X as XGlyph } from 'lucide-react'
 import { useState, useRef } from 'react'
 import { HiveBeeMark } from '../../components/icons/HiveBeeMark'
 import { QueenMark } from '../../components/icons/QueenMark'
@@ -34,158 +35,103 @@ const MAX_PHOTOS = 10
 
 function BackIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <ArrowLeftGlyph size={24} aria-hidden />
   )
 }
 
 function MoreIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="5" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="19" r="1.5" fill="currentColor"/>
-    </svg>
+    <EllipsisVerticalGlyph size={24} aria-hidden />
   )
 }
 
 function ChevronRightIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <ChevronRightGlyph size={size} aria-hidden />
   )
 }
 
 function CheckIcon({ size = 12, color = 'white' }: { size?: number; color?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 12 12" fill="none" aria-hidden="true">
-      <path d="M2 6l3 3 5-5" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <CheckGlyph size={size} color={color} aria-hidden />
   )
 }
 
 function CloseIcon() {
   return (
-    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-      <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-    </svg>
+    <XGlyph size={10} aria-hidden />
   )
 }
 
 function InspectionIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" strokeWidth="1.4"/>
-      <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-    </svg>
+    <ClipboardCheckGlyph size={20} aria-hidden />
   )
 }
 
 function CameraIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <rect x="1.5" y="5" width="15" height="11" rx="2" stroke="currentColor" strokeWidth="1.3"/>
-      <circle cx="9" cy="10.5" r="2.5" stroke="currentColor" strokeWidth="1.3"/>
-      <path d="M6 5l1-2h4l1 2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-    </svg>
+    <CameraGlyph size={size} aria-hidden />
   )
 }
 
 function PlusIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-    </svg>
+    <PlusGlyph size={16} aria-hidden />
   )
 }
 
 function LockIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <rect x="3" y="8" width="12" height="9" rx="2" stroke="currentColor" strokeWidth="1.3"/>
-      <path d="M6 8V6a3 3 0 016 0v2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-      <circle cx="9" cy="12.5" r="1.2" fill="currentColor"/>
-    </svg>
+    <LockGlyph size={18} aria-hidden />
   )
 }
 
 function ClockIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.3"/>
-      <path d="M8 5v3.5l2.5 1.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <ClockGlyph size={16} aria-hidden />
   )
 }
 
 function PlayIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M5 3.5l10 5.5-10 5.5V3.5z" fill="currentColor"/>
-    </svg>
+    <PlayGlyph size={18} aria-hidden />
   )
 }
 
 function PhotoPlaceholder() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.3"/>
-      <circle cx="12" cy="13" r="3" stroke="currentColor" strokeWidth="1.3"/>
-      <path d="M9 6l1-2h4l1 2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-    </svg>
+    <ImageGlyph size={24} aria-hidden />
   )
 }
 
 function BroodIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="5" cy="6" r="2" stroke="currentColor" strokeWidth="1.2"/>
-      <circle cx="11" cy="6" r="2" stroke="currentColor" strokeWidth="1.2"/>
-      <circle cx="8" cy="10" r="2" stroke="currentColor" strokeWidth="1.2"/>
-      <path d="M7 6h2" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-    </svg>
+    <HexagonGlyph size={16} aria-hidden />
   )
 }
 
 function HoneyIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8 2l2.5 4.5h-5L8 2z" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round"/>
-      <path d="M5.5 6.5l-2.5 4h10l-2.5-4" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round"/>
-      <path d="M6 10.5v2M10 10.5v2" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/>
-    </svg>
+    <DropletGlyph size={16} aria-hidden />
   )
 }
 
 function EstimateIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.2"/>
-      <path d="M5 8h6M5 11h3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
-      <path d="M5 6l1.5-1.5L8 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <CalculatorGlyph size={16} aria-hidden />
   )
 }
 
 function WifiOffIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M3 3l14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M10 15a1 1 0 110 2 1 1 0 010-2z" fill="currentColor"/>
-      <path d="M4 9a8.5 8.5 0 013-1.9M13 7.1c1.1.5 2.2 1.2 3 2.1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-      <path d="M6 12a4.5 4.5 0 014-1.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-    </svg>
+    <WifiOffGlyph size={20} aria-hidden />
   )
 }
 
 function AlertIcon() {
   return (
-    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1.8"/>
-      <path d="M20 12v10M20 28v1" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/>
-    </svg>
+    <TriangleAlertGlyph size={40} aria-hidden />
   )
 }
 
@@ -600,12 +546,7 @@ export function AiAnalysisScreen({
         <ScreenHeader onBack={onBack}/>
         <StepIndicator current={1}/>
         <div className={styles.stateBody}>
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" className={styles.stateIcon} aria-hidden="true">
-            <rect x="4" y="12" width="28" height="20" rx="3" stroke="currentColor" strokeWidth="1.8"/>
-            <circle cx="18" cy="22" r="5" stroke="currentColor" strokeWidth="1.8"/>
-            <path d="M8 12l2-4h16l2 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-            <path d="M26 14l8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-          </svg>
+          <CameraOffGlyph size={40} className={styles.stateIcon} aria-hidden />
           <p className={styles.stateTitle}>カメラのアクセスが拒否されました</p>
           <p className={styles.stateDesc}>設定からカメラのアクセスを<br/>許可してください。</p>
           <button className={styles.retryBtn} onClick={onBack}>戻る</button>
@@ -637,10 +578,7 @@ export function AiAnalysisScreen({
 
       {isError && (
         <div className={styles.errorBanner} role="alert">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.3"/>
-            <path d="M8 5v4M8 10.5v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-          </svg>
+          <CircleAlertGlyph size={16} aria-hidden />
           解析リクエストに失敗しました。選択内容を確認して再試行してください。
         </div>
       )}

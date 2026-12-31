@@ -1,3 +1,4 @@
+import { ArrowLeft as ArrowLeftGlyph, Bot as BotGlyph, Calendar as CalendarGlyph, Camera as CameraGlyph, CameraOff as CameraOffGlyph, Check as CheckGlyph, ChevronRight as ChevronRightGlyph, CircleAlert as CircleAlertGlyph, EllipsisVertical as EllipsisVerticalGlyph, FileText as FileTextGlyph, Image as ImageGlyph, Maximize2 as Maximize2Glyph, Upload as UploadGlyph, Video as VideoGlyph, WifiOff as WifiOffGlyph } from 'lucide-react'
 import { useState, useRef } from 'react'
 import type { CameraViewState, CameraTabId, PhotoItem, InspectionGroup, AutoCaptureGroup } from './types'
 import { MOCK_DATA, DEFAULT_SELECTED_IDS } from './mockData'
@@ -13,102 +14,67 @@ interface Props {
 
 function PlaceholderIcon() {
   return (
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="4" y="8" width="24" height="18" rx="2" stroke="currentColor" strokeWidth="1.5"/>
-      <circle cx="16" cy="17" r="4" stroke="currentColor" strokeWidth="1.5"/>
-      <path d="M11 8l1.5-3h7L21 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-    </svg>
+    <ImageGlyph size={32} aria-hidden />
   )
 }
 
 function CalendarIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="1.5" y="3" width="13" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.2"/>
-      <path d="M5 1.5v3M11 1.5v3M1.5 7h13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
-    </svg>
+    <CalendarGlyph size={16} aria-hidden />
   )
 }
 
 function RobotIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="2" y="5" width="12" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.2"/>
-      <circle cx="6" cy="9" r="1.2" stroke="currentColor" strokeWidth="1.1"/>
-      <circle cx="10" cy="9" r="1.2" stroke="currentColor" strokeWidth="1.1"/>
-      <path d="M8 1v4M6 13h4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
-      <circle cx="8" cy="1" r="1" fill="currentColor"/>
-    </svg>
+    <BotGlyph size={size} aria-hidden />
   )
 }
 
 function ExpandIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M8.5 2h3.5v3.5M5.5 12H2V8.5M11.5 2.5l-4 4M2.5 11.5l4-4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <Maximize2Glyph size={14} aria-hidden />
   )
 }
 
 function CheckIcon() {
   return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-      <path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <CheckGlyph size={12} aria-hidden />
   )
 }
 
 function BackIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <ArrowLeftGlyph size={24} aria-hidden />
   )
 }
 
 function MoreIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="5" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="19" r="1.5" fill="currentColor"/>
-    </svg>
+    <EllipsisVerticalGlyph size={24} aria-hidden />
   )
 }
 
 function CameraIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <rect x="1.5" y="5" width="15" height="11" rx="2" stroke="currentColor" strokeWidth="1.3"/>
-      <circle cx="9" cy="10.5" r="2.5" stroke="currentColor" strokeWidth="1.3"/>
-      <path d="M6 5l1-2h4l1 2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-    </svg>
+    <CameraGlyph size={size} aria-hidden />
   )
 }
 
 function UploadIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M9 12V4M6 7l3-3 3 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M3 14h12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-    </svg>
+    <UploadGlyph size={18} aria-hidden />
   )
 }
 
 function VideoIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="1" y="4" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.3"/>
-      <path d="M13 8l6-3v10l-6-3V8z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
-    </svg>
+    <VideoGlyph size={20} aria-hidden />
   )
 }
 
 function ChevronRightIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <ChevronRightGlyph size={16} aria-hidden />
   )
 }
 
@@ -391,10 +357,7 @@ export function CameraImagesScreen({ viewState, onBack, onAnalyze }: Props) {
         <ScreenHeader onBack={onBack} subtitle={subtitle}/>
         <div className={styles.stateBox}>
           <span className={styles.stateIcon}>
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="2"/>
-              <path d="M20 12v10M20 28v1" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
-            </svg>
+            <CircleAlertGlyph size={40} aria-hidden />
           </span>
           <p className={styles.stateTitle}>読み込みエラー</p>
           <p className={styles.stateBody}>画像を取得できませんでした。</p>
@@ -412,12 +375,7 @@ export function CameraImagesScreen({ viewState, onBack, onAnalyze }: Props) {
         <ScreenHeader onBack={onBack} subtitle={subtitle}/>
         <div className={styles.stateBox}>
           <span className={styles.stateIcon}>
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M6 6l28 28" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-              <path d="M20 30a1 1 0 110 2 1 1 0 010-2z" fill="currentColor"/>
-              <path d="M8 18c1.6-1.6 3.7-2.8 6-3.4M26 14.6c2.3.6 4.4 1.8 6 3.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-              <path d="M12 22c2.1-2.1 5-3.4 8-3.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-            </svg>
+            <WifiOffGlyph size={40} aria-hidden />
           </span>
           <p className={styles.stateTitle}>オフライン</p>
           <p className={styles.stateBody}>ネットワークに接続して<br/>再度お試しください。</p>
@@ -434,12 +392,7 @@ export function CameraImagesScreen({ viewState, onBack, onAnalyze }: Props) {
         <ScreenHeader onBack={onBack} subtitle={subtitle}/>
         <div className={styles.stateBox}>
           <span className={styles.stateIcon}>
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <rect x="4" y="12" width="28" height="20" rx="3" stroke="currentColor" strokeWidth="1.8"/>
-              <circle cx="18" cy="22" r="5" stroke="currentColor" strokeWidth="1.8"/>
-              <path d="M8 12l2-4h16l2 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-              <path d="M26 14l8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-            </svg>
+            <CameraOffGlyph size={40} aria-hidden />
           </span>
           <p className={styles.stateTitle}>カメラのアクセスが拒否されました</p>
           <p className={styles.stateBody}>設定からカメラのアクセスを<br/>許可してください。</p>
@@ -456,10 +409,7 @@ export function CameraImagesScreen({ viewState, onBack, onAnalyze }: Props) {
         <ScreenHeader onBack={onBack} subtitle="—"/>
         <div className={styles.stateBox}>
           <span className={styles.stateIcon}>
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <rect x="6" y="8" width="28" height="26" rx="3" stroke="currentColor" strokeWidth="1.8"/>
-              <path d="M13 18h14M13 24h8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-            </svg>
+            <FileTextGlyph size={40} aria-hidden />
           </span>
           <p className={styles.stateTitle}>内検情報が見つかりません</p>
           <p className={styles.stateBody}>巣箱を選択してから<br/>カメラ画面を開いてください。</p>

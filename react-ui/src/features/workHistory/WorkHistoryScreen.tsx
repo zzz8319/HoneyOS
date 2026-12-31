@@ -1,3 +1,4 @@
+import { ArrowLeft as ArrowLeftGlyph, ChartColumn as ChartColumnGlyph, Check as CheckGlyph, ChevronDown as ChevronDownGlyph, ChevronRight as ChevronRightGlyph, Droplet as DropletGlyph, EllipsisVertical as EllipsisVerticalGlyph, Plus as PlusGlyph, Search as SearchGlyph, Snowflake as SnowflakeGlyph, Split as SplitGlyph, Syringe as SyringeGlyph, Utensils as UtensilsGlyph, X as XGlyph } from 'lucide-react'
 import { useState, useMemo, useEffect } from 'react'
 import type { WorkHistoryViewState, WorkHistoryWorkType, WorkHistoryRecord, WorkHistoryFilters, PeriodOption } from './types'
 import type { WorkHistoryApiary } from './types'
@@ -9,89 +10,55 @@ import styles from './WorkHistoryScreen.module.css'
 
 function BackIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M19 12H5M12 5l-7 7 7 7" />
-    </svg>
+    <ArrowLeftGlyph size={24} aria-hidden />
   )
 }
 
 function SearchIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="11" cy="11" r="8" />
-      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-    </svg>
+    <SearchGlyph size={20} aria-hidden />
   )
 }
 
 function MoreIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="5" r="1" fill="currentColor" />
-      <circle cx="12" cy="12" r="1" fill="currentColor" />
-      <circle cx="12" cy="19" r="1" fill="currentColor" />
-    </svg>
+    <EllipsisVerticalGlyph size={20} aria-hidden />
   )
 }
 
 function ChevronDownIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6 9l6 6 6-6" />
-    </svg>
+    <ChevronDownGlyph size={14} aria-hidden />
   )
 }
 
 function ChevronRightIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9 18l6-6-6-6" />
-    </svg>
+    <ChevronRightGlyph size={16} aria-hidden />
   )
 }
 
 function PlusIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="12" y1="5" x2="12" y2="19" />
-      <line x1="5" y1="12" x2="19" y2="12" />
-    </svg>
+    <PlusGlyph size={18} aria-hidden />
   )
 }
 
 function BarChartIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="12" y1="20" x2="12" y2="10" />
-      <line x1="18" y1="20" x2="18" y2="4" />
-      <line x1="6" y1="20" x2="6" y2="16" />
-    </svg>
+    <ChartColumnGlyph size={18} aria-hidden />
   )
 }
 
 function CloseIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
+    <XGlyph size={16} aria-hidden />
   )
 }
 
 function CheckIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
+    <CheckGlyph size={14} aria-hidden />
   )
 }
 
@@ -101,70 +68,33 @@ function Spinner() {
 
 // ── Work type icons ────────────────────────────────────────────────────────
 
-function HarvestSvg({ stroke, fill }: { stroke: string; fill: string }) {
+function HarvestSvg({ stroke }: { stroke: string; fill: string }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="12" y="5" width="8" height="4" rx="1.5" fill={fill} stroke={stroke} strokeWidth="1.7" />
-      <rect x="13" y="9" width="6" height="2.5" fill={fill} stroke={stroke} strokeWidth="1.5" />
-      <path d="M10 12 Q9 14 9 18 Q9 25 16 25 Q23 25 23 18 Q23 14 22 12 Z"
-        fill={fill} stroke={stroke} strokeWidth="1.7" strokeLinejoin="round" />
-      <line x1="12" y1="18" x2="20" y2="18" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
-      <line x1="12" y1="21" x2="20" y2="21" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+    <DropletGlyph size={22} color={stroke} aria-hidden />
   )
 }
 
-function FeedSvg({ stroke, fill }: { stroke: string; fill: string }) {
+function FeedSvg({ stroke }: { stroke: string; fill: string }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="12" y="6" width="8" height="13" rx="3" fill={fill} stroke={stroke} strokeWidth="1.7" />
-      <rect x="14" y="19" width="4" height="2.5" fill={fill} stroke={stroke} strokeWidth="1.5" />
-      <path d="M8 22 Q8 26 16 26 Q24 26 24 22 Z" fill={fill} stroke={stroke} strokeWidth="1.7" strokeLinejoin="round" />
-      <line x1="13" y1="13" x2="19" y2="13" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+    <UtensilsGlyph size={22} color={stroke} aria-hidden />
   )
 }
 
-function TreatmentSvg({ stroke, fill, bulbFill }: { stroke: string; fill: string; bulbFill: string }) {
+function TreatmentSvg({ stroke }: { stroke: string; fill: string; bulbFill: string }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <rect x="14" y="5" width="4" height="16" rx="2" fill={fill} stroke={stroke} strokeWidth="1.7" />
-      <rect x="15.2" y="10" width="1.6" height="10" rx="0.8" fill={bulbFill} />
-      <circle cx="16" cy="23" r="4" fill={bulbFill} stroke={stroke} strokeWidth="1.7" />
-      <line x1="18" y1="9" x2="20" y2="9" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="18" y1="12" x2="20" y2="12" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="18" y1="15" x2="20" y2="15" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
+    <SyringeGlyph size={22} color={stroke} aria-hidden />
   )
 }
 
-function SwarmSvg({ stroke, fill }: { stroke: string; fill: string }) {
+function SwarmSvg({ stroke }: { stroke: string; fill: string }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <line x1="16" y1="26" x2="16" y2="16" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      <path d="M16 16 Q12 12 10 8" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" fill="none" />
-      <path d="M16 16 Q20 12 22 8" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" fill="none" />
-      <ellipse cx="9" cy="7" rx="3.5" ry="2.5" fill={fill} stroke={stroke} strokeWidth="1.5"
-        transform="rotate(-20 9 7)" />
-      <ellipse cx="23" cy="7" rx="3.5" ry="2.5" fill={fill} stroke={stroke} strokeWidth="1.5"
-        transform="rotate(20 23 7)" />
-    </svg>
+    <SplitGlyph size={22} color={stroke} aria-hidden />
   )
 }
 
-function WinterSvg({ stroke, fill }: { stroke: string; fill: string }) {
+function WinterSvg({ stroke }: { stroke: string; fill: string }) {
   return (
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <line x1="16" y1="5" x2="16" y2="27" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      <line x1="5" y1="16" x2="27" y2="16" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      <line x1="8.5" y1="8.5" x2="23.5" y2="23.5" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      <line x1="23.5" y1="8.5" x2="8.5" y2="23.5" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      <line x1="13" y1="9" x2="16" y2="12" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
-      <line x1="19" y1="9" x2="16" y2="12" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
-      <line x1="13" y1="23" x2="16" y2="20" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
-      <line x1="19" y1="23" x2="16" y2="20" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
-      <circle cx="16" cy="16" r="2.5" fill={fill} stroke={stroke} strokeWidth="1.5" />
-    </svg>
+    <SnowflakeGlyph size={22} color={stroke} aria-hidden />
   )
 }
 

@@ -1,3 +1,4 @@
+import { Inbox as InboxGlyph } from 'lucide-react'
 import { useState, useMemo, useEffect } from 'react'
 import {
   X, Calendar, Sun,
@@ -401,7 +402,7 @@ export function InspectionStartScreen({
         {/* 空状態 */}
         {!isLoading && !isError && isEmpty && (
           <div className={styles.emptyWrap}>
-            <span className={styles.emptyEmoji}>🐝</span>
+            <span className={styles.emptyEmoji}><InboxGlyph size={40} aria-hidden /></span>
             <p className={styles.emptyTitle}>条件に合う蜂群がありません</p>
             <button
               className={styles.clearBtn}

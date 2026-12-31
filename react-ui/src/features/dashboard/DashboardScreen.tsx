@@ -1,3 +1,6 @@
+import { apiaryCoords, fetchWeather } from '../../lib/weather'
+import type { WeatherData } from './mockData'
+import { Inbox as InboxGlyph, TriangleAlert as TriangleAlertGlyph } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { ClipboardCheck } from 'lucide-react'
 import { AppHeader, BottomNav, EmptyState, ErrorBanner } from '../../components'
@@ -36,6 +39,8 @@ export function DashboardScreen({
   const [dashData, setDashData] = useState<DashboardData | null>(null)
   const [dataError, setDataError] = useState(false)
 
+  const [liveWeather, setLiveWeather] = useState<WeatherData | null>(null)
+
   useEffect(() => {
     if (viewState !== 'normal') return
     const db = window.HoneyDB
@@ -50,6 +55,13 @@ export function DashboardScreen({
       .then(([farms, colonies, inspRecords, workRecords]) => {
         if (cancelled) return
         setDataError(false)
+        const coords = apiaryCoords(farms as unknown[])
+        if (coords) {
+          // weather is optional: on failure the card stays "未取得"
+          fetchWeather(coords)
+            .then(w => { if (!cancelled) setLiveWeather(w) })
+            .catch(() => {})
+        }
         setDashData(buildDashboardData(
           farms as unknown[],
           colonies as unknown[],
@@ -65,7 +77,7 @@ export function DashboardScreen({
 
   const farmName = dashData?.farmName ?? ''
   const alertColonyCount = dashData?.alertColonyCount ?? 0
-  const weather = dashData?.weather
+  const weather = liveWeather ?? dashData?.weather
   const colonies = dashData?.colonies
   const weekly = dashData?.weekly
 
@@ -139,7 +151,7 @@ export function DashboardScreen({
 
         {viewState === 'empty' && (
           <EmptyState
-            emoji="🐝"
+            icon={InboxGlyph}
             title="蜂群がまだありません"
             description="最初の蜂群を追加して内検記録を始めましょう。"
             actionLabel="＋ 蜂群を追加"
@@ -193,7 +205,7 @@ export function DashboardScreen({
 
         {viewState === 'error' && (
           <EmptyState
-            emoji="⚠️"
+            icon={TriangleAlertGlyph}
             title="データを読み込めません"
             description="ネットワーク接続を確認してから再試行してください。"
             actionLabel="再読み込み"

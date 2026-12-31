@@ -1,3 +1,4 @@
+import { Bot as BotGlyph } from 'lucide-react'
 import { useState, useMemo } from 'react'
 import {
   ChevronLeft,
@@ -25,19 +26,7 @@ interface Props {
 /* AI診断アイコン（脳/回路を想起させる） */
 function AiIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-      {/* 脳の輪郭 */}
-      <path
-        d="M10 3C7.5 3 5.5 4.8 5.5 7c0 .8.3 1.5.7 2.1C5.4 9.6 5 10.4 5 11.3c0 1.5 1 2.7 2.5 3.1V15a.5.5 0 001 0v-.5h3v.5a.5.5 0 001 0v-.6c1.5-.4 2.5-1.6 2.5-3.1 0-.9-.4-1.7-1.2-2.2.4-.6.7-1.3.7-2.1C14.5 4.8 12.5 3 10 3z"
-        stroke="currentColor" strokeWidth="1.3" fill="none" strokeLinejoin="round"
-      />
-      {/* 中央の回路線 */}
-      <line x1="10" y1="7" x2="10" y2="13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="7.5" y1="9.5" x2="12.5" y2="9.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-      {/* 接続ノード */}
-      <circle cx="10" cy="7" r="1" fill="currentColor" />
-      <circle cx="10" cy="13" r="1" fill="currentColor" />
-    </svg>
+    <BotGlyph size={20} aria-hidden />
   )
 }
 

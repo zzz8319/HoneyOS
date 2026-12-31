@@ -43,9 +43,8 @@
 }
 
 .weatherEmoji {
-  font-size: 26px;
-  line-height: 1;
-  margin-right: 2px;
+  color: var(--color-primary);
+  flex-shrink: 0;
 }
 
 .tempVal {
@@ -80,9 +79,7 @@
 }
 
 .metaEmoji {
-  font-size: 12px;
-  width: 16px;
-  text-align: center;
+  color: var(--color-text-secondary);
   flex-shrink: 0;
 }
 
@@ -180,4 +177,12 @@
   white-space: nowrap;
   line-height: 1;
   top: 2px;
+}
+
+.credit {
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--color-text-secondary);
 }

@@ -1,3 +1,4 @@
+import { AudioLines as AudioLinesGlyph, Droplets as DropletsGlyph, Scale as ScaleGlyph, Thermometer as ThermometerGlyph, Vibrate as VibrateGlyph } from 'lucide-react'
 import { ChevronRight } from 'lucide-react'
 import type { SensorMetric, SensorNavigateToGraphPayload } from './sensorTypes'
 import { SensorSparkline } from './SensorSparkline'
@@ -197,46 +198,30 @@ function SensorKindIcon({ kind, colorClass, size }: IconProps) {
 
 function ThermometerIcon({ size, className }: { size: number; className: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
-    </svg>
+    <ThermometerGlyph size={size} className={className} aria-hidden />
   )
 }
 
 function DropletIcon({ size, className }: { size: number; className: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-    </svg>
+    <DropletsGlyph size={size} className={className} aria-hidden />
   )
 }
 
 function ScaleIcon({ size, className }: { size: number; className: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
-      <path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>
-      <path d="M7 21h10"/>
-      <path d="M12 3v18"/>
-      <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
-    </svg>
+    <ScaleGlyph size={size} className={className} aria-hidden />
   )
 }
 
 function SoundIcon({ size, className }: { size: number; className: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d="M9 18V5l12-2v13"/>
-      <circle cx="6" cy="18" r="3"/>
-      <circle cx="18" cy="16" r="3"/>
-    </svg>
+    <AudioLinesGlyph size={size} className={className} aria-hidden />
   )
 }
 
 function VibrationIcon({ size, className }: { size: number; className: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 2 2"/>
-    </svg>
+    <VibrateGlyph size={size} className={className} aria-hidden />
   )
 }
