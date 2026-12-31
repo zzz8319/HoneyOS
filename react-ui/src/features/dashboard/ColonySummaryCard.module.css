@@ -200,3 +200,6 @@
   font-size: 10px;
   color: var(--color-text-secondary);
 }
+
+.barUnrated { background: var(--color-border); }
+.dot[data-s='unrated'] { background: var(--color-text-secondary); }

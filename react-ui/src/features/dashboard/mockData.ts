@@ -10,9 +10,12 @@ export interface WeatherData {
   inspectable: boolean
   inspectReason?: string
   fetchedAt: string
+  /** WMO weather code and day/night, used to pick the icon */
+  weatherCode?: number
+  isDay?: boolean
 }
 
-export type ColonyStatus = 'good' | 'warn' | 'danger'
+export type ColonyStatus = 'good' | 'warn' | 'danger' | 'unrated'
 
 export interface ColonySummaryItem {
   id: string
@@ -28,6 +31,7 @@ export interface ColonySummary {
   good: number
   warn: number
   danger: number
+  unrated?: number
   colonies: ColonySummaryItem[]
 }
 

@@ -128,3 +128,11 @@ describe('buildWeeklyStats boundary conditions', () => {
     expect(result.weather).toBeNull()
   })
 })
+
+describe('colonies without an inspection', () => {
+  it('are unrated, not alerts', () => {
+    const result = buildDashboardData([], [{ id: 'c1', name: 'A', farmId: null }], [])
+    expect(result.alertColonyCount).toBe(0)
+    expect(result.colonies).toMatchObject({ danger: 0, unrated: 1 })
+  })
+})

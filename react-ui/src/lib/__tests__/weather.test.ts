@@ -28,3 +28,9 @@ describe('toWeatherData', () => {
     expect(toWeatherData(forecast(over)).inspectable).toBe(false)
   })
 })
+
+describe('toWeatherData icon inputs', () => {
+  it('keeps the weather code and day / night', () => {
+    expect(toWeatherData(forecast({ weather_code: 61, is_day: 0 }))).toMatchObject({ weatherCode: 61, isDay: false })
+  })
+})

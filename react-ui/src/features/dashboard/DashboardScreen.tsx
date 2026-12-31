@@ -215,17 +215,19 @@ export function DashboardScreen({
       </main>
 
       {viewState !== 'empty' && viewState !== 'error' && (
-        <button
-          className={viewState === 'loading' ? styles.fabHidden : styles.fab}
-          aria-label="内検を始める"
-          aria-hidden={viewState === 'loading'}
-          tabIndex={viewState === 'loading' ? -1 : 0}
-          onClick={onStartInspection}
-          disabled={viewState === 'loading'}
-        >
-          <ClipboardCheck size={18} aria-hidden />
-          内検を始める
-        </button>
+        <div className={viewState === 'loading' ? styles.ctaBarHidden : styles.ctaBar}>
+          <button
+            className={styles.fab}
+            aria-label="内検を始める"
+            aria-hidden={viewState === 'loading'}
+            tabIndex={viewState === 'loading' ? -1 : 0}
+            onClick={onStartInspection}
+            disabled={viewState === 'loading'}
+          >
+            <ClipboardCheck size={18} aria-hidden />
+            内検を始める
+          </button>
+        </div>
       )}
 
       <BottomNav activeTab={activeTab} onTabChange={onTabChange ?? (() => {})} />
