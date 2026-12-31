@@ -32,8 +32,10 @@ function BarChart({ colonies }: { colonies: ColonySummaryItem[] }) {
 
         {/* 棒グループ */}
         {colonies.map(c => {
+          const rated = c.status !== 'unrated'
           const barCls =
-            c.status === 'good'   ? styles.barGood
+            !rated ? styles.barUnrated
+            : c.status === 'good'   ? styles.barGood
             : c.status === 'warn' ? styles.barWarn
             : styles.barDanger
           const deltaUp = c.delta >= 0
@@ -41,20 +43,20 @@ function BarChart({ colonies }: { colonies: ColonySummaryItem[] }) {
             <div
               key={c.id}
               className={styles.barGroup}
-              aria-label={`${c.name} スコア${c.score} 前回比${deltaUp ? '+' : ''}${c.delta}`}
+              aria-label={rated ? `${c.name} スコア${c.score} 前回比${deltaUp ? '+' : ''}${c.delta}` : `${c.name} 未評価`}
             >
               {/* スコア値（バー上部） */}
-              <span className={styles.scoreLabel}>{c.score}</span>
+              <span className={styles.scoreLabel}>{rated ? c.score : '—'}</span>
               {/* バー本体 */}
               <div
                 className={`${styles.bar} ${barCls}`}
-                style={{ height: `${c.score}%` }}
+                style={{ height: `${rated ? c.score : 0}%` }}
               />
               {/* X軸ラベル: 群名 */}
               <span className={styles.xName}>{c.name}</span>
               {/* 前回比 */}
               <span className={deltaUp ? styles.deltaUp : styles.deltaDown}>
-                {deltaUp ? '↑' : '↓'}{Math.abs(c.delta)}
+                {rated ? `${deltaUp ? '↑' : '↓'}${Math.abs(c.delta)}` : '\u00a0'}
               </span>
             </div>
           )
@@ -70,7 +72,7 @@ interface ColonySummaryCardProps {
 }
 
 export function ColonySummaryCard({ data, onMethodClick }: ColonySummaryCardProps) {
-  const { average, good, warn, danger, colonies } = data
+  const { average, good, warn, danger, unrated = 0, colonies } = data
   return (
     <div className={styles.card}>
       {/* ヘッダー */}
@@ -86,7 +88,7 @@ export function ColonySummaryCard({ data, onMethodClick }: ColonySummaryCardProp
       <div className={styles.summaryRow}>
         <div className={styles.avgBlock}>
           <span className={styles.avgLabel}>平均</span>
-          <span className={styles.avgVal}>{average}</span>
+          <span className={styles.avgVal}>{colonies.length > 0 && unrated === colonies.length ? '—' : average}</span>
         </div>
         <div className={styles.countRow}>
           <span className={styles.countItem}>
@@ -101,6 +103,12 @@ export function ColonySummaryCard({ data, onMethodClick }: ColonySummaryCardProp
             <span className={styles.dot} data-s="danger" aria-hidden />
             危険 {danger}
           </span>
+          {unrated > 0 && (
+            <span className={styles.countItem}>
+              <span className={styles.dot} data-s="unrated" aria-hidden />
+              未評価 {unrated}
+            </span>
+          )}
         </div>
       </div>
 

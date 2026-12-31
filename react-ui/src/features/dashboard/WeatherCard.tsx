@@ -1,4 +1,4 @@
-import { CheckCircle2, Droplets, Sun, Wind, XCircle } from 'lucide-react'
+import { CheckCircle2, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Droplets, Moon, Sun, Wind, XCircle } from 'lucide-react'
 import type { WeatherData } from './mockData'
 import styles from './WeatherCard.module.css'
 
@@ -15,9 +15,10 @@ function Sparkline({ values }: SparklineProps) {
   const H = 52
   const PAD_T = 6
   const PAD_B = 4
-  const min = Math.min(...values)
-  const max = Math.max(...values)
-  const range = max - min || 1
+  // axis snaps to 5°C steps so the three labels are always distinct
+  const min = Math.floor(Math.min(...values) / 5) * 5
+  const max = Math.max(Math.ceil(Math.max(...values) / 5) * 5, min + 5)
+  const range = max - min
 
   const toY = (v: number) =>
     PAD_T + ((max - v) / range) * (H - PAD_T - PAD_B)
@@ -27,11 +28,7 @@ function Sparkline({ values }: SparklineProps) {
   const linePath = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ')
   const fillPath = linePath + ` L${W},${H} L0,${H} Z`
 
-  const yLabels = [
-    Math.round(max / 5) * 5,
-    Math.round((max + min) / 2 / 5) * 5,
-    Math.round(min / 5) * 5,
-  ]
+  const yLabels = [max, (max + min) / 2, min]
 
   return (
     <div className={styles.sparkRoot}>
@@ -94,6 +91,20 @@ function Sparkline({ values }: SparklineProps) {
   )
 }
 
+/** WMO weather codes as returned by Open-Meteo */
+function weatherIcon(code = 0, isDay = true) {
+  if (code >= 95) return { Icon: CloudLightning, label: '雷雨' }
+  if (code >= 85) return { Icon: CloudSnow, label: '雪' }
+  if (code >= 80) return { Icon: CloudRain, label: 'にわか雨' }
+  if (code >= 71) return { Icon: CloudSnow, label: '雪' }
+  if (code >= 61) return { Icon: CloudRain, label: '雨' }
+  if (code >= 51) return { Icon: CloudDrizzle, label: '霧雨' }
+  if (code >= 45) return { Icon: CloudFog, label: '霧' }
+  if (code === 3) return { Icon: Cloud, label: 'くもり' }
+  if (code === 2) return { Icon: isDay ? CloudSun : Cloud, label: 'くもり時々晴れ' }
+  return { Icon: isDay ? Sun : Moon, label: '晴れ' }
+}
+
 interface WeatherCardProps {
   data: WeatherData | null
 }
@@ -128,6 +139,7 @@ export function WeatherCard({ data }: WeatherCardProps) {
     )
   }
   const { tempC, humidity, windMs, tempHistory, inspectable, inspectReason, fetchedAt } = data
+  const sky = weatherIcon(data.weatherCode, data.isDay)
   return (
     <div className={styles.card}>
       {/* ヘッダー行 */}
@@ -139,7 +151,7 @@ export function WeatherCard({ data }: WeatherCardProps) {
       {/* 気温 + メタ情報 */}
       <div className={styles.tempRow}>
         <div className={styles.tempBlock}>
-          <Sun className={styles.weatherEmoji} size={32} aria-hidden />
+          <sky.Icon className={styles.weatherEmoji} size={32} role="img" aria-label={sky.label} />
           <span className={styles.tempVal}>{tempC.toFixed(1)}</span>
           <span className={styles.tempUnit}>°C</span>
         </div>

@@ -113,25 +113,27 @@ export function buildDashboardData(
     return {
       id: c.id,
       name: c.name,
-      status: colonyStatus(currScore),
+      status: latest ? colonyStatus(currScore) : 'unrated',
       score: currScore,
       delta: prev ? currScore - prevScore : 0,
     }
   })
 
-  const alertColonyCount = items.filter(i => i.status !== 'good').length
+  const alertColonyCount = items.filter(i => i.status === 'warn' || i.status === 'danger').length
   const good   = items.filter(i => i.status === 'good').length
   const warn   = items.filter(i => i.status === 'warn').length
   const danger = items.filter(i => i.status === 'danger').length
-  const average = items.length
-    ? Math.round(items.reduce((s, i) => s + i.score, 0) / items.length)
+  const rated = items.filter(i => i.status !== 'unrated')
+  const unrated = items.length - rated.length
+  const average = rated.length
+    ? Math.round(rated.reduce((s, i) => s + i.score, 0) / rated.length)
     : 0
 
   return {
     farmName,
     alertColonyCount,
     weather: null,
-    colonies: { total: items.length, average, good, warn, danger, colonies: items },
+    colonies: { total: items.length, average, good, warn, danger, unrated, colonies: items },
     weekly: buildWeeklyStats(workList),
   }
 }

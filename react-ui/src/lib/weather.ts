@@ -32,6 +32,8 @@ interface Forecast {
     relative_humidity_2m: number
     wind_speed_10m: number
     precipitation: number
+    weather_code?: number
+    is_day?: number
   }
   hourly: { temperature_2m: number[] }
 }
@@ -54,6 +56,8 @@ export function toWeatherData({ current, hourly }: Forecast): WeatherData {
     inspectable: !reason,
     inspectReason: reason,
     fetchedAt: current.time.slice(11, 16),
+    weatherCode: current.weather_code,
+    isDay: current.is_day !== 0,
   }
 }
 
@@ -61,7 +65,7 @@ export async function fetchWeather({ lat, lng }: Coords): Promise<WeatherData> {
   const query = new URLSearchParams({
     latitude: lat.toFixed(2), // about 1 km: enough for weather, hides the exact site
     longitude: lng.toFixed(2),
-    current: 'temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation',
+    current: 'temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code,is_day',
     hourly: 'temperature_2m',
     wind_speed_unit: 'ms',
     timezone: 'auto',
