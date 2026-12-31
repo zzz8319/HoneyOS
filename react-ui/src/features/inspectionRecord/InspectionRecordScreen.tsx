@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { ArrowLeft, ChevronDown, Plus, MoreVertical } from 'lucide-react'
 import type { FrameRecord, StageRecord, QueenStatus, InspectionSession, RecordViewState } from './types'
 import { DEFAULT_SESSION, getInitialStages, getInitialEditPos } from './mockData'
+import { createEmptyStages, draftKey, loadTodaysDraft } from './initialRecord'
 import { DraftStore } from './InspectionDraftStore'
 import { resolveInitialInspectionMode } from '../../lib/inspectionMode'
 import type { InspectionMode } from '../../lib/inspectionMode'
@@ -93,10 +94,14 @@ function SliderRow({ label, color, value, maxVal, onChange }: SliderRowProps) {
 // ── FrameCompositionEditor ───────────────────────────────────────────────────
 interface FrameEditorProps {
   frameIndex: number
-  frame: FrameRecord
+  frame: FrameRecord | null
+  previous: FrameRecord | null
   onChange: (frame: FrameRecord) => void
+  /** record the whole frame at once and move to the next one */
+  onQuickFill: (frame: FrameRecord) => void
 }
-function FrameCompositionEditor({ frameIndex, frame, onChange }: FrameEditorProps) {
+function FrameCompositionEditor({ frameIndex, frame: recorded, previous, onChange, onQuickFill }: FrameEditorProps) {
+  const frame = recorded ?? { bee: 0, brood: 0, honey: 0 }
   const empty = Math.max(0, 100 - frame.bee - frame.brood - frame.honey)
 
   const update = (key: keyof FrameRecord, val: number) => {
@@ -111,7 +116,15 @@ function FrameCompositionEditor({ frameIndex, frame, onChange }: FrameEditorProp
 
   return (
     <div className={styles.editorSection}>
-      <h3 className={styles.editorTitle}>{frameIndex + 1}枠目を編集</h3>
+      <h3 className={styles.editorTitle}>{frameIndex + 1}枠目{recorded ? 'を編集' : '（未入力）'}</h3>
+      <div className={styles.quickRow}>
+        <button type="button" className={styles.quickBtn} disabled={!previous} onClick={() => previous && onQuickFill({ ...previous })}>
+          前の枠と同じ
+        </button>
+        <button type="button" className={styles.quickBtn} onClick={() => onQuickFill({ bee: 0, brood: 0, honey: 0 })}>
+          空の枠
+        </button>
+      </div>
       <div className={styles.editorPreview}>
         <div style={{ flex: frame.bee,   background: BAR.bee   }} />
         <div style={{ flex: frame.brood, background: BAR.brood }} />
@@ -278,8 +291,10 @@ function StageAccordion({
             <>
               <FrameCompositionEditor
                 frameIndex={activeFrameIndex}
-                frame={activeFrame ?? { bee: 0, brood: 0, honey: 0 }}
+                frame={activeFrame ?? null}
+                previous={stage.frames[activeFrameIndex - 1] ?? null}
                 onChange={f => onFrameChange(activeFrameIndex, f)}
+                onQuickFill={f => { onFrameChange(activeFrameIndex, f); onFrameNav('next') }}
               />
               <div className={styles.frameNav}>
                 <button
@@ -339,13 +354,17 @@ interface Props {
 
 export function InspectionRecordScreen({
   viewState = 'normal',
-  session = DEFAULT_SESSION,
+  session: liveSession,
   previousMode,
   initialMode,
   onBack,
   onReselect,
   onSave,
 }: Props) {
+  // without a session this is a preview (dev / visual tests) and shows sample frames
+  const isLive        = liveSession !== undefined
+  const session       = liveSession ?? DEFAULT_SESSION
+  const [draft]       = useState(() => liveSession ? loadTodaysDraft(liveSession.colonyId) : null)
   const isOffline     = viewState === 'offline'
   const isSaveError   = viewState === 'save-error'
   const isDraftRestore= viewState === 'draft-restore'
@@ -363,27 +382,31 @@ export function InspectionRecordScreen({
   )
   const { preferredMode, effectiveMode, ratioFallbackActive } = resolved
 
-  const [stages, setStages] = useState<StageRecord[]>(() => getInitialStages(viewState))
+  const [stages, setStages] = useState<StageRecord[]>(
+    () => isLive ? draft?.stages ?? createEmptyStages() : getInitialStages(viewState)
+  )
   const [queenStatus, setQueenStatus] = useState<QueenStatus | null>(
-    viewState === 'unsaved' ? null : 'laying'
+    isLive ? draft?.queenStatus ?? null : viewState === 'unsaved' ? null : 'laying'
   )
   const [observations, setObservations] = useState<string[]>(
-    viewState === 'saved' ? ['巣礎'] : []
+    isLive ? draft?.observations ?? [] : viewState === 'saved' ? ['巣礎'] : []
   )
-  const [editPos, setEditPos] = useState(() => getInitialEditPos(viewState))
+  const [editPos, setEditPos] = useState(() => isLive
+    ? { stageId: draft?.stages[0]?.id ?? 'stage-1', frameIndex: 0 }
+    : getInitialEditPos(viewState))
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(
     isSaveError ? 'ネットワークエラーが発生しました。再試行してください。' : null
   )
   const [draftMsg, setDraftMsg] = useState<string | null>(
-    isDraftRestore ? '前回の下書きを復元しました' : null
+    isDraftRestore || draft ? '前回の下書きを復元しました' : null
   )
   const [draftSaved, setDraftSaved] = useState(isOffline)
 
   // Auto-save draft (debounced)
   useEffect(() => {
     const t = setTimeout(() => {
-      DraftStore.save(session.colonyId, { stages, queenStatus, observations, savedAt: new Date().toISOString() })
+      DraftStore.save(draftKey(session.colonyId), { stages, queenStatus, observations, savedAt: new Date().toISOString() })
       if (isOffline) setDraftSaved(true)
     }, 600)
     return () => clearTimeout(t)
