@@ -1,10 +1,11 @@
 import { CloudSun as CloudSunGlyph } from 'lucide-react'
 import { Calendar as CalendarGlyph } from 'lucide-react'
 import { useState, useEffect, useCallback } from 'react'
-import { ArrowLeft, ChevronDown, Plus, MoreVertical } from 'lucide-react'
+import { ArrowLeft, ChevronDown, Plus } from 'lucide-react'
 import type { FrameRecord, StageRecord, QueenStatus, InspectionSession, RecordViewState } from './types'
 import { DEFAULT_SESSION, getInitialStages, getInitialEditPos } from './mockData'
 import { createEmptyStages, draftKey, loadTodaysDraft } from './initialRecord'
+import { COMB_PARTS, combOf, withPart } from './comb'
 import { DraftStore } from './InspectionDraftStore'
 import { resolveInitialInspectionMode } from '../../lib/inspectionMode'
 import type { InspectionMode } from '../../lib/inspectionMode'
@@ -25,13 +26,11 @@ function FrameMiniBar({ frame }: { frame: FrameRecord | null }) {
   if (!frame) {
     return <div className={styles.miniBar}><div style={{ flex: 1, background: BAR.empty }} /></div>
   }
-  const empty = Math.max(0, 100 - frame.bee - frame.brood - frame.honey)
+  const comb = combOf(frame)
   return (
     <div className={styles.miniBar}>
-      <div style={{ flex: frame.bee,   background: BAR.bee   }} />
-      <div style={{ flex: frame.brood, background: BAR.brood }} />
-      <div style={{ flex: frame.honey, background: BAR.honey }} />
-      <div style={{ flex: empty,       background: BAR.empty }} />
+      {COMB_PARTS.map(part => <div key={part.key} style={{ flex: comb[part.key], background: part.color }} />)}
+      <div style={{ flex: comb.empty, background: BAR.empty }} />
     </div>
   )
 }
@@ -57,6 +56,7 @@ function FrameStrip({ frames, activeIndex, onSelect, disabled }: FrameStripProps
         >
           <FrameMiniBar frame={frame} />
           <span className={styles.frameNum}>{i + 1}</span>
+          <span className={styles.frameBee}>{frame ? `蜂${frame.bee}` : '\u00a0'}</span>
         </button>
       ))}
     </div>
@@ -102,17 +102,7 @@ interface FrameEditorProps {
 }
 function FrameCompositionEditor({ frameIndex, frame: recorded, previous, onChange, onQuickFill }: FrameEditorProps) {
   const frame = recorded ?? { bee: 0, brood: 0, honey: 0 }
-  const empty = Math.max(0, 100 - frame.bee - frame.brood - frame.honey)
-
-  const update = (key: keyof FrameRecord, val: number) => {
-    const next = { ...frame, [key]: val }
-    if (next.bee + next.brood + next.honey > 100) return
-    onChange(next)
-  }
-
-  const maxBee   = 100 - frame.brood - frame.honey
-  const maxBrood = 100 - frame.bee   - frame.honey
-  const maxHoney = 100 - frame.bee   - frame.brood
+  const comb = combOf(frame)
 
   return (
     <div className={styles.editorSection}>
@@ -125,18 +115,25 @@ function FrameCompositionEditor({ frameIndex, frame: recorded, previous, onChang
           空の枠
         </button>
       </div>
+      <SliderRow label="蜂の量" color={BAR.bee} value={frame.bee} maxVal={100} onChange={v => onChange({ ...frame, bee: v })} />
+      <h4 className={styles.editorTitle}>巣板の中身</h4>
       <div className={styles.editorPreview}>
-        <div style={{ flex: frame.bee,   background: BAR.bee   }} />
-        <div style={{ flex: frame.brood, background: BAR.brood }} />
-        <div style={{ flex: frame.honey, background: BAR.honey }} />
-        <div style={{ flex: empty,       background: BAR.empty }} />
+        {COMB_PARTS.map(part => <div key={part.key} style={{ flex: comb[part.key], background: part.color }} />)}
+        <div style={{ flex: comb.empty, background: BAR.empty }} />
       </div>
-      <SliderRow label="蜂"   color={BAR.bee}   value={frame.bee}   maxVal={maxBee}   onChange={v => update('bee',   v)} />
-      <SliderRow label="育児" color={BAR.brood} value={frame.brood} maxVal={maxBrood} onChange={v => update('brood', v)} />
-      <SliderRow label="貯蜜" color={BAR.honey} value={frame.honey} maxVal={maxHoney} onChange={v => update('honey', v)} />
+      {COMB_PARTS.map(part => (
+        <SliderRow
+          key={part.key}
+          label={part.label}
+          color={part.color}
+          value={comb[part.key]}
+          maxVal={comb[part.key] + comb.empty}
+          onChange={v => onChange(withPart(frame, part.key, v))}
+        />
+      ))}
       <div className={styles.emptyRow}>
-        <span className={styles.emptyLabel}>空間</span>
-        <span className={styles.emptyValue}>{empty}%</span>
+        <span className={styles.emptyLabel}>空き</span>
+        <span className={styles.emptyValue}>{comb.empty}%</span>
         <span className={styles.emptyNote}>（自動計算）</span>
       </div>
     </div>
@@ -148,12 +145,7 @@ function Legend({ estimated }: { estimated: number }) {
   return (
     <div className={styles.legendArea}>
       <div className={styles.legend}>
-        {([
-          { color: BAR.bee,   label: '蜂' },
-          { color: BAR.brood, label: '育児' },
-          { color: BAR.honey, label: '貯蜜' },
-          { color: BAR.empty, label: '空間' },
-        ] as const).map(({ color, label }) => (
+        {[...COMB_PARTS, { color: BAR.empty, label: '空き' }].map(({ color, label }) => (
           <span key={label} className={styles.legendItem}>
             <span className={styles.legendDot} style={{ background: color }} />
             {label}
@@ -240,11 +232,10 @@ interface StageAccordionProps {
   onFrameSelect: (i: number) => void
   onFrameChange: (i: number, f: FrameRecord) => void
   onFrameNav: (dir: 'prev' | 'next') => void
-  onStageMenu: () => void
 }
 function StageAccordion({
   stage, isActiveStage, activeFrameIndex,
-  onToggle, onFrameSelect, onFrameChange, onFrameNav, onStageMenu,
+  onToggle, onFrameSelect, onFrameChange, onFrameNav,
 }: StageAccordionProps) {
   const recorded = stage.frames.filter(Boolean).length
   const activeFrame = stage.frames[activeFrameIndex]
@@ -267,15 +258,6 @@ function StageAccordion({
             className={`${styles.chevron} ${stage.isExpanded ? styles.chevronOpen : ''}`}
             aria-hidden
           />
-        </button>
-        <button
-          className={styles.stageMenuBtn}
-          style={{ visibility: 'hidden' }}
-          onClick={e => { e.stopPropagation(); onStageMenu() }}
-          aria-label={`${stage.label}のメニュー`}
-          type="button"
-        >
-          <MoreVertical size={16} aria-hidden />
         </button>
       </div>
 
@@ -349,7 +331,7 @@ interface Props {
     observations: string[]
     /** 実際に使用した記録方式（count_mode として保存すること） */
     effectiveMode: InspectionMode
-  }) => void
+  }) => void | Promise<void>
 }
 
 export function InspectionRecordScreen({
@@ -422,17 +404,15 @@ export function InspectionRecordScreen({
 
   // Stage toggling
   const toggleStage = useCallback((stageId: string) => {
-    setStages(prev => prev.map(s =>
-      s.id === stageId ? { ...s, isExpanded: !s.isExpanded } : s
-    ))
-  }, [])
+    const opening = !stages.find(s => s.id === stageId)?.isExpanded
+    setStages(prev => prev.map(s => ({ ...s, isExpanded: s.id === stageId && opening })))
+    if (opening) setEditPos({ stageId, frameIndex: 0 })
+  }, [stages])
 
   // Frame select (also sets active stage)
   const handleFrameSelect = useCallback((stageId: string, frameIndex: number) => {
     setEditPos({ stageId, frameIndex })
-    setStages(prev => prev.map(s =>
-      s.id === stageId ? { ...s, isExpanded: true } : s
-    ))
+    setStages(prev => prev.map(s => ({ ...s, isExpanded: s.id === stageId })))
   }, [])
 
   // Frame value update
@@ -464,9 +444,13 @@ export function InspectionRecordScreen({
       label: `${prev.length + 1}段目`,
       frameCount: 8,
       frames: Array(8).fill(null),
-      hasQueenExcluderAbove: prev.length > 0,
+      hasQueenExcluderAbove: false,
       isExpanded: true,
-    }, ...prev])
+    }, ...prev.map((s, i) => ({
+      ...s,
+      isExpanded: false,
+      hasQueenExcluderAbove: i === prev.length - 1, // only above the bottom box
+    }))])
     setEditPos({ stageId: newId, frameIndex: 0 })
   }
 
@@ -474,9 +458,15 @@ export function InspectionRecordScreen({
     if (!canSave) return
     setIsSaving(true)
     setSaveError(null)
-    setTimeout(() => {
-      setIsSaving(false)
-      onSave?.({ stages, queenStatus, observations, effectiveMode })
+    setTimeout(async () => {
+      try {
+        await onSave?.({ stages, queenStatus, observations, effectiveMode })
+      } catch (e) {
+        const detail = (e as { message?: string } | null)?.message
+        setSaveError(`保存できませんでした。入力内容は残っています。${detail ? `（${detail}）` : ''}`)
+      } finally {
+        setIsSaving(false)
+      }
     }, 800)
   }
 
@@ -517,12 +507,6 @@ export function InspectionRecordScreen({
           <div className={styles.draftBanner}>
             {draftMsg}
             <button className={styles.bannerClose} onClick={() => setDraftMsg(null)} type="button">×</button>
-          </div>
-        )}
-        {saveError && (
-          <div className={styles.errorBanner}>
-            <span>{saveError}</span>
-            <button className={styles.retryBtn} onClick={handleSave} type="button">再試行</button>
           </div>
         )}
 
@@ -586,7 +570,6 @@ export function InspectionRecordScreen({
                 onFrameSelect={i => handleFrameSelect(stage.id, i)}
                 onFrameChange={(i, f) => handleFrameChange(stage.id, i, f)}
                 onFrameNav={handleFrameNav}
-                onStageMenu={() => {/* TODO: stage menu */}}
               />
             </div>
           ))}
@@ -611,6 +594,12 @@ export function InspectionRecordScreen({
 
       {/* ===== Fixed CTA ===== */}
       <div className={styles.ctaWrap}>
+        {saveError && (
+          <div className={styles.errorBanner}>
+            <span>{saveError}</span>
+            <button className={styles.retryBtn} onClick={handleSave} type="button">再試行</button>
+          </div>
+        )}
         {!allFilled && (
           <p className={styles.ctaHint} data-testid="cta-hint">
             {totalFrames - allRecorded}枠が未入力です

@@ -695,9 +695,9 @@ export default function App() {
                   temperature: inspectionTemperature,
                 })
                 DraftStore.clear(draftKey(inspectionSession.colonyId))
-              } catch {
-                setViewState('save-error')
-                return
+              } catch (e) {
+                console.error('saveInspRecord failed', e)
+                throw e // the record screen shows the message
               }
             }
 

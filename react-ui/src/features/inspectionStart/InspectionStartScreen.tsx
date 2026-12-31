@@ -47,13 +47,12 @@ const BADGE_CLASS: Record<string, string> = {
 }
 
 interface CompositionBarProps {
-  bee: number; brood: number; honey: number; empty: number
+  brood: number; honey: number; empty: number
 }
-function CompositionBar({ bee, brood, honey, empty }: CompositionBarProps) {
-  const total = bee + brood + honey + empty || 1
+function CompositionBar({ brood, honey, empty }: CompositionBarProps) {
+  const total = brood + honey + empty || 1
   const pct = (v: number) => `${Math.round((v / total) * 100)}%`
   const segs = [
-    { key: 'bee',   color: BAR_COLORS.bee,   val: bee },
     { key: 'brood', color: BAR_COLORS.brood, val: brood },
     { key: 'honey', color: BAR_COLORS.honey, val: honey },
     { key: 'empty', color: BAR_COLORS.empty, val: empty },
@@ -122,7 +121,6 @@ function ColonyCard({ colony, selected, onSelect, disabled }: ColonyCardProps) {
 
         {/* 中段: 構成比バー */}
         <CompositionBar
-          bee={colony.bee}
           brood={colony.brood}
           honey={colony.honey}
           empty={colony.empty}
@@ -162,10 +160,9 @@ function Legend() {
     <div className={styles.legendWrap}>
       <div className={styles.legend}>
         {[
-          { color: BAR_COLORS.bee,   label: '蜂' },
           { color: BAR_COLORS.brood, label: '育児' },
           { color: BAR_COLORS.honey, label: '貯蜜' },
-          { color: BAR_COLORS.empty, label: '空間' },
+          { color: BAR_COLORS.empty, label: '花粉・空き' },
         ].map(({ color, label }) => (
           <span key={label} className={styles.legendItem}>
             <span className={styles.legendDot} style={{ background: color }} />

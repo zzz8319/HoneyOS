@@ -1,10 +1,13 @@
 export type QueenStatus = 'laying' | 'unconfirmed' | 'concern'
 
 export interface FrameRecord {
-  bee: number    // 0–100 (whole %)
-  brood: number
+  bee: number    // 蜂の量: share of the comb covered by bees, 0–100, independent of the rest
+  brood: number  // 蜂児 = larva + pupa
   honey: number
-  // empty = 100 - bee - brood - honey (auto-computed)
+  larva?: number // 卵・幼虫 (absent in old records: the whole brood counts as larva)
+  pupa?: number  // 蛹
+  pollen?: number
+  // 空き = 100 - brood - honey - pollen (auto-computed)
 }
 
 export interface StageRecord {
