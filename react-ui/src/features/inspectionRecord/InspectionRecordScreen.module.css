@@ -456,15 +456,16 @@
 /* slider row */
 .sliderRow {
   display: grid;
-  grid-template-columns: 36px 40px 1fr 44px 40px;
+  grid-template-columns: 4.8em 48px minmax(0, 1fr) 44px 48px;
   align-items: center;
   gap: 6px;
   min-height: 44px;
 }
 
 .sliderLabel {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .adjBtn {
@@ -742,4 +743,10 @@
 .quickBtn:disabled {
   border-color: var(--color-border);
   color: var(--color-text-secondary);
+}
+
+.frameBee {
+  font-size: 11px;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
 }

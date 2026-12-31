@@ -10,3 +10,10 @@
 .segment {
   height: 100%;
 }
+
+.bee {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  color: var(--color-text);
+}

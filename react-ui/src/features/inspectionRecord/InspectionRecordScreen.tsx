@@ -5,6 +5,7 @@ import { ArrowLeft, ChevronDown, Plus } from 'lucide-react'
 import type { FrameRecord, StageRecord, QueenStatus, InspectionSession, RecordViewState } from './types'
 import { DEFAULT_SESSION, getInitialStages, getInitialEditPos } from './mockData'
 import { createEmptyStages, draftKey, loadTodaysDraft } from './initialRecord'
+import { COMB_PARTS, combOf, withPart } from './comb'
 import { DraftStore } from './InspectionDraftStore'
 import { resolveInitialInspectionMode } from '../../lib/inspectionMode'
 import type { InspectionMode } from '../../lib/inspectionMode'
@@ -25,13 +26,11 @@ function FrameMiniBar({ frame }: { frame: FrameRecord | null }) {
   if (!frame) {
     return <div className={styles.miniBar}><div style={{ flex: 1, background: BAR.empty }} /></div>
   }
-  const empty = Math.max(0, 100 - frame.bee - frame.brood - frame.honey)
+  const comb = combOf(frame)
   return (
     <div className={styles.miniBar}>
-      <div style={{ flex: frame.bee,   background: BAR.bee   }} />
-      <div style={{ flex: frame.brood, background: BAR.brood }} />
-      <div style={{ flex: frame.honey, background: BAR.honey }} />
-      <div style={{ flex: empty,       background: BAR.empty }} />
+      {COMB_PARTS.map(part => <div key={part.key} style={{ flex: comb[part.key], background: part.color }} />)}
+      <div style={{ flex: comb.empty, background: BAR.empty }} />
     </div>
   )
 }
@@ -57,6 +56,7 @@ function FrameStrip({ frames, activeIndex, onSelect, disabled }: FrameStripProps
         >
           <FrameMiniBar frame={frame} />
           <span className={styles.frameNum}>{i + 1}</span>
+          <span className={styles.frameBee}>{frame ? `蜂${frame.bee}` : '\u00a0'}</span>
         </button>
       ))}
     </div>
@@ -102,17 +102,7 @@ interface FrameEditorProps {
 }
 function FrameCompositionEditor({ frameIndex, frame: recorded, previous, onChange, onQuickFill }: FrameEditorProps) {
   const frame = recorded ?? { bee: 0, brood: 0, honey: 0 }
-  const empty = Math.max(0, 100 - frame.bee - frame.brood - frame.honey)
-
-  const update = (key: keyof FrameRecord, val: number) => {
-    const next = { ...frame, [key]: val }
-    if (next.bee + next.brood + next.honey > 100) return
-    onChange(next)
-  }
-
-  const maxBee   = 100 - frame.brood - frame.honey
-  const maxBrood = 100 - frame.bee   - frame.honey
-  const maxHoney = 100 - frame.bee   - frame.brood
+  const comb = combOf(frame)
 
   return (
     <div className={styles.editorSection}>
@@ -125,18 +115,25 @@ function FrameCompositionEditor({ frameIndex, frame: recorded, previous, onChang
           空の枠
         </button>
       </div>
+      <SliderRow label="蜂の量" color={BAR.bee} value={frame.bee} maxVal={100} onChange={v => onChange({ ...frame, bee: v })} />
+      <h4 className={styles.editorTitle}>巣板の中身</h4>
       <div className={styles.editorPreview}>
-        <div style={{ flex: frame.bee,   background: BAR.bee   }} />
-        <div style={{ flex: frame.brood, background: BAR.brood }} />
-        <div style={{ flex: frame.honey, background: BAR.honey }} />
-        <div style={{ flex: empty,       background: BAR.empty }} />
+        {COMB_PARTS.map(part => <div key={part.key} style={{ flex: comb[part.key], background: part.color }} />)}
+        <div style={{ flex: comb.empty, background: BAR.empty }} />
       </div>
-      <SliderRow label="蜂"   color={BAR.bee}   value={frame.bee}   maxVal={maxBee}   onChange={v => update('bee',   v)} />
-      <SliderRow label="育児" color={BAR.brood} value={frame.brood} maxVal={maxBrood} onChange={v => update('brood', v)} />
-      <SliderRow label="貯蜜" color={BAR.honey} value={frame.honey} maxVal={maxHoney} onChange={v => update('honey', v)} />
+      {COMB_PARTS.map(part => (
+        <SliderRow
+          key={part.key}
+          label={part.label}
+          color={part.color}
+          value={comb[part.key]}
+          maxVal={comb[part.key] + comb.empty}
+          onChange={v => onChange(withPart(frame, part.key, v))}
+        />
+      ))}
       <div className={styles.emptyRow}>
-        <span className={styles.emptyLabel}>空間</span>
-        <span className={styles.emptyValue}>{empty}%</span>
+        <span className={styles.emptyLabel}>空き</span>
+        <span className={styles.emptyValue}>{comb.empty}%</span>
         <span className={styles.emptyNote}>（自動計算）</span>
       </div>
     </div>
@@ -148,12 +145,7 @@ function Legend({ estimated }: { estimated: number }) {
   return (
     <div className={styles.legendArea}>
       <div className={styles.legend}>
-        {([
-          { color: BAR.bee,   label: '蜂' },
-          { color: BAR.brood, label: '育児' },
-          { color: BAR.honey, label: '貯蜜' },
-          { color: BAR.empty, label: '空間' },
-        ] as const).map(({ color, label }) => (
+        {[...COMB_PARTS, { color: BAR.empty, label: '空き' }].map(({ color, label }) => (
           <span key={label} className={styles.legendItem}>
             <span className={styles.legendDot} style={{ background: color }} />
             {label}

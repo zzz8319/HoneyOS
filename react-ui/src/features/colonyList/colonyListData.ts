@@ -58,7 +58,7 @@ export function calcComposition(frames: RawFrame[]): Composition | null {
   const bee = Math.round(sum.bee / n)
   const brood = Math.round(sum.brood / n)
   const honey = Math.round(sum.honey / n)
-  return { bee, brood, honey, empty: Math.max(0, 100 - bee - brood - honey) }
+  return { bee, brood, honey, empty: Math.max(0, 100 - brood - honey) }
 }
 
 /**

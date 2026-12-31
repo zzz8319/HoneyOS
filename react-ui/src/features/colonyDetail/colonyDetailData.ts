@@ -20,7 +20,7 @@ function avgComp(frames: RawFrame[]) {
   const s = filled.reduce((a, f) => ({ bee: a.bee + f.bee, brood: a.brood + f.brood, honey: a.honey + f.honey }), { bee: 0, brood: 0, honey: 0 })
   const n = filled.length
   const bee = Math.round(s.bee / n), brood = Math.round(s.brood / n), honey = Math.round(s.honey / n)
-  return { bee, brood, honey, empty: Math.max(0, 100 - bee - brood - honey) }
+  return { bee, brood, honey, empty: Math.max(0, 100 - brood - honey) }
 }
 
 function strengthScore(comp: { bee: number; brood: number }): number {

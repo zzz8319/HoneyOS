@@ -8,10 +8,12 @@ interface CompositionBarProps {
 
 export function CompositionBar({ composition }: CompositionBarProps) {
   return (
+    <>
+    <span className={styles.bee} aria-hidden>蜂の量 {composition.bee}%</span>
     <div
       className={styles.bar}
       role="img"
-      aria-label={`枠構成比 蜂${composition.bee}% 育児${composition.brood}% 貯蜜${composition.honey}% 空間${composition.empty}%`}
+      aria-label={`蜂の量${composition.bee}% 蜂児${composition.brood}% 貯蜜${composition.honey}% 花粉・空き${composition.empty}%`}
     >
       {COMP_SEGMENTS.map(({ key, color }) => (
         <div
@@ -21,5 +23,6 @@ export function CompositionBar({ composition }: CompositionBarProps) {
         />
       ))}
     </div>
+    </>
   )
 }

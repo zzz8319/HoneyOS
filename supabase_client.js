@@ -229,14 +229,17 @@
       return { frames, frame_details: record.frameDetails || {} };
     }
     const details = {};
-    frames.forEach((f, i) => { details[i + 1] = { bees: f.bee, brood: f.brood, honey: f.honey }; });
+    frames.forEach((f, i) => { details[i + 1] = { bees: f.bee, brood: f.brood, honey: f.honey, larva: f.larva, pupa: f.pupa, pollen: f.pollen }; });
     return { frames: [], frame_details: details };
   }
 
   function unpackFrames(row) {
     if (row.frames && row.frames.length) return row.frames;
     return Object.values(row.frame_details || {})
-      .map(f => ({ bee: f.bees || 0, brood: f.brood || 0, honey: f.honey || 0 }));
+      .map(f => ({
+        bee: f.bees || 0, brood: f.brood || 0, honey: f.honey || 0,
+        larva: f.larva, pupa: f.pupa, pollen: f.pollen,
+      }));
   }
 
   async function saveInspRecord(record) {

@@ -1,3 +1,4 @@
+import { COMB_PARTS, combOf } from '../inspectionRecord/comb'
 import { TriangleAlert as TriangleAlertGlyph } from 'lucide-react'
 import { Inbox as InboxGlyph } from 'lucide-react'
 import { useState } from 'react'
@@ -36,13 +37,11 @@ function FrameMiniBar({ frame, isFoundation }: { frame: FrameRecord | null; isFo
   if (!frame) {
     return <div className={`${styles.miniBar} ${styles.miniBarEmpty}`} />
   }
-  const empty = Math.max(0, 100 - frame.bee - frame.brood - frame.honey)
+  const comb = combOf(frame)
   return (
     <div className={styles.miniBar}>
-      <div style={{ flex: frame.bee,   background: BAR.bee   }} />
-      <div style={{ flex: frame.brood, background: BAR.brood }} />
-      <div style={{ flex: frame.honey, background: BAR.honey }} />
-      <div style={{ flex: empty,       background: BAR.empty }} />
+      {COMB_PARTS.map(part => <div key={part.key} style={{ flex: comb[part.key], background: part.color }} />)}
+      <div style={{ flex: comb.empty, background: BAR.empty }} />
     </div>
   )
 }
@@ -119,7 +118,7 @@ interface DetailPanelProps {
 }
 function DetailPanel({ stage, frameIndex, frameOffset, onClose, onEdit, onMemo, onAddStage }: DetailPanelProps) {
   const frame = stage.frames[frameIndex]
-  const empty = frame ? Math.max(0, 100 - frame.bee - frame.brood - frame.honey) : 100
+  const comb = combOf(frame)
   const displayNum = frameOffset + frameIndex + 1
 
   return (
@@ -132,12 +131,11 @@ function DetailPanel({ stage, frameIndex, frameOffset, onClose, onEdit, onMemo, 
       <div className={styles.detailBody}>
         {/* Compact horizontal composition — single row */}
         <div className={styles.compositionCompact}>
-          {([
-            { color: BAR.bee,   label: '蜂',   value: frame?.bee   ?? 0 },
-            { color: BAR.brood, label: '育児', value: frame?.brood ?? 0 },
-            { color: BAR.honey, label: '貯蜜', value: frame?.honey ?? 0 },
-            { color: BAR.empty, label: '空き', value: empty },
-          ] as const).map(({ color, label, value }) => (
+          {[
+            { color: BAR.bee, label: '蜂の量', value: frame?.bee ?? 0 },
+            ...COMB_PARTS.map(part => ({ color: part.color, label: part.label, value: comb[part.key] })),
+            { color: BAR.empty, label: '空き', value: comb.empty },
+          ].map(({ color, label, value }) => (
             <span key={label} className={styles.compositionChip}>
               <span className={styles.compositionChipDot} style={{ background: color }} />
               <span className={styles.compositionChipLabel}>{label}</span>
@@ -296,12 +294,7 @@ export function FrameViewerScreen({
 
           {/* Legend */}
           <div className={styles.legend}>
-            {([
-              { color: BAR.bee,   label: '蜂' },
-              { color: BAR.brood, label: '育児' },
-              { color: BAR.honey, label: '貯蜜' },
-              { color: BAR.empty, label: '空き' },
-            ] as const).map(({ color, label }) => (
+            {[...COMB_PARTS, { color: BAR.empty, label: '空き' }].map(({ color, label }) => (
               <span key={label} className={styles.legendItem}>
                 <span className={styles.legendDot} style={{ background: color }} />
                 {label}
