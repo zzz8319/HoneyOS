@@ -1,3 +1,4 @@
+import { ClipboardList as ClipboardListGlyph } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { ChevronLeft, X, ClipboardList, Camera, Brain } from 'lucide-react'
 import { ErrorBanner } from '../../components'
@@ -145,7 +146,7 @@ export function ColonyDetailScreen({
         {/* ===== 空状態 ===== */}
         {isEmpty && (
           <div className={styles.emptyWrap}>
-            <span className={styles.emptyEmoji}>📋</span>
+            <span className={styles.emptyEmoji}><ClipboardListGlyph size={40} aria-hidden /></span>
             <p className={styles.emptyTitle}>内検記録がありません</p>
             <p className={styles.emptyDesc}>最初の内検を記録して、蜂群の状態を管理しましょう。</p>
           </div>

@@ -1,3 +1,4 @@
+import { Sparkles as SparklesGlyph, X as XGlyph } from 'lucide-react'
 import { useState, useRef, useId, useEffect, useCallback } from 'react'
 import {
   X,
@@ -28,51 +29,19 @@ interface Props {
 
 function BrainAiIcon({ size = 22 }: { size?: number }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#1E3A5F"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Left lobe — rounded organic shape */}
-      <path d="M12 6.5C12 6.5 10 5 7.5 5.5C5 6 4 8 4 9.5C4 11 4.8 12.2 6 12.8C4.8 13.5 4 14.8 4 16.2C4 18.3 5.8 20 8 20C9.2 20 10.3 19.5 11 18.7" />
-      {/* Right lobe — mirror */}
-      <path d="M12 6.5C12 6.5 14 5 16.5 5.5C19 6 20 8 20 9.5C20 11 19.2 12.2 18 12.8C19.2 13.5 20 14.8 20 16.2C20 18.3 18.2 20 16 20C14.8 20 13.7 19.5 13 18.7" />
-      {/* Central sulcus (top stem) */}
-      <path d="M12 5.5 L12 6.5" strokeWidth="2" />
-      {/* Left intra-lobe fissure */}
-      <path d="M6.5 10.5 C7.5 10 8.5 10.5 9 11.5" strokeWidth="1.3" />
-      <path d="M6.2 14.5 C7 14 8.2 14.5 8.8 15.5" strokeWidth="1.3" />
-      {/* Right intra-lobe fissure */}
-      <path d="M17.5 10.5 C16.5 10 15.5 10.5 15 11.5" strokeWidth="1.3" />
-      <path d="M17.8 14.5 C17 14 15.8 14.5 15.2 15.5" strokeWidth="1.3" />
-      {/* Neural spark dots */}
-      <circle cx="12" cy="12.5" r="1" fill="#1E3A5F" stroke="none" />
-    </svg>
+    <SparklesGlyph size={size} color="#1E3A5F" aria-hidden />
   )
 }
 
 function CloseSmIcon() {
   return (
-    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
+    <XGlyph size={16} aria-hidden />
   )
 }
 
 function ClearIcon() {
   return (
-    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-      <circle cx="12" cy="12" r="10" />
-      <line x1="15" y1="9" x2="9" y2="15" />
-      <line x1="9" y1="9" x2="15" y2="15" />
-    </svg>
+    <XGlyph size={16} aria-hidden />
   )
 }
 

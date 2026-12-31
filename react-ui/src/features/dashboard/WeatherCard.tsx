@@ -1,4 +1,4 @@
-import { CheckCircle2, XCircle } from 'lucide-react'
+import { CheckCircle2, Droplets, Sun, Wind, XCircle } from 'lucide-react'
 import type { WeatherData } from './mockData'
 import styles from './WeatherCard.module.css'
 
@@ -43,7 +43,7 @@ function Sparkline({ values }: SparklineProps) {
       </div>
 
       <div className={styles.sparkBody}>
-        <p className={styles.sparkTitle}>過去24時間の気温（℃）</p>
+        <p className={styles.sparkTitle}>今日の気温（℃）</p>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="none"
@@ -108,17 +108,17 @@ export function WeatherCard({ data }: WeatherCardProps) {
         </div>
         <div className={styles.tempRow}>
           <div className={styles.tempBlock}>
-            <span className={styles.weatherEmoji} aria-hidden>☀️</span>
+            <Sun className={styles.weatherEmoji} size={32} aria-hidden />
             <span className={styles.tempVal}>—</span>
           </div>
           <div className={styles.metaBlock}>
             <div className={styles.metaItem}>
-              <span className={styles.metaEmoji} aria-hidden>💧</span>
+              <Droplets className={styles.metaEmoji} size={16} aria-hidden />
               <span className={styles.metaKey}>湿度</span>
               <span className={styles.metaVal}>—</span>
             </div>
             <div className={styles.metaItem}>
-              <span className={styles.metaEmoji} aria-hidden>💨</span>
+              <Wind className={styles.metaEmoji} size={16} aria-hidden />
               <span className={styles.metaKey}>風速</span>
               <span className={styles.metaVal}>—</span>
             </div>
@@ -139,18 +139,18 @@ export function WeatherCard({ data }: WeatherCardProps) {
       {/* 気温 + メタ情報 */}
       <div className={styles.tempRow}>
         <div className={styles.tempBlock}>
-          <span className={styles.weatherEmoji} aria-hidden>☀️</span>
+          <Sun className={styles.weatherEmoji} size={32} aria-hidden />
           <span className={styles.tempVal}>{tempC.toFixed(1)}</span>
           <span className={styles.tempUnit}>°C</span>
         </div>
         <div className={styles.metaBlock}>
           <div className={styles.metaItem}>
-            <span className={styles.metaEmoji} aria-hidden>💧</span>
+            <Droplets className={styles.metaEmoji} size={16} aria-hidden />
             <span className={styles.metaKey}>湿度</span>
             <span className={styles.metaVal}>{humidity}%</span>
           </div>
           <div className={styles.metaItem}>
-            <span className={styles.metaEmoji} aria-hidden>💨</span>
+            <Wind className={styles.metaEmoji} size={16} aria-hidden />
             <span className={styles.metaKey}>風速</span>
             <span className={styles.metaVal}>{windMs.toFixed(1)} m/s</span>
           </div>
@@ -170,6 +170,9 @@ export function WeatherCard({ data }: WeatherCardProps) {
 
       {/* スパークライン */}
       <Sparkline values={tempHistory} />
+      <a className={styles.credit} href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+        天気データ: Open-Meteo.com
+      </a>
     </div>
   )
 }

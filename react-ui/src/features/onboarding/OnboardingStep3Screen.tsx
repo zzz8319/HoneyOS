@@ -1,3 +1,4 @@
+import { Bug as BugGlyph } from 'lucide-react'
 import { useState } from 'react'
 import { ChevronLeft, User, MapPin, Layers, Check, WifiOff, AlertTriangle } from 'lucide-react'
 import type { OnboardingStep3ViewState } from './types'
@@ -49,19 +50,7 @@ function buildData(vs: OnboardingStep3ViewState): ProfileData | null {
 /* 蜂アイコン (SVG インライン) */
 function BeeIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-      {/* 胴体 */}
-      <ellipse cx="9" cy="9.5" rx="3.5" ry="4.5" stroke="currentColor" strokeWidth="1.4" />
-      {/* 縞 */}
-      <line x1="5.5" y1="8.5" x2="12.5" y2="8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="5.5" y1="10.5" x2="12.5" y2="10.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-      {/* 翅 */}
-      <ellipse cx="6.5" cy="6" rx="2.2" ry="1.3" stroke="currentColor" strokeWidth="1.2" transform="rotate(-20 6.5 6)" />
-      <ellipse cx="11.5" cy="6" rx="2.2" ry="1.3" stroke="currentColor" strokeWidth="1.2" transform="rotate(20 11.5 6)" />
-      {/* 触角 */}
-      <path d="M7.5 5 C7 3.5 6 3 5.5 2.5" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-      <path d="M10.5 5 C11 3.5 12 3 12.5 2.5" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-    </svg>
+    <BugGlyph size={18} aria-hidden />
   )
 }
 

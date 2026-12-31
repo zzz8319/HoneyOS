@@ -1,3 +1,4 @@
+import { ArrowLeft as ArrowLeftGlyph, Calendar as CalendarGlyph, Camera as CameraGlyph, CameraOff as CameraOffGlyph, Check as CheckGlyph, ChevronDown as ChevronDownGlyph, ChevronRight as ChevronRightGlyph, Clock as ClockGlyph, Droplet as DropletGlyph, Info as InfoGlyph, Link as LinkGlyph, Lock as LockGlyph, Search as SearchGlyph, Snowflake as SnowflakeGlyph, Split as SplitGlyph, Syringe as SyringeGlyph, Utensils as UtensilsGlyph, X as XGlyph } from 'lucide-react'
 import { useState, useRef, useCallback, useEffect } from 'react'
 import type { WorkRecordViewState, WorkType, WorkRecordColony, WorkRecordApiary } from './types'
 import { FEED_TYPES, FEED_UNITS, LINKED_CONTEXT, NEW_CONTEXT } from './mockData'
@@ -8,144 +9,85 @@ import { safeApiaryName } from '../../lib/farmName'
 
 function BackIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M19 12H5M12 5l-7 7 7 7" />
-    </svg>
+    <ArrowLeftGlyph size={24} aria-hidden />
   )
 }
 
 function ChevronDownIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6 9l6 6 6-6" />
-    </svg>
+    <ChevronDownGlyph size={size} aria-hidden />
   )
 }
 
 function ChevronRightIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M9 18l6-6-6-6" />
-    </svg>
+    <ChevronRightGlyph size={20} aria-hidden />
   )
 }
 
 function LockIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </svg>
+    <LockGlyph size={14} aria-hidden />
   )
 }
 
 function CalendarIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
+    <CalendarGlyph size={18} aria-hidden />
   )
 }
 
 function ClockIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
-    </svg>
+    <ClockGlyph size={18} aria-hidden />
   )
 }
 
 function CameraIcon() {
   return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-      <circle cx="12" cy="13" r="4" />
-    </svg>
+    <CameraGlyph size={28} aria-hidden />
   )
 }
 
 function InfoIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <line x1="12" y1="16" x2="12" y2="12" />
-      <line x1="12" y1="8" x2="12.01" y2="8" />
-    </svg>
+    <InfoGlyph size={15} aria-hidden />
   )
 }
 
 function LinkIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white"
-      strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-    </svg>
+    <LinkGlyph size={18} color="white" aria-hidden />
   )
 }
 
 function CloseIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
+    <XGlyph size={14} aria-hidden />
   )
 }
 
 function XIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
+    <XGlyph size={18} aria-hidden />
   )
 }
 
 function SearchIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="11" cy="11" r="8" />
-      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-    </svg>
+    <SearchGlyph size={16} aria-hidden />
   )
 }
 
 function CheckIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
+    <CheckGlyph size={16} aria-hidden />
   )
 }
 
 function CameraOffIcon() {
   return (
-    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      {/* Camera body */}
-      <path d="M6 20a5 5 0 0 0-5 5v24a5 5 0 0 0 5 5h40a5 5 0 0 0 5-5V25a5 5 0 0 0-5-5h-8l-5-8H27l-5 8H6z"
-        fill="#F3F4F6" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Lens circle */}
-      <circle cx="26" cy="34" r="9" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="2" />
-      {/* Slash line across entire icon */}
-      <line x1="8" y1="8" x2="56" y2="56" stroke="#DC2626" strokeWidth="4" strokeLinecap="round" />
-    </svg>
+    <CameraOffGlyph size={64} color="#F3F4F6" aria-hidden />
   )
 }
 
@@ -158,107 +100,40 @@ function Spinner() {
 // 採蜜：蜂蜜瓶（丸みある胴体＋蓋＋蜜ライン）
 function HarvestIcon({ active }: { active: boolean }) {
   const stroke = active ? 'var(--color-primary, #E39A16)' : '#334155'
-  const fill = active ? '#FEF3C7' : '#F1F5F9'
   return (
-    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      {/* 瓶蓋 */}
-      <rect x="12" y="5" width="8" height="4" rx="1.5" fill={fill} stroke={stroke} strokeWidth="1.7" />
-      {/* 瓶の首 */}
-      <rect x="13" y="9" width="6" height="2.5" fill={fill} stroke={stroke} strokeWidth="1.5" />
-      {/* 瓶の胴体（下が広い） */}
-      <path d="M10 12 Q9 14 9 18 Q9 25 16 25 Q23 25 23 18 Q23 14 22 12 Z"
-        fill={fill} stroke={stroke} strokeWidth="1.7" strokeLinejoin="round" />
-      {/* 蜜ライン */}
-      <line x1="12" y1="18" x2="20" y2="18" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
-      <line x1="12" y1="21" x2="20" y2="21" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+    <DropletGlyph size={28} color={stroke} aria-hidden />
   )
 }
 
 // 給餌：給餌ドリンカー（逆さ瓶＋皿型トレー）
 function FeedIcon({ active }: { active: boolean }) {
   const stroke = active ? 'var(--color-primary, #E39A16)' : '#334155'
-  const fill = active ? '#FEF3C7' : '#F1F5F9'
   return (
-    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      {/* 逆さ瓶の胴体 */}
-      <rect x="12" y="6" width="8" height="13" rx="3" fill={fill} stroke={stroke} strokeWidth="1.7" />
-      {/* 瓶口（下） */}
-      <rect x="14" y="19" width="4" height="2.5" fill={fill} stroke={stroke} strokeWidth="1.5" />
-      {/* 皿型トレー */}
-      <path d="M8 22 Q8 26 16 26 Q24 26 24 22 Z"
-        fill={fill} stroke={stroke} strokeWidth="1.7" strokeLinejoin="round" />
-      {/* 液体ライン（瓶内） */}
-      <line x1="13" y1="13" x2="19" y2="13" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+    <UtensilsGlyph size={28} color={stroke} aria-hidden />
   )
 }
 
 // 治療：温度計
 function TreatmentIcon({ active }: { active: boolean }) {
   const stroke = active ? 'var(--color-primary, #E39A16)' : '#334155'
-  const fill = active ? '#FEF3C7' : '#F1F5F9'
-  const bulbFill = active ? '#E39A16' : '#94A3B8'
   return (
-    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      {/* 温度計の管 */}
-      <rect x="14" y="5" width="4" height="16" rx="2" fill={fill} stroke={stroke} strokeWidth="1.7" />
-      {/* 水銀柱 */}
-      <rect x="15.2" y="10" width="1.6" height="10" rx="0.8" fill={bulbFill} />
-      {/* 球部 */}
-      <circle cx="16" cy="23" r="4" fill={bulbFill} stroke={stroke} strokeWidth="1.7" />
-      {/* 目盛り */}
-      <line x1="18" y1="9" x2="20" y2="9" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="18" y1="12" x2="20" y2="12" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="18" y1="15" x2="20" y2="15" stroke={stroke} strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
+    <SyringeGlyph size={28} color={stroke} aria-hidden />
   )
 }
 
 // 分蜂：植物の芽・二股に分かれる枝
 function SwarmIcon({ active }: { active: boolean }) {
   const stroke = active ? 'var(--color-primary, #E39A16)' : '#334155'
-  const fill = active ? '#FEF3C7' : '#F1F5F9'
   return (
-    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      {/* 中央の茎 */}
-      <line x1="16" y1="26" x2="16" y2="16" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      {/* 左枝 */}
-      <path d="M16 16 Q12 12 10 8" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" fill="none" />
-      {/* 右枝 */}
-      <path d="M16 16 Q20 12 22 8" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" fill="none" />
-      {/* 左の芽（楕円の葉） */}
-      <ellipse cx="9" cy="7" rx="3.5" ry="2.5" fill={fill} stroke={stroke} strokeWidth="1.5"
-        transform="rotate(-20 9 7)" />
-      {/* 右の芽（楕円の葉） */}
-      <ellipse cx="23" cy="7" rx="3.5" ry="2.5" fill={fill} stroke={stroke} strokeWidth="1.5"
-        transform="rotate(20 23 7)" />
-    </svg>
+    <SplitGlyph size={28} color={stroke} aria-hidden />
   )
 }
 
 // 越冬：雪の結晶（6方向＋中心円）
 function WinterIcon({ active }: { active: boolean }) {
   const stroke = active ? 'var(--color-primary, #E39A16)' : '#334155'
-  const fill = active ? '#FEF3C7' : '#F1F5F9'
   return (
-    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      {/* 縦軸 */}
-      <line x1="16" y1="5" x2="16" y2="27" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      {/* 横軸 */}
-      <line x1="5" y1="16" x2="27" y2="16" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      {/* 斜め軸 */}
-      <line x1="8.5" y1="8.5" x2="23.5" y2="23.5" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      <line x1="23.5" y1="8.5" x2="8.5" y2="23.5" stroke={stroke} strokeWidth="1.7" strokeLinecap="round" />
-      {/* 上の枝刺 */}
-      <line x1="13" y1="9" x2="16" y2="12" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
-      <line x1="19" y1="9" x2="16" y2="12" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
-      {/* 下の枝刺 */}
-      <line x1="13" y1="23" x2="16" y2="20" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
-      <line x1="19" y1="23" x2="16" y2="20" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
-      {/* 中心円 */}
-      <circle cx="16" cy="16" r="2.5" fill={fill} stroke={stroke} strokeWidth="1.5" />
-    </svg>
+    <SnowflakeGlyph size={28} color={stroke} aria-hidden />
   )
 }
 

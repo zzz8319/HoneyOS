@@ -1,3 +1,4 @@
+import { Inbox as InboxGlyph, TriangleAlert as TriangleAlertGlyph, Search as SearchGlyph } from 'lucide-react'
 import { useState, useMemo, useEffect } from 'react'
 import { Search, Map, Plus } from 'lucide-react'
 import { AppHeader, BottomNav, EmptyState, ErrorBanner } from '../../components'
@@ -242,7 +243,7 @@ export function ColonySummaryScreen({
         {/* ===== 空状態 ===== */}
         {viewState === 'empty' && (
           <EmptyState
-            emoji="🐝"
+            icon={InboxGlyph}
             title="蜂群がまだありません"
             description="最初の蜂群を追加して管理を始めましょう。"
             actionLabel="＋ 蜂群を追加"
@@ -253,7 +254,7 @@ export function ColonySummaryScreen({
         {/* ===== エラー状態 ===== */}
         {(viewState === 'error' || (viewState === 'normal' && dataError)) && (
           <EmptyState
-            emoji="⚠️"
+            icon={TriangleAlertGlyph}
             title="データを読み込めません"
             description="ネットワーク接続を確認してから再試行してください。"
             actionLabel="再読み込み"
@@ -266,7 +267,7 @@ export function ColonySummaryScreen({
           <>
             {!hasResults ? (
               <EmptyState
-                emoji="🔍"
+                icon={SearchGlyph}
                 title="条件に合う蜂群がありません"
                 description="検索条件やフィルターを変更してください。"
               />

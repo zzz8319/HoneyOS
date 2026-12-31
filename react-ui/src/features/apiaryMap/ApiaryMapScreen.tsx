@@ -1,3 +1,4 @@
+import { LocateFixed as LocateFixedGlyph } from 'lucide-react'
 import { useState, useCallback } from 'react'
 import {
   ArrowLeft, Search, MapPin, Flower2,
@@ -221,13 +222,7 @@ function AlertMarker({ apiary }: { apiary: Apiary }) {
 // ── Crosshair SVG (current location icon) ────────────────────────────────────
 function CrosshairIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="10" cy="10" r="3.5" stroke="#1F2937" strokeWidth="1.8" fill="none" />
-      <line x1="10" y1="1" x2="10" y2="5.5" stroke="#1F2937" strokeWidth="1.8" strokeLinecap="round" />
-      <line x1="10" y1="14.5" x2="10" y2="19" stroke="#1F2937" strokeWidth="1.8" strokeLinecap="round" />
-      <line x1="1" y1="10" x2="5.5" y2="10" stroke="#1F2937" strokeWidth="1.8" strokeLinecap="round" />
-      <line x1="14.5" y1="10" x2="19" y2="10" stroke="#1F2937" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
+    <LocateFixedGlyph size={20} color="#1F2937" aria-hidden />
   )
 }
 

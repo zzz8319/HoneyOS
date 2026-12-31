@@ -1,3 +1,4 @@
+import { Calendar as CalendarGlyph, ChartColumn as ChartColumnGlyph, Check as CheckGlyph, ChevronRight as ChevronRightGlyph, CircleAlert as CircleAlertGlyph, Droplet as DropletGlyph, Hexagon as HexagonGlyph, Sparkles as SparklesGlyph, Sun as SunGlyph, TriangleAlert as TriangleAlertGlyph, Warehouse as WarehouseGlyph, WifiOff as WifiOffGlyph } from 'lucide-react'
 import { useState } from 'react'
 import { HiveBeeMark } from '../../components/icons/HiveBeeMark'
 import { QueenMark } from '../../components/icons/QueenMark'
@@ -11,150 +12,75 @@ export type { CompleteViewState }
 
 function CheckSvg() {
   return (
-    <svg className={styles.checkSvg} viewBox="0 0 24 24" aria-hidden="true">
-      <polyline points="5,12 10,17 19,8" />
-    </svg>
+    <CheckGlyph className={styles.checkSvg} aria-hidden />
   )
 }
 
 function WarnTriangle() {
   return (
-    <svg className={styles.warnTriangle} viewBox="0 0 18 18" aria-hidden="true">
-      <path d="M9 2L16.5 15.5H1.5L9 2z" strokeLinejoin="round" />
-      <line x1="9" y1="7" x2="9" y2="11" />
-      <circle cx="9" cy="13" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
+    <TriangleAlertGlyph className={styles.warnTriangle} aria-hidden />
   )
 }
 
 function ChevronRight({ cls }: { cls?: string }) {
   return (
-    <svg className={cls ?? styles.warnChevron} viewBox="0 0 16 16" aria-hidden="true">
-      <polyline points="6,4 10,8 6,12" />
-    </svg>
+    <ChevronRightGlyph className={cls ?? styles.warnChevron} aria-hidden />
   )
 }
 
 function SunIcon() {
   return (
-    <svg className={styles.sunIcon} viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.5" />
-      <line x1="12" y1="3"   x2="12" y2="5"   />
-      <line x1="12" y1="19"  x2="12" y2="21"  />
-      <line x1="3"  y1="12"  x2="5"  y2="12"  />
-      <line x1="19" y1="12"  x2="21" y2="12"  />
-      <line x1="5.6"  y1="5.6"  x2="7"   y2="7"   />
-      <line x1="17"   y1="17"   x2="18.4" y2="18.4"/>
-      <line x1="17"   y1="5.6"  x2="18.4" y2="7"   />
-      <line x1="5.6"  y1="17"   x2="7"   y2="18.4" />
-    </svg>
+    <SunGlyph className={styles.sunIcon} aria-hidden />
   )
 }
 
 function HiveIcon() {
   return (
-    <svg className={styles.hiveIcon} viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2"  y="7"  width="20" height="4.5" rx="1" />
-      <rect x="2"  y="13" width="20" height="4.5" rx="1" />
-      <line x1="7"  y1="7"  x2="7"  y2="17.5" />
-      <line x1="12" y1="7"  x2="12" y2="17.5" />
-      <line x1="17" y1="7"  x2="17" y2="17.5" />
-    </svg>
+    <WarehouseGlyph className={styles.hiveIcon} aria-hidden />
   )
 }
 
 function CalendarIcon() {
   return (
-    <svg className={styles.calIcon} viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <line x1="3"  y1="10" x2="21" y2="10" />
-      <line x1="8"  y1="3"  x2="8"  y2="7"  />
-      <line x1="16" y1="3"  x2="16" y2="7"  />
-    </svg>
+    <CalendarGlyph className={styles.calIcon} aria-hidden />
   )
 }
 
 // AI chip/circuit icon — square chip with pins on sides
 function AiChipIcon() {
   return (
-    <svg className={styles.aiChipIcon} viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="7" y="7" width="10" height="10" rx="1.5" />
-      {/* left pins */}
-      <line x1="7" y1="9.5"  x2="4" y2="9.5"  />
-      <line x1="7" y1="12"   x2="4" y2="12"   />
-      <line x1="7" y1="14.5" x2="4" y2="14.5" />
-      {/* right pins */}
-      <line x1="17" y1="9.5"  x2="20" y2="9.5"  />
-      <line x1="17" y1="12"   x2="20" y2="12"   />
-      <line x1="17" y1="14.5" x2="20" y2="14.5" />
-      {/* top pins */}
-      <line x1="9.5"  y1="7" x2="9.5"  y2="4" />
-      <line x1="14.5" y1="7" x2="14.5" y2="4" />
-      {/* bottom pins */}
-      <line x1="9.5"  y1="17" x2="9.5"  y2="20" />
-      <line x1="14.5" y1="17" x2="14.5" y2="20" />
-      {/* inner cross */}
-      <line x1="10" y1="12" x2="14" y2="12" />
-      <line x1="12" y1="10" x2="12" y2="14" />
-    </svg>
+    <SparklesGlyph className={styles.aiChipIcon} aria-hidden />
   )
 }
 
 function WifiOffIcon() {
   return (
-    <svg className={styles.stateIconSvg} viewBox="0 0 48 48" aria-hidden="true">
-      <line x1="4" y1="4" x2="44" y2="44" strokeWidth="2.5" />
-      <path d="M8 18 A22 22 0 0 1 36 10" />
-      <path d="M12 24 A16 16 0 0 1 30 19" />
-      <path d="M18 30 A8 8 0 0 1 28 27" />
-      <circle cx="24" cy="36" r="2" fill="currentColor" stroke="none" />
-    </svg>
+    <WifiOffGlyph className={styles.stateIconSvg} aria-hidden />
   )
 }
 
 function AlertCircleIcon() {
   return (
-    <svg className={styles.stateIconSvg} viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="20" strokeWidth="2.5" />
-      <line x1="24" y1="14" x2="24" y2="26" strokeWidth="2.5" />
-      <circle cx="24" cy="32" r="1.5" fill="currentColor" stroke="none" />
-    </svg>
+    <CircleAlertGlyph className={styles.stateIconSvg} aria-hidden />
   )
 }
 
 // Metric row icons (18×18 visible area)
 function MetricIcon({ type }: { type: 'bee' | 'brood' | 'honey' | 'strength' }) {
-  const BASE = {
-    width: 18, height: 18, viewBox: '0 0 18 18', fill: 'none',
-    strokeWidth: 1.8, strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const, 'aria-hidden': true as const,
-  }
   if (type === 'bee') return <HiveBeeMark size={18} color="var(--color-text-secondary)" />
   if (type === 'strength') {
     return (
-      <svg {...BASE} stroke="var(--color-text-secondary)">
-        <rect x="1.5" y="10" width="3.5" height="6.5" rx="0.5" />
-        <rect x="7"   y="6"  width="3.5" height="10.5" rx="0.5" />
-        <rect x="12.5" y="2" width="3.5" height="14.5" rx="0.5" />
-      </svg>
+      <ChartColumnGlyph color="var(--color-text-secondary)" aria-hidden />
     )
   }
   if (type === 'brood') {
     return (
-      <svg {...BASE} stroke="#DC2626">
-        <ellipse cx="9" cy="9" rx="5.5" ry="7" />
-        <line x1="5.5" y1="6.5"  x2="12.5" y2="6.5"  />
-        <line x1="5.5" y1="9"    x2="12.5" y2="9"    />
-        <line x1="5.5" y1="11.5" x2="12.5" y2="11.5" />
-      </svg>
+      <HexagonGlyph color="#DC2626" aria-hidden />
     )
   }
   // honey
   return (
-    <svg {...BASE} stroke="#D97706">
-      <path d="M9 2 C5 2 2.5 5.5 2.5 9.5 C2.5 13.5 5.5 16 9 16 C12.5 16 15.5 13.5 15.5 9.5 C15.5 5.5 13 2 9 2Z" />
-      <path d="M5.5 10 C5.5 7.5 7 6.5 9 6.5 C11 6.5 12.5 7.5 12.5 10" />
-    </svg>
+    <DropletGlyph color="#D97706" aria-hidden />
   )
 }
 

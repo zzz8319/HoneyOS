@@ -1,3 +1,5 @@
+import { TriangleAlert as TriangleAlertGlyph } from 'lucide-react'
+import { Inbox as InboxGlyph } from 'lucide-react'
 import { useState } from 'react'
 import { ArrowLeft, ChevronLeft, ChevronRight, MoreVertical, Plus, ChevronRight as ChevronRightSmall } from 'lucide-react'
 import { HiveBeeMark, QueenMark } from '../../components/icons'
@@ -332,7 +334,7 @@ export function FrameViewerScreen({
 
         {isEmpty && (
           <div className={styles.centerState}>
-            <span className={styles.stateIcon}>🐝</span>
+            <span className={styles.stateIcon}><InboxGlyph size={40} aria-hidden /></span>
             <h2 className={styles.stateTitle}>内検記録がありません</h2>
             <p className={styles.stateDesc}>この蜂群にはまだ内検記録がありません。</p>
           </div>
@@ -340,7 +342,7 @@ export function FrameViewerScreen({
 
         {isError && (
           <div className={styles.centerState}>
-            <span className={styles.stateIcon}>⚠️</span>
+            <span className={styles.stateIcon}><TriangleAlertGlyph size={40} aria-hidden /></span>
             <h2 className={styles.stateTitle}>記録を取得できませんでした</h2>
             <p className={styles.stateDesc}>ネットワークエラーが発生しました。</p>
             <button className={styles.retryBtn} type="button" onClick={() => window.location.reload()}>再試行</button>

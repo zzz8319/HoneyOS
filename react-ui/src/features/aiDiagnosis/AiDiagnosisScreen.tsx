@@ -1,3 +1,4 @@
+import { ArrowLeft as ArrowLeftGlyph, Check as CheckGlyph, ChevronRight as ChevronRightGlyph, CircleAlert as CircleAlertGlyph, EllipsisVertical as EllipsisVerticalGlyph, Info as InfoGlyph, List as ListGlyph, Maximize2 as Maximize2Glyph, RefreshCw as RefreshCwGlyph, Save as SaveGlyph, WifiOff as WifiOffGlyph, X as XGlyph } from 'lucide-react'
 import { useState, useEffect, useRef } from 'react'
 import type { DiagnosisViewState, DiagnosisData, DetectionItem, Severity } from './types'
 import { MOCK_DIAGNOSIS_DATA } from './mockData'
@@ -44,108 +45,73 @@ const DETECTION_OVERLAYS = [
 
 function BackIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <ArrowLeftGlyph size={24} aria-hidden />
   )
 }
 
 function MoreIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="5" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="19" r="1.5" fill="currentColor"/>
-    </svg>
+    <EllipsisVerticalGlyph size={24} aria-hidden />
   )
 }
 
 function AlertCircleIcon({ size = 20 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="10" cy="10" r="9" stroke="currentColor" strokeWidth="1.5"/>
-      <path d="M10 6v5M10 13.5v.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-    </svg>
+    <CircleAlertGlyph size={size} aria-hidden />
   )
 }
 
 function ChevronRightIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <ChevronRightGlyph size={size} aria-hidden />
   )
 }
 
 function CloseIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-    </svg>
+    <XGlyph size={size} aria-hidden />
   )
 }
 
 function ExpandIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M11 3h4v4M7 15H3v-4M14 7l-4 4M4 11l4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <Maximize2Glyph size={18} aria-hidden />
   )
 }
 
 function InfoIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.3"/>
-      <path d="M8 7v5M8 5.5v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-    </svg>
+    <InfoGlyph size={16} aria-hidden />
   )
 }
 
 function ListIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M3 5h12M3 9h12M3 13h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-    </svg>
+    <ListGlyph size={18} aria-hidden />
   )
 }
 
 function SaveDocIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="12" height="13" rx="1.5" stroke="currentColor" strokeWidth="1.3"/>
-      <path d="M5 7h6M5 10h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-      <path d="M5 2v3h6V2" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
-    </svg>
+    <SaveGlyph size={16} aria-hidden />
   )
 }
 
 function RefreshIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M13.5 8a5.5 5.5 0 01-9.4 3.9L2.5 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-      <path d="M2.5 8a5.5 5.5 0 019.4-3.9L13.5 2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-      <path d="M13.5 2v3.5h-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <RefreshCwGlyph size={16} aria-hidden />
   )
 }
 
 function CheckIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M3 8l4 4 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <CheckGlyph size={16} aria-hidden />
   )
 }
 
 function WifiOffIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M2 2l12 12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-      <path d="M8 12a0.8 0.8 0 110 1.6A0.8 0.8 0 018 12z" fill="currentColor"/>
-      <path d="M3.2 7.2a7 7 0 012.5-1.6M10.3 5.6a7 7 0 012.5 1.6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-      <path d="M5 10a3.5 3.5 0 013-1.2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-    </svg>
+    <WifiOffGlyph size={16} aria-hidden />
   )
 }
 

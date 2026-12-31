@@ -1,3 +1,4 @@
+import { ChevronDown as ChevronDownGlyph, EllipsisVertical as EllipsisVerticalGlyph } from 'lucide-react'
 import { useState, useRef, useCallback, useMemo, useEffect } from 'react'
 import {
   Calendar, MapPin, ChevronRight, ChevronUp,
@@ -19,19 +20,13 @@ import styles from './ColonyComparisonScreen.module.css'
 // ── Inline SVG icons ──────────────────────────────────────────────────────
 function IconMore() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="5" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-      <circle cx="12" cy="19" r="1.5" fill="currentColor"/>
-    </svg>
+    <EllipsisVerticalGlyph size={24} aria-hidden />
   )
 }
 
 function IconChevronDown({ size = 14 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 5l4 4 4-4"/>
-    </svg>
+    <ChevronDownGlyph size={size} aria-hidden />
   )
 }
 
