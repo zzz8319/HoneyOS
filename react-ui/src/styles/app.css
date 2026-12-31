@@ -8,6 +8,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* every screen stays in the phone-width column on wide displays */
+#root {
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--color-bg);
+}
+
 button { font: inherit; cursor: pointer; }
 
 a { color: inherit; }

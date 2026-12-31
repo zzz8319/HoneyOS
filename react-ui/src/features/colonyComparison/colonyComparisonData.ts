@@ -1,5 +1,6 @@
 import type { ComparisonApiary } from './types'
 import { SERIES_COLORS } from '../colonyTrend/mockData'
+import { safeApiaryName } from '../../lib/farmName'
 
 interface RawFarm   { id: string; name: string }
 interface RawColony { id: string; name: string; farmId: string | null }
@@ -36,7 +37,7 @@ export function buildComparisonData(
   const colonyList = colonies as RawColony[]
   const recList   = inspRecords as RawInsp[]
 
-  const farmMap = new Map(farmList.map(f => [String(f.id), f.name]))
+  const farmMap = new Map(farmList.map(f => [String(f.id), safeApiaryName(f.name)]))
 
   const byColony = new Map<string, RawInsp[]>()
   for (const r of recList) {
@@ -65,6 +66,6 @@ export function buildComparisonData(
     }
   })
 
-  const apiaries: ComparisonApiary[] = farmList.map(f => ({ id: String(f.id), name: f.name }))
+  const apiaries: ComparisonApiary[] = farmList.map(f => ({ id: String(f.id), name: safeApiaryName(f.name) }))
   return { histories, apiaries }
 }

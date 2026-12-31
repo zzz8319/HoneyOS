@@ -2,6 +2,7 @@ import { useState, useRef, useCallback, useEffect } from 'react'
 import type { WorkRecordViewState, WorkType, WorkRecordColony, WorkRecordApiary } from './types'
 import { FEED_TYPES, FEED_UNITS, LINKED_CONTEXT, NEW_CONTEXT } from './mockData'
 import styles from './WorkRecordScreen.module.css'
+import { safeApiaryName } from '../../lib/farmName'
 
 // ── SVG Icons ──────────────────────────────────────────────────────────────
 
@@ -496,12 +497,12 @@ export function WorkRecordScreen({ viewState, onBack, onSuccess }: WorkRecordScr
       .then(([farms, colonies]) => {
         const farmList = farms as Array<{ id: string; name: string }>
         const colonyList = colonies as Array<{ id: string; name: string; farmId: string | null }>
-        const farmMap = new Map(farmList.map(f => [String(f.id), f.name]))
+        const farmMap = new Map(farmList.map(f => [String(f.id), safeApiaryName(f.name)]))
         const builtColonies: WorkRecordColony[] = colonyList.map(c => {
           const farmId = c.farmId ? String(c.farmId) : 'unknown'
           return { id: c.id, name: c.name, apiaryId: farmId, apiaryName: farmMap.get(farmId) ?? '養蜂場なし' }
         })
-        const builtApiaries: WorkRecordApiary[] = farmList.map(f => ({ id: String(f.id), name: f.name }))
+        const builtApiaries: WorkRecordApiary[] = farmList.map(f => ({ id: String(f.id), name: safeApiaryName(f.name) }))
         setDbColonies(builtColonies)
         setDbApiaries(builtApiaries)
       })

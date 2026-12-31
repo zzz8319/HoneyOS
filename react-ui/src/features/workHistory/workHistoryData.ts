@@ -1,4 +1,5 @@
 import type { WorkHistoryRecord, WorkHistoryApiary, WorkHistoryWorkType } from './types'
+import { safeApiaryName } from '../../lib/farmName'
 
 interface RawWork {
   id: string
@@ -40,7 +41,7 @@ export function buildWorkHistoryData(
   const colonyList = colonies as RawColony[]
   const recList = workRecords as RawWork[]
 
-  const farmMap = new Map(farmList.map(f => [String(f.id), f.name]))
+  const farmMap = new Map(farmList.map(f => [String(f.id), safeApiaryName(f.name)]))
   const colonyMap = new Map(colonyList.map(c => [c.id, { name: c.name, farmId: c.farmId ? String(c.farmId) : null }]))
 
   const records: WorkHistoryRecord[] = recList.map(r => {
@@ -71,6 +72,6 @@ export function buildWorkHistoryData(
     }
   })
 
-  const apiaries: WorkHistoryApiary[] = farmList.map(f => ({ id: String(f.id), name: f.name }))
+  const apiaries: WorkHistoryApiary[] = farmList.map(f => ({ id: String(f.id), name: safeApiaryName(f.name) }))
   return { records, apiaries }
 }

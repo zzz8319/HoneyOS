@@ -1,5 +1,6 @@
 import type { ColonyTrendData, TrendPoint, Metric, ColonySeries, RadarData } from './mockData'
 import { SERIES_COLORS } from './mockData'
+import { safeApiaryName } from '../../lib/farmName'
 
 interface RawFarm   { id: string; name: string }
 interface RawColony { id: string; name: string; farmId: string | null }
@@ -28,7 +29,7 @@ export function buildColonyTrendData(
   const colonyList = colonies as RawColony[]
   const recList   = inspRecords as RawInsp[]
 
-  const farmMap = new Map(farmList.map(f => [String(f.id), f.name]))
+  const farmMap = new Map(farmList.map(f => [String(f.id), safeApiaryName(f.name)]))
 
   // Per-colony records sorted ascending by date
   const byColony = new Map<string, RawInsp[]>()

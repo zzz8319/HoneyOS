@@ -2,6 +2,7 @@
  * HoneyDB からの生データを ColonyListData 形式へ変換するユーティリティ
  */
 import type { ColonyListData, ColonyListItem, ColonyStatus, Composition, CompositionDelta } from './mockData'
+import { safeApiaryName } from '../../lib/farmName'
 
 interface RawColony {
   id: string
@@ -81,7 +82,7 @@ export function buildColonyListData(
   const colonyList = colonies as RawColony[]
   const recordList = inspRecords as RawInspRecord[]
 
-  const farmMap = new Map<string, string>(farmList.map(f => [String(f.id), f.name]))
+  const farmMap = new Map<string, string>(farmList.map(f => [String(f.id), safeApiaryName(f.name)]))
 
   // 蜂群ごとに最新2件の内検記録を取得（compositionDelta 計算用）
   const byColony = new Map<string, RawInspRecord[]>()
@@ -140,7 +141,7 @@ export function buildColonyListData(
     .filter(f => apiaryMap.has(String(f.id)))
     .map(f => ({
       id: String(f.id),
-      name: f.name,
+      name: safeApiaryName(f.name),
       colonies: apiaryMap.get(String(f.id)) ?? [],
     }))
 

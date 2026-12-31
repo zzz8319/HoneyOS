@@ -8,6 +8,7 @@ import {
   type SelectableColony, type SortMode,
 } from './mockData'
 import styles from './InspectionStartScreen.module.css'
+import { safeApiaryName } from '../../lib/farmName'
 
 export type InspectionStartViewState =
   | 'normal' | 'selected' | 'empty' | 'loading' | 'error' | 'offline'
@@ -215,7 +216,7 @@ export function InspectionStartScreen({
         type RawFarm = Record<string, unknown>
         type RawColony = Record<string, unknown>
         type RawInsp = Record<string, unknown>
-        const farmMap = new Map((farms as RawFarm[]).map(f => [String(f.id), String(f.name)]))
+        const farmMap = new Map((farms as RawFarm[]).map(f => [String(f.id), safeApiaryName(f.name)]))
         const lastInspMap = new Map<string, RawInsp>()
         for (const r of (inspRecords as RawInsp[])) {
           const cid = String(r.colony)
