@@ -206,6 +206,8 @@ export function InspectionStartScreen({
   const [sortMode, setSortMode]         = useState<SortMode>('recommended')
   const [dbColonies, setDbColonies] = useState<SelectableColony[] | null>(null)
 
+  const [temperatureText, setTemperatureText] = useState('')
+
   useEffect(() => {
     if (isLoading || isError || isEmpty) return
     const db = window.HoneyDB
@@ -290,7 +292,6 @@ export function InspectionStartScreen({
 
   const [inspDate, setInspDate] = useState(todayIso)
   const [weather, setWeather]   = useState('晴れ')
-  const [temperatureText, setTemperatureText] = useState('')
   const temperature = temperatureText === '' ? null : Number(temperatureText)
 
   const apiaryTabs = useMemo(() => [
