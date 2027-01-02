@@ -5,6 +5,7 @@ import { ArrowLeft, ChevronDown, Plus } from 'lucide-react'
 import type { FrameRecord, StageRecord, QueenStatus, InspectionSession, RecordViewState } from './types'
 import { DEFAULT_SESSION, getInitialStages, getInitialEditPos } from './mockData'
 import { createEmptyStages, draftKey, loadTodaysDraft } from './initialRecord'
+import { estimateBees } from '../../lib/beeCount'
 import { COMB_PARTS, combOf, withPart } from './comb'
 import { DraftStore } from './InspectionDraftStore'
 import { resolveInitialInspectionMode } from '../../lib/inspectionMode'
@@ -400,7 +401,7 @@ export function InspectionRecordScreen({
   const canSave     = allFilled && !isSaving
 
   const estimated = stages.reduce((sum, st) =>
-    sum + st.frames.reduce((fs, f) => f ? fs + Math.round(f.bee / 100 * 10000) : fs, 0), 0)
+    sum + estimateBees(st.frames), 0)
 
   // Stage toggling
   const toggleStage = useCallback((stageId: string) => {
