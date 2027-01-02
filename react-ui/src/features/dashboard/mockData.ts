@@ -22,7 +22,8 @@ export interface ColonySummaryItem {
   name: string
   status: ColonyStatus
   score: number
-  delta: number
+  /** null until there is an earlier record to compare with */
+  delta: number | null
 }
 
 export interface ColonySummary {

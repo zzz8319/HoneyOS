@@ -23,13 +23,6 @@ function BarChart({ colonies }: { colonies: ColonySummaryItem[] }) {
 
       {/* プロットエリア */}
       <div className={styles.plotArea}>
-        {/* 注意ライン（赤破線） */}
-        <div
-          className={styles.warnDash}
-          style={{ bottom: `${WARN_LINE}%` }}
-          aria-label={`注意ライン ${WARN_LINE}`}
-        />
-
         {/* 棒グループ */}
         {colonies.map(c => {
           const rated = c.status !== 'unrated'
@@ -38,25 +31,28 @@ function BarChart({ colonies }: { colonies: ColonySummaryItem[] }) {
             : c.status === 'good'   ? styles.barGood
             : c.status === 'warn' ? styles.barWarn
             : styles.barDanger
-          const deltaUp = c.delta >= 0
+          const delta = rated ? c.delta : null
+          const deltaUp = (delta ?? 0) >= 0
           return (
             <div
               key={c.id}
               className={styles.barGroup}
-              aria-label={rated ? `${c.name} スコア${c.score} 前回比${deltaUp ? '+' : ''}${c.delta}` : `${c.name} 未評価`}
+              aria-label={rated ? `${c.name} スコア${c.score}${delta === null ? '' : ` 前回比${deltaUp ? '+' : ''}${delta}`}` : `${c.name} 未評価`}
             >
-              {/* スコア値（バー上部） */}
-              <span className={styles.scoreLabel}>{rated ? c.score : '—'}</span>
-              {/* バー本体 */}
-              <div
-                className={`${styles.bar} ${barCls}`}
-                style={{ height: `${rated ? c.score : 0}%` }}
-              />
+              {/* bar and warning line share this track, so the line matches the score */}
+              <div className={styles.track}>
+                <div className={styles.warnDash} style={{ bottom: `${WARN_LINE}%` }} aria-hidden />
+                <div
+                  className={`${styles.bar} ${barCls}`}
+                  style={{ height: `${rated ? c.score : 0}%` }}
+                />
+                <span className={styles.scoreLabel} style={{ bottom: `${rated ? c.score : 0}%` }}>{rated ? c.score : '—'}</span>
+              </div>
               {/* X軸ラベル: 群名 */}
               <span className={styles.xName}>{c.name}</span>
               {/* 前回比 */}
               <span className={deltaUp ? styles.deltaUp : styles.deltaDown}>
-                {rated ? `${deltaUp ? '↑' : '↓'}${Math.abs(c.delta)}` : '\u00a0'}
+                {delta === null ? '\u00a0' : `${deltaUp ? '↑' : '↓'}${Math.abs(delta)}`}
               </span>
             </div>
           )

@@ -5,7 +5,8 @@ import { useState, useEffect } from 'react'
 import { ClipboardCheck } from 'lucide-react'
 import { AppHeader, BottomNav, EmptyState, ErrorBanner } from '../../components'
 import type { TabId } from '../../components'
-import { AlertBanner } from './AlertBanner'
+import { TodayList } from './TodayList'
+import { buildTodayList, type TodayItem } from './todayData'
 import { WeatherCard } from './WeatherCard'
 import { ColonySummaryCard } from './ColonySummaryCard'
 import { WeeklyStatsCard } from './WeeklyStatsCard'
@@ -21,7 +22,8 @@ interface DashboardScreenProps {
   onTabChange?: (tab: TabId) => void
   onStartInspection?: () => void
   onNotifClick?: () => void
-  onAlertColonies?: () => void
+  onColonyDetail?: (colonyId: string) => void
+  onOpenWork?: () => void
   onMethodClick?: () => void
   onAddColony?: () => void
 }
@@ -32,13 +34,15 @@ export function DashboardScreen({
   onTabChange,
   onStartInspection,
   onNotifClick,
-  onAlertColonies,
+  onColonyDetail,
+  onOpenWork,
   onMethodClick,
   onAddColony,
 }: DashboardScreenProps) {
   const [dashData, setDashData] = useState<DashboardData | null>(null)
   const [dataError, setDataError] = useState(false)
 
+  const [todayItems, setTodayItems] = useState<TodayItem[]>([])
   const [liveWeather, setLiveWeather] = useState<WeatherData | null>(null)
 
   useEffect(() => {
@@ -62,6 +66,14 @@ export function DashboardScreen({
             .then(w => { if (!cancelled) setLiveWeather(w) })
             .catch(() => {})
         }
+        // tasks are optional here: the colony list still works without them
+        const now = new Date()
+        const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-')
+        Promise.resolve(db.loadTasks?.() ?? [])
+          .catch(() => [])
+          .then(tasks => {
+            if (!cancelled) setTodayItems(buildTodayList(colonies as unknown[], inspRecords as unknown[], tasks as unknown[], today))
+          })
         setDashData(buildDashboardData(
           farms as unknown[],
           colonies as unknown[],
@@ -76,7 +88,6 @@ export function DashboardScreen({
   }, [viewState])
 
   const farmName = dashData?.farmName ?? ''
-  const alertColonyCount = dashData?.alertColonyCount ?? 0
   const weather = liveWeather ?? dashData?.weather
   const colonies = dashData?.colonies
   const weekly = dashData?.weekly
@@ -105,13 +116,6 @@ export function DashboardScreen({
         <ErrorBanner
           message="データの取得に失敗しました。再度お試しください。"
           severity="critical"
-        />
-      )}
-
-      {(viewState === 'normal' || viewState === 'offline') && (
-        <AlertBanner
-          colonyCount={alertColonyCount}
-          onTap={onAlertColonies}
         />
       )}
 
@@ -191,6 +195,11 @@ export function DashboardScreen({
 
         {(viewState === 'normal' || viewState === 'offline') && dashData && (
           <>
+            {colonies!.total > 0 && (
+              <section aria-label="今日見るべき蜂群">
+                <TodayList items={todayItems} onColony={onColonyDetail} onTask={onOpenWork} />
+              </section>
+            )}
             <section aria-label="内検コンディション">
               <WeatherCard data={weather ?? null} />
             </section>

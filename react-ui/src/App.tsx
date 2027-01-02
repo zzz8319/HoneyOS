@@ -814,10 +814,8 @@ export default function App() {
               onNotifClick={() => navigateTo('notification-center')}
               onAddColony={() => navigateTo('colony-create')}
               onMethodClick={() => alert('蜂群の強さは、直近の内検の枠平均から「蜂量×0.6＋育児量×0.4」で計算した簡易指標です。')}
-              onAlertColonies={() => {
-                setActiveTab('farms')
-                setViewState('normal')
-              }}
+              onColonyDetail={(id) => { setSelectedColonyId(id); navigateTo('colony-detail') }}
+              onOpenWork={() => goTab('work')}
             />
           )}
 

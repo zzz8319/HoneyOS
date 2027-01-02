@@ -106,7 +106,7 @@ export function buildDashboardData(
       name: c.name,
       status: scoreOfFrames(latest?.frames) === null ? 'unrated' : healthOf(currScore),
       score: currScore,
-      delta: prev ? currScore - prevScore : 0,
+      delta: prev ? currScore - prevScore : null,
     }
   })
 
