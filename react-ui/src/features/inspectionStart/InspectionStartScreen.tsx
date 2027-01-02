@@ -1,3 +1,4 @@
+import { apiaryCoords, fetchWeather } from '../../lib/weather'
 import { Inbox as InboxGlyph } from 'lucide-react'
 import { useState, useMemo, useEffect } from 'react'
 import {
@@ -127,16 +128,18 @@ function ColonyCard({ colony, selected, onSelect, disabled }: ColonyCardProps) {
         />
 
         {/* 下段: 蜂量前回比 / 前回内検日 */}
-        <div className={styles.cardBottom}>
-          <span className={styles.prevLabel}>蜂量の前回比</span>
-          <span className={isUp ? styles.deltaUp : styles.deltaDown}>
-            {beeDeltaPct(colony.bee, colony.prevBee)}
-          </span>
-          <span className={styles.prevSep}>前回</span>
-          <span className={styles.prevDate}>
-            {colony.prevInspDate}（{colony.prevInspRelLabel}）
-          </span>
-        </div>
+        {colony.prevInspDate && (
+          <div className={styles.cardBottom}>
+            <span className={styles.prevLabel}>蜂量の前回比</span>
+            <span className={isUp ? styles.deltaUp : styles.deltaDown}>
+              {beeDeltaPct(colony.bee, colony.prevBee)}
+            </span>
+            <span className={styles.prevSep}>前回</span>
+            <span className={styles.prevDate}>
+              {colony.prevInspDate}（{colony.prevInspRelLabel}）
+            </span>
+          </div>
+        )}
       </div>
     </button>
   )
@@ -203,6 +206,8 @@ export function InspectionStartScreen({
   const [sortMode, setSortMode]         = useState<SortMode>('recommended')
   const [dbColonies, setDbColonies] = useState<SelectableColony[] | null>(null)
 
+  const [temperatureText, setTemperatureText] = useState('')
+
   useEffect(() => {
     if (isLoading || isError || isEmpty) return
     const db = window.HoneyDB
@@ -210,6 +215,12 @@ export function InspectionStartScreen({
     let cancelled = false
     Promise.all([db.loadFarms(), db.loadColonies(), db.loadInspRecords()])
       .then(([farms, colonies, inspRecords]) => {
+        const coords = apiaryCoords(farms as unknown[])
+        if (coords) {
+          fetchWeather(coords)
+            .then(w => setTemperatureText(t => t === '' ? String(Math.round(w.tempC)) : t))
+            .catch(() => {}) // optional: the field stays empty
+        }
         if (cancelled) return
         type RawFarm = Record<string, unknown>
         type RawColony = Record<string, unknown>
@@ -226,7 +237,7 @@ export function InspectionStartScreen({
           const id = String(c.id)
           const name = String(c.name)
           const farmId = c.farmId != null ? String(c.farmId) : null
-          const farmName = farmId ? (farmMap.get(farmId) ?? '不明') : '不明'
+          const farmName = farmId ? (farmMap.get(farmId) ?? '養蜂場未設定') : '養蜂場未設定'
           const farmKey = farmId ?? 'unknown'
           const lastInsp = lastInspMap.get(id)
           let daysAgo: number | null = null
@@ -281,7 +292,6 @@ export function InspectionStartScreen({
 
   const [inspDate, setInspDate] = useState(todayIso)
   const [weather, setWeather]   = useState('晴れ')
-  const [temperatureText, setTemperatureText] = useState('')
   const temperature = temperatureText === '' ? null : Number(temperatureText)
 
   const apiaryTabs = useMemo(() => [

@@ -1,3 +1,4 @@
+import { estimateBees } from '../../lib/beeCount'
 import { COMB_PARTS, combOf } from '../inspectionRecord/comb'
 import { TriangleAlert as TriangleAlertGlyph } from 'lucide-react'
 import { Inbox as InboxGlyph } from 'lucide-react'
@@ -212,9 +213,7 @@ export function FrameViewerScreen({
     onEdit?.(target, record)
   }
 
-  const estimatedBees = record.stages.reduce((sum, st) =>
-    sum + st.frames.reduce((fs, f) =>
-      f ? fs + Math.round(f.bee / 100 * 10000) : fs, 0), 0)
+  const estimatedBees = record.stages.reduce((sum, st) => sum + estimateBees(st.frames), 0)
 
   const stageOffsets = (() => {
     const map: Record<string, number> = {}

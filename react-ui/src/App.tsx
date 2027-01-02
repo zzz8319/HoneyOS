@@ -8,6 +8,7 @@ import type { ColonyDetailViewState } from './features/colonyDetail'
 import { InspectionStartScreen } from './features/inspectionStart'
 import type { InspectionStartViewState } from './features/inspectionStart'
 import { InspectionRecordScreen } from './features/inspectionRecord'
+import { estimateBees } from './lib/beeCount'
 import { DraftStore } from './features/inspectionRecord/InspectionDraftStore'
 import { draftKey } from './features/inspectionRecord/initialRecord'
 import type { RecordViewState } from './features/inspectionRecord'
@@ -729,7 +730,7 @@ export default function App() {
                 weather: inspectionSession.weather,
                 tempCelsius: inspectionTemperature,
                 queenStatus: (queenStatus as 'laying' | 'unconfirmed' | 'concern') ?? 'unconfirmed',
-                estimatedBeeCount: filled.length * Math.round(avgBee * 3),
+                estimatedBeeCount: estimateBees(frames),
                 strengthScore: score,
                 stageSummary: { stageCount: stages.length, totalFrames, recordedFrames: filled.length },
                 previousInspDate: null,
