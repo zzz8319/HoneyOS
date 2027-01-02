@@ -8,6 +8,7 @@ import type { ColonyDetailViewState } from './features/colonyDetail'
 import { InspectionStartScreen } from './features/inspectionStart'
 import type { InspectionStartViewState } from './features/inspectionStart'
 import { InspectionRecordScreen } from './features/inspectionRecord'
+import { INSPECTION_INTERVAL_DAYS } from './lib/colonyHealth'
 import { addDays } from './lib/reminder'
 import { estimateBees } from './lib/beeCount'
 import { DraftStore } from './features/inspectionRecord/InspectionDraftStore'
@@ -714,7 +715,7 @@ export default function App() {
               const totalFrames = stages.reduce((s, st) => s + (st.frames as unknown[]).length, 0)
               // Suggest next inspection 14 days out
               const d = new Date(inspectionSession.inspDate)
-              const next = new Date(d.getTime() + 14 * 86400000)
+              const next = new Date(d.getTime() + INSPECTION_INTERVAL_DAYS * 86400000)
               const DOW = ['日', '月', '火', '水', '木', '金', '土']
               const suggestedDate = `${next.getFullYear()}年${next.getMonth()+1}月${next.getDate()}日（${DOW[next.getDay()]}）`
               const inspDateFormatted = (() => {
@@ -742,7 +743,7 @@ export default function App() {
                   { key: 'strength', label: '簡易強さ', current: score,  previous: null, unit: '' },
                 ],
                 aiDiagnosis: null,
-                nextInspection: { daysBefore: 1, suggestedDate, userDate: null, dateIso: addDays(inspectionSession.inspDate, 14) },
+                nextInspection: { daysBefore: 1, suggestedDate, userDate: null, dateIso: addDays(inspectionSession.inspDate, INSPECTION_INTERVAL_DAYS) },
               })
             }
             setScreen('inspection-complete')

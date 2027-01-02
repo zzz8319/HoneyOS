@@ -1,7 +1,7 @@
 // SCR-009 蜂群詳細用ダミーデータ
 // 実データは将来 window.HoneyDB 経由で取得する
 
-export type ColonyDetailStatus = 'good' | 'warn' | 'danger'
+export type ColonyDetailStatus = 'good' | 'warn' | 'danger' | 'unknown'
 
 export interface InspectionPoint {
   id: string

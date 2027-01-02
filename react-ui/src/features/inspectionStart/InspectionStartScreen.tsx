@@ -1,3 +1,4 @@
+import { HEALTH_LABEL, INSPECTION_INTERVAL_DAYS, healthOf, scoreOfFrames } from '../../lib/colonyHealth'
 import { apiaryCoords, fetchWeather } from '../../lib/weather'
 import { Inbox as InboxGlyph } from 'lucide-react'
 import { useState, useMemo, useEffect } from 'react'
@@ -245,9 +246,15 @@ export function InspectionStartScreen({
             const d = new Date(String(lastInsp.date)); d.setHours(0, 0, 0, 0)
             daysAgo = Math.round((today.getTime() - d.getTime()) / 86400000)
           }
-          const status = daysAgo === null ? 'overdue' : daysAgo >= 14 ? 'overdue' : daysAgo >= 7 ? 'warn' : 'good'
-          const statusLabel = status === 'overdue' ? '期限超過' : status === 'warn' ? '！ 注意' : '✓ 良好'
-          const lastLabel = daysAgo === null ? '内検記録なし' : daysAgo === 0 ? '今日' : status === 'overdue' ? `${daysAgo}日未内検` : `${daysAgo}日前`
+          // same condition rule as the other screens; being overdue takes priority on the badge
+          const latest = (inspRecords as RawInsp[])
+            .filter(r => String(r.colony) === id)
+            .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0]
+          const score = scoreOfFrames(latest?.frames as Parameters<typeof scoreOfFrames>[0])
+          const overdue = daysAgo !== null && daysAgo > INSPECTION_INTERVAL_DAYS
+          const status = overdue || score === null ? 'overdue' : healthOf(score)
+          const statusLabel = overdue ? '期限超過' : score === null ? '未評価' : HEALTH_LABEL[healthOf(score)]
+          const lastLabel = daysAgo === null ? '内検記録なし' : daysAgo === 0 ? '今日' : overdue ? `${daysAgo}日未内検` : `${daysAgo}日前`
           // Compose bee/brood/honey/empty from inspection frames
           const colonyInspRecs = (inspRecords as RawInsp[])
             .filter(r => String(r.colony) === id)

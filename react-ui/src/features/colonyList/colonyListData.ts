@@ -1,3 +1,4 @@
+import { healthOf, scoreOfFrames, strengthScore } from '../../lib/colonyHealth'
 /**
  * HoneyDB からの生データを ColonyListData 形式へ変換するユーティリティ
  */
@@ -66,11 +67,14 @@ export function calcComposition(frames: RawFrame[]): Composition | null {
  * comp=null は内検なし・フレームなし・有効値なし のいずれかを示し、
  * すべて 'unknown' を返す（"未取得"と"実測危険"を区別する）。
  */
+function statusOfFrames(frames: RawFrame[]): ColonyStatus {
+  const score = scoreOfFrames(frames)
+  return score === null ? 'unknown' : healthOf(score)
+}
+
 export function colonyStatus(comp: Composition | null): ColonyStatus {
   if (comp === null) return 'unknown'
-  if (comp.bee < 25 || comp.brood < 10) return 'danger'
-  if (comp.bee < 35 || comp.brood < 18) return 'warn'
-  return 'good'
+  return healthOf(strengthScore(comp.bee, comp.brood))
 }
 
 export function buildColonyListData(
@@ -111,8 +115,6 @@ export function buildColonyListData(
     // null = "内検なし" または "有効フレームなし" のいずれか
     const rawComp = calcComposition(latestFrames)
     const prevRawComp = calcComposition(prevFrames)
-    // 内検記録自体がなければ statusComp=null（unknown扱い）
-    const statusComp = recs.length > 0 ? rawComp : null
     const composition: Composition = rawComp ?? EMPTY_COMPOSITION
     const prevComp: Composition = prevRawComp ?? EMPTY_COMPOSITION
     const compositionDelta: CompositionDelta = {
@@ -127,7 +129,7 @@ export function buildColonyListData(
       name: colony.name,
       apiaryId: farmId,
       apiaryName: farmName,
-      status: colonyStatus(statusComp),
+      status: statusOfFrames(latestFrames),
       lastInspectedAt: latest?.date ?? '',
       composition,
       compositionDelta,

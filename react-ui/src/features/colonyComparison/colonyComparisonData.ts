@@ -1,3 +1,4 @@
+import { strengthScore } from '../../lib/colonyHealth'
 import type { ComparisonApiary } from './types'
 import { SERIES_COLORS } from '../colonyTrend/mockData'
 import { safeApiaryName } from '../../lib/farmName'
@@ -51,7 +52,7 @@ export function buildComparisonData(
     const recs = byColony.get(c.id) ?? []
     const records = recs.map(r => {
       const comp = avgComp(r.frames ?? [])
-      const strength = Math.round(comp.bee * 0.6 + comp.brood * 0.4)
+      const strength = strengthScore(comp.bee, comp.brood)
       return { inspectedAt: r.date, strength, bee: comp.bee, brood: comp.brood, honey: comp.honey }
     })
     const prevStrength = records.length >= 2 ? records[records.length - 2].strength : (records[0]?.strength ?? 50)
