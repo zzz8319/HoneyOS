@@ -188,7 +188,7 @@ export function ColonyDetailScreen({
                 <button className={styles.popoverClose} onClick={() => setActiveInsp(null)}
                   aria-label="閉じる"><X size={14} /></button>
                 <p className={styles.popoverDate}>
-                  {shortDateLabel(activeInsp.date)} {activeInsp.time} {activeInsp.weather}
+                  {shortDateLabel(activeInsp.date)} {activeInsp.time} {activeInsp.weather}{activeInsp.temperature != null && ` ${activeInsp.temperature}℃`}
                 </p>
                 <p className={styles.popoverNote}>{activeInsp.note}</p>
                 <button

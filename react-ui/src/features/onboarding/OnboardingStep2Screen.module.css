@@ -151,7 +151,7 @@
 }
 
 .optionalText {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--color-text-secondary, #66707A);
   margin-left: 2px;
@@ -216,7 +216,7 @@
 
 .fieldError {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 13px;
   color: #DC2626;
 }
 
@@ -257,7 +257,7 @@
 
 .searchingText {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
 }
 
@@ -393,7 +393,7 @@
 }
 
 .colonyNamesHint {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   margin: 0;
 }
@@ -405,7 +405,7 @@
 }
 
 .colonyNameIndex {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-text-secondary, #66707A);
   flex-shrink: 0;

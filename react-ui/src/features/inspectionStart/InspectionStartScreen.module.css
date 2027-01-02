@@ -61,7 +61,7 @@
 }
 
 .progressStep {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--color-primary);
 }
@@ -178,7 +178,7 @@
 }
 
 .sortLabel {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary);
   white-space: nowrap;
   flex-shrink: 0;
@@ -195,7 +195,7 @@
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
-  font-size: 12px;
+  font-size: 13px;
   padding: 0 var(--space-2);
   appearance: none;
   cursor: pointer;
@@ -205,7 +205,7 @@
 .offlineBanner {
   background: var(--color-warn-soft);
   color: var(--color-warn);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
@@ -231,7 +231,7 @@
   border-radius: var(--radius-sm);
   background: none;
   color: var(--color-danger);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   padding: 6px 12px;
   cursor: pointer;
@@ -361,7 +361,7 @@
 }
 
 .apiaryText {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-secondary);
 }
 
@@ -375,7 +375,7 @@
 
 /* 状態バッジ */
 .badge {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: var(--radius-full);
@@ -388,7 +388,7 @@
 .badgeGood    { background: var(--color-ok-soft);     color: var(--color-ok); }
 
 .daysAgo {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
@@ -410,7 +410,7 @@
 }
 
 .compPct {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: #fff;
   font-variant-numeric: tabular-nums;
@@ -422,7 +422,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 11px;
+  font-size: 12px;
   flex-wrap: wrap;
 }
 
@@ -454,7 +454,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-secondary);
 }
 
@@ -466,7 +466,7 @@
 }
 
 .legendNote {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--color-text-secondary);
 }
 
@@ -541,7 +541,7 @@
 .prepRow:active { background: var(--color-bg); }
 
 .prepIcon { color: var(--color-text-secondary); flex-shrink: 0; }
-.prepKey  { font-size: 12px; color: var(--color-text-secondary); white-space: nowrap; }
+.prepKey  { font-size: 13px; color: var(--color-text-secondary); white-space: nowrap; }
 .prepVal  { flex: 1; font-size: 13px; font-weight: 600; color: var(--color-text); text-align: right; }
 .prepChevron { color: var(--color-text-secondary); flex-shrink: 0; }
 

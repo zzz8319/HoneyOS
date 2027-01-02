@@ -9,6 +9,7 @@ interface RawColony { id: string; name: string; farmId: string | null; [k: strin
 interface RawFarm   { id: string; name: string; [k: string]: unknown }
 interface RawFrame  { bee: number; brood: number; honey: number }
 interface RawInspRecord {
+  temperature?: number | null
   id: string; colony: string; date: string; time: string
   weather: string; frameMemo: string; frames?: RawFrame[]
   queenStatus: string | null; queenPresent: boolean | null
@@ -48,6 +49,7 @@ export function buildColonyDetail(
       date: r.date,
       time: r.time,
       weather: r.weather,
+      temperature: typeof r.temperature === 'number' ? r.temperature : null,
       note: r.frameMemo || '',
       bee: comp.bee,
       brood: comp.brood,

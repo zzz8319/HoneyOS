@@ -116,7 +116,7 @@
 }
 
 .required {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-danger, #DC2626);
   font-weight: 600;
 }
@@ -220,7 +220,7 @@
 
 /* ── Error text ─────────────────────────────────────────────── */
 .errorText {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-danger, #DC2626);
   margin-top: 2px;
 }
@@ -307,7 +307,7 @@
   padding: 3px 8px;
   background: #F3F4F6;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #9CA3AF;
   white-space: nowrap;
@@ -327,7 +327,7 @@
 }
 
 .previewDesc {
-  font-size: 12px;
+  font-size: 13px;
   color: #9CA3AF;
   line-height: 1.45;
   margin: 0;
@@ -383,7 +383,7 @@
 }
 
 .bottomHintText {
-  font-size: 12px;
+  font-size: 13px;
   color: #9CA3AF;
   line-height: 1.5;
 }

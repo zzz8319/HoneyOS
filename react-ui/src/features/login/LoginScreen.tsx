@@ -1,3 +1,4 @@
+import { LegalSheet, type LegalDoc } from '../../components/LegalSheet'
 import { useState, useId, useRef, type FormEvent } from 'react'
 import { AlertCircle, WifiOff, Eye, EyeOff } from 'lucide-react'
 import type { LoginViewState } from './types'
@@ -29,6 +30,7 @@ function HiveLogo() {
 }
 
 export function LoginScreen({ viewState = 'normal', onSuccess, onForgotPassword, onRegister }: Props) {
+  const [legal, setLegal] = useState<LegalDoc | null>(null)
   const emailId    = useId()
   const emailErrId = useId()
   const pwId       = useId()
@@ -241,10 +243,11 @@ export function LoginScreen({ viewState = 'normal', onSuccess, onForgotPassword,
 
       {/* ── フッター ── */}
       <footer className={styles.footer}>
-        <button type="button" className={styles.footerLink} onClick={() => alert('利用規約は準備中です。')}>利用規約</button>
+        <button type="button" className={styles.footerLink} onClick={() => setLegal('terms')}>利用規約</button>
         <span className={styles.footerSep} aria-hidden>|</span>
-        <button type="button" className={styles.footerLink} onClick={() => alert('プライバシーポリシーは準備中です。')}>プライバシーポリシー</button>
+        <button type="button" className={styles.footerLink} onClick={() => setLegal('privacy')}>プライバシーポリシー</button>
       </footer>
+      {legal && <LegalSheet doc={legal} onClose={() => setLegal(null)} />}
     </div>
   )
 }

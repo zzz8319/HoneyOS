@@ -27,7 +27,7 @@
 }
 
 .timestamp {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-secondary);
   display: block;
 }
@@ -35,7 +35,7 @@
 .detailLink {
   border: none;
   background: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: #2563EB;
   padding: 0;
@@ -71,7 +71,7 @@
 }
 
 .kpiLabel {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--color-text-secondary);
 }
 
@@ -84,20 +84,20 @@
 }
 
 .kpiUnit {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--color-text-secondary);
 }
 
 .deltaUp {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-ok);
   font-variant-numeric: tabular-nums;
 }
 
 .deltaDown {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-danger);
   font-variant-numeric: tabular-nums;

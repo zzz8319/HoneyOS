@@ -1,3 +1,4 @@
+import { ComingSoon } from './components/ComingSoon'
 import { useState, useEffect, useRef } from 'react'
 import { DashboardScreen } from './features/dashboard'
 import type { DashboardViewState } from './features/dashboard'
@@ -97,6 +98,11 @@ function readParam<T extends string>(key: string, valid: T[], fallback: T): T {
 
 const VALID_SCREENS = ['home', 'farms', 'colony-detail', 'inspection-start', 'inspection-record', 'frame-viewer', 'add-stage', 'apiary-map', 'inspection-complete', 'camera-images', 'ai-analysis', 'ai-diagnosis', 'recommended-work', 'work', 'task-create', 'work-record', 'work-history', 'report', 'colony-trend', 'colony-comparison', 'colony-create', 'apiary-create', 'password-reset', 'login', 'signup', 'onboarding-1', 'onboarding-2', 'onboarding-3', 'notification-center', 'sensor-detail', 'sensor-graph', 'settings'] as const
 type Screen = typeof VALID_SCREENS[number]
+
+const SAMPLE_ONLY_TITLES: Partial<Record<Screen, string>> = {
+  'camera-images': 'カメラ画像', 'ai-analysis': 'AI解析', 'ai-diagnosis': 'AI診断',
+  'recommended-work': 'おすすめの作業', 'sensor-detail': 'センサー', 'sensor-graph': 'センサーグラフ',
+}
 
 export default function App() {
   const [viewState, setViewState] = useState<ViewState>(() =>
@@ -456,6 +462,8 @@ export default function App() {
           onNext={() => setScreen('onboarding-2')}
           onSkip={() => setScreen('onboarding-2')}
         />
+      ) : SAMPLE_ONLY_TITLES[screen] && !import.meta.env.DEV ? (
+        <ComingSoon title={SAMPLE_ONLY_TITLES[screen]!} onBack={goBack} />
       ) : screen === 'sensor-graph' ? (
         <SensorGraphScreen
           viewState={sensorGraphState}
@@ -586,7 +594,6 @@ export default function App() {
           viewState={workHistoryState}
           onBack={goBack}
           onAddRecord={() => navigateTo('work-record')}
-          onRecordTap={() => navigateTo('work-record')}
           onAnalyze={() => navigateTo('report')}
           onTabChange={goTab}
         />

@@ -106,7 +106,7 @@
 .chipBadge {
   background: var(--color-danger, #DC2626);
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   border-radius: var(--radius-full, 9999px);
   padding: 1px 6px;
@@ -139,7 +139,7 @@
   background: none;
   border: 1px solid currentColor;
   color: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: var(--radius-sm, 8px);
@@ -172,7 +172,7 @@
 }
 
 .sectionLabel {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--color-text-secondary, #66707A);
   text-transform: uppercase;
@@ -275,7 +275,7 @@
 }
 
 .notifTime {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-secondary, #66707A);
   margin-top: 4px;
 }

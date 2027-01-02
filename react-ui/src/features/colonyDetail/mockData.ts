@@ -4,6 +4,7 @@
 export type ColonyDetailStatus = 'good' | 'warn' | 'danger' | 'unknown'
 
 export interface InspectionPoint {
+  temperature?: number | null
   id: string
   date: string       // 'YYYY-MM-DD'
   time: string       // 'HH:MM'

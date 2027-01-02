@@ -49,7 +49,7 @@
 }
 
 .headerSubtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   margin-top: 1px;
 }
@@ -61,7 +61,7 @@
   border: 1px solid #FDE68A;
   border-radius: var(--radius-sm, 8px);
   padding: 5px 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-warn, #D97706);
   display: flex;
   align-items: center;
@@ -196,7 +196,7 @@
   transform: translateY(-100%);
   background: #DC2626;
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 1px 5px;
   border-radius: 2px 2px 0 0;
@@ -210,7 +210,7 @@
   transform: translateY(-100%);
   background: #D97706;
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 1px 5px;
   border-radius: 2px 2px 0 0;
@@ -275,7 +275,7 @@
 .detectionDesc {
   margin-top: 4px;
   padding-left: 25px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   line-height: 1.5;
   text-align: left;
@@ -296,7 +296,7 @@
 }
 
 .disclaimerText {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   line-height: 1.4;
   margin: 0;
@@ -477,7 +477,7 @@
 }
 
 .modalSectionLabel {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--color-text-secondary, #66707A);
   margin: 0 0 4px;
@@ -556,13 +556,13 @@
 }
 
 .captionDanger {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: #FCA5A5;
 }
 
 .captionWarn {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: #FCD34D;
 }
