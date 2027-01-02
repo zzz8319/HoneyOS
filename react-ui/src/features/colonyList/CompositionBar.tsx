@@ -7,6 +7,9 @@ interface CompositionBarProps {
 }
 
 export function CompositionBar({ composition }: CompositionBarProps) {
+  // nothing recorded: do not show "0%" as if it had been measured
+  if (composition.bee + composition.brood + composition.honey === 0) return null
+
   return (
     <>
     <span className={styles.bee} aria-hidden>蜂の量 {composition.bee}%</span>

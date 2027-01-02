@@ -120,7 +120,7 @@ export function ColonyDetailScreen({
         <div className={styles.headerInfo}>
           <h1 className={styles.colonyName}>{colony?.name ?? ''}</h1>
           <span className={styles.location}>
-            {colony ? `${colony.apiaryName}・${colony.hiveName}` : ''}
+            {colony ? [colony.apiaryName, colony.hiveName].filter(Boolean).join('・') : ''}
           </span>
         </div>
         <span className={`${styles.badge} ${styles[STATUS_STYLE[colony?.status ?? 'good']]}`}>

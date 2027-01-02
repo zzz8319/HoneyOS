@@ -306,3 +306,13 @@
 .skelDate  { height: 12px; width: 50%; }
 .skelBar   { height: 7px; }
 .skelDelta { height: 12px; width: 80%; }
+
+.assignBtn {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+}

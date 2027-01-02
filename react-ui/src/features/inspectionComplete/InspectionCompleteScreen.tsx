@@ -1,3 +1,4 @@
+import { ReminderCard } from './ReminderCard'
 import { Calendar as CalendarGlyph, ChartColumn as ChartColumnGlyph, Check as CheckGlyph, ChevronRight as ChevronRightGlyph, CircleAlert as CircleAlertGlyph, Droplet as DropletGlyph, Hexagon as HexagonGlyph, Sparkles as SparklesGlyph, Sun as SunGlyph, TriangleAlert as TriangleAlertGlyph, Warehouse as WarehouseGlyph, WifiOff as WifiOffGlyph } from 'lucide-react'
 import { useState } from 'react'
 import { HiveBeeMark } from '../../components/icons/HiveBeeMark'
@@ -356,26 +357,35 @@ export function InspectionCompleteScreen({
       </div>
 
       {/* Section 6: Next inspection card */}
-      <div className={styles.card}>
-        <div className={styles.nextCard}>
-          <div className={styles.nextLeft}>
-            <CalendarIcon />
-            <div className={styles.nextDateWrap}>
-              <span className={styles.nextTitle}>次回内検</span>
-              <span className={styles.nextDate}>{displayDate}</span>
-              <span className={styles.nextSub}>
-                {reminderOn
-                  ? `${nextInspection.daysBefore}日後にリマインドします。`
-                  : 'リマインダーはオフです。'}
-              </span>
+      {nextInspection.dateIso ? (
+        <ReminderCard
+          key={data.inspectionId}
+          colonyId={data.colonyId}
+          colonyLabel={data.colonyLabel}
+          initialDate={nextInspection.dateIso}
+        />
+      ) : (
+        <div className={styles.card}>
+          <div className={styles.nextCard}>
+            <div className={styles.nextLeft}>
+              <CalendarIcon />
+              <div className={styles.nextDateWrap}>
+                <span className={styles.nextTitle}>次回内検</span>
+                <span className={styles.nextDate}>{displayDate}</span>
+                <span className={styles.nextSub}>
+                  {reminderOn
+                    ? `${nextInspection.daysBefore}日後にリマインドします。`
+                    : 'リマインダーはオフです。'}
+                </span>
+              </div>
+            </div>
+            <div className={styles.nextRight}>
+              <Toggle id="reminder-toggle" checked={reminderOn} onChange={setReminderOn} />
+              <button className={styles.editBtn} onClick={onEdit}>編集</button>
             </div>
           </div>
-          <div className={styles.nextRight}>
-            <Toggle id="reminder-toggle" checked={reminderOn} onChange={setReminderOn} />
-            <button className={styles.editBtn} onClick={onEdit}>編集</button>
-          </div>
         </div>
-      </div>
+      )}
 
       {/* Sections 7–9: CTAs */}
       <div className={styles.ctaSection}>

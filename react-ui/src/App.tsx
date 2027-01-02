@@ -8,6 +8,7 @@ import type { ColonyDetailViewState } from './features/colonyDetail'
 import { InspectionStartScreen } from './features/inspectionStart'
 import type { InspectionStartViewState } from './features/inspectionStart'
 import { InspectionRecordScreen } from './features/inspectionRecord'
+import { addDays } from './lib/reminder'
 import { estimateBees } from './lib/beeCount'
 import { DraftStore } from './features/inspectionRecord/InspectionDraftStore'
 import { draftKey } from './features/inspectionRecord/initialRecord'
@@ -741,7 +742,7 @@ export default function App() {
                   { key: 'strength', label: '簡易強さ', current: score,  previous: null, unit: '' },
                 ],
                 aiDiagnosis: null,
-                nextInspection: { daysBefore: 1, suggestedDate, userDate: null },
+                nextInspection: { daysBefore: 1, suggestedDate, userDate: null, dateIso: addDays(inspectionSession.inspDate, 14) },
               })
             }
             setScreen('inspection-complete')
