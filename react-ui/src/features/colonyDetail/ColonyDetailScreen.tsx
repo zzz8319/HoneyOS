@@ -120,7 +120,7 @@ export function ColonyDetailScreen({
         <div className={styles.headerInfo}>
           <h1 className={styles.colonyName}>{colony?.name ?? ''}</h1>
           <span className={styles.location}>
-            {colony ? `${colony.apiaryName}・${colony.hiveName}` : ''}
+            {colony ? [colony.apiaryName, colony.hiveName].filter(Boolean).join('・') : ''}
           </span>
         </div>
         <span className={`${styles.badge} ${styles[STATUS_STYLE[colony?.status ?? 'good']]}`}>
@@ -188,7 +188,7 @@ export function ColonyDetailScreen({
                 <button className={styles.popoverClose} onClick={() => setActiveInsp(null)}
                   aria-label="閉じる"><X size={14} /></button>
                 <p className={styles.popoverDate}>
-                  {shortDateLabel(activeInsp.date)} {activeInsp.time} {activeInsp.weather}
+                  {shortDateLabel(activeInsp.date)} {activeInsp.time} {activeInsp.weather}{activeInsp.temperature != null && ` ${activeInsp.temperature}℃`}
                 </p>
                 <p className={styles.popoverNote}>{activeInsp.note}</p>
                 <button

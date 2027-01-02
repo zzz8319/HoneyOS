@@ -52,7 +52,7 @@
 }
 
 .location {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-secondary);
   display: block;
 }
@@ -60,7 +60,7 @@
 /* 状態バッジ */
 .badge {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: var(--radius-full);
@@ -114,7 +114,7 @@
 }
 
 .betaBadge {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-text-secondary);
   background: var(--color-border);
@@ -140,14 +140,14 @@
 }
 
 .deltaUp {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-ok);
   font-variant-numeric: tabular-nums;
 }
 
 .deltaDown {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-danger);
   font-variant-numeric: tabular-nums;
@@ -165,7 +165,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--color-text-secondary);
 }
 
@@ -177,7 +177,7 @@
 }
 
 .legendNote {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--color-text-secondary);
 }
 
@@ -218,7 +218,7 @@
 
 .popoverDate {
   margin: 0 0 3px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--color-text);
   padding-right: 18px;
@@ -226,7 +226,7 @@
 
 .popoverNote {
   margin: 0 0 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text);
   line-height: 1.4;
 }
@@ -238,7 +238,7 @@
   border-radius: var(--radius-sm);
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.1s;
@@ -250,7 +250,7 @@
 .historyLink {
   border: none;
   background: none;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-primary);
   padding: 0;
@@ -263,7 +263,7 @@
 .betaNote {
   border: none;
   background: none;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--color-text-secondary);
   padding: 0;
   cursor: pointer;
@@ -290,7 +290,7 @@
 }
 
 .errorMsg {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-danger);
 }
 
@@ -299,7 +299,7 @@
   border-radius: var(--radius-sm);
   background: none;
   color: var(--color-danger);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   padding: 4px 10px;
   cursor: pointer;

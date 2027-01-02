@@ -196,7 +196,7 @@
 .floatCardIconGreen { background: #F0FDF4; color: #16A34A; }
 
 .floatCardLabel {
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-text, #17212B);
   text-align: center;
@@ -373,7 +373,7 @@
 
 .featureDesc {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   line-height: 1.55;
 }

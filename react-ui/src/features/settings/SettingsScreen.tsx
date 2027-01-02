@@ -1,3 +1,4 @@
+import { LegalSheet, type LegalDoc } from '../../components/LegalSheet'
 import { ChevronRight as ChevronRightGlyph } from 'lucide-react'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { clearUserCache } from '../../lib/clearUserCache'
@@ -193,6 +194,7 @@ export function SettingsScreen({
   onLogout,
   onDeleteAccount,
 }: SettingsScreenProps) {
+  const [legal, setLegal] = useState<LegalDoc | null>(null)
   const isOffline = viewState === 'offline'
 
   // Profile state — null until loaded from DB
@@ -1111,20 +1113,16 @@ export function SettingsScreen({
               <span className={styles.rowBadge}>近日公開</span>
             </button>
             <button
-              className={`${styles.row} ${styles.rowDisabled}`}
-              aria-label="利用規約（近日公開）"
-              disabled
+              className={styles.row}
+              onClick={() => setLegal('terms')}
             >
               <span className={styles.rowText}>利用規約</span>
-              <span className={styles.rowBadge}>近日公開</span>
             </button>
             <button
-              className={`${styles.row} ${styles.rowDisabled}`}
-              aria-label="プライバシーポリシー（近日公開）"
-              disabled
+              className={styles.row}
+              onClick={() => setLegal('privacy')}
             >
               <span className={styles.rowText}>プライバシーポリシー</span>
-              <span className={styles.rowBadge}>近日公開</span>
             </button>
             <div className={styles.infoRow}>
               <span className={styles.rowText}>アプリバージョン</span>
@@ -1137,6 +1135,7 @@ export function SettingsScreen({
       </div>
 
       {/* ── BottomNav ── */}
+      {legal && <LegalSheet doc={legal} onClose={() => setLegal(null)} />}
       <BottomNav activeTab={activeTab} onTabChange={onTabChange} />
 
       {/* ── Logout confirmation dialog ── */}

@@ -1,4 +1,5 @@
-import type { DashboardData, ColonySummaryItem, ColonyStatus, WeeklyStats } from './mockData'
+import { healthOf, scoreOfFrames, strengthScore } from '../../lib/colonyHealth'
+import type { DashboardData, ColonySummaryItem, WeeklyStats } from './mockData'
 import { safeApiaryName } from '../../lib/farmName'
 
 interface RawFarm   { id: string; name: string; [k: string]: unknown }
@@ -16,16 +17,6 @@ function avgComp(frames: RawFrame[]) {
     brood: Math.round(filled.reduce((s, f) => s + f.brood, 0) / n),
     honey: Math.round(filled.reduce((s, f) => s + f.honey, 0) / n),
   }
-}
-
-function score(bee: number, brood: number): number {
-  return Math.round(bee * 0.6 + brood * 0.4)
-}
-
-function colonyStatus(sc: number): ColonyStatus {
-  if (sc >= 60) return 'good'
-  if (sc >= 40) return 'warn'
-  return 'danger'
 }
 
 function buildWeeklyStats(workRecords: RawWork[]): WeeklyStats {
@@ -107,13 +98,13 @@ export function buildDashboardData(
     const latest = recs[0]
     const prev   = recs[1]
     const curr = avgComp(latest?.frames ?? [])
-    const currScore = score(curr.bee, curr.brood)
+    const currScore = strengthScore(curr.bee, curr.brood)
     const prevComp = avgComp(prev?.frames ?? [])
-    const prevScore = score(prevComp.bee, prevComp.brood)
+    const prevScore = strengthScore(prevComp.bee, prevComp.brood)
     return {
       id: c.id,
       name: c.name,
-      status: latest ? colonyStatus(currScore) : 'unrated',
+      status: scoreOfFrames(latest?.frames) === null ? 'unrated' : healthOf(currScore),
       score: currScore,
       delta: prev ? currScore - prevScore : 0,
     }

@@ -25,7 +25,7 @@
   margin: 0 4px;
 }
 .statLabel {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-secondary, #66707A);
 }
 .statValue {
@@ -45,7 +45,7 @@
 
 .tableDetails { margin-top: 8px; }
 .tableSummary {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-secondary, #66707A);
   cursor: pointer;
   padding: 4px 0;
@@ -53,7 +53,7 @@
 .dataTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 4px;
 }
 .dataTable th, .dataTable td {

@@ -38,6 +38,11 @@ export function ColonyTrendScreen({
   const [metricOpen,  setMetricOpen]  = useState(false)
   const [pickerOpen,  setPickerOpen]  = useState(false)
 
+  // Selected colony IDs (with assigned colors)
+  const [selectedIds, setSelectedIds] = useState<string[]>([...DEFAULT_COLONY_IDS])
+  // Active colony for detail card (default: A-03)
+  const [activeDetailId, setActiveDetailId] = useState<string>('a3')
+
   const [trendData, setTrendData] = useState<ColonyTrendData | null>(null)
   const [dataError, setDataError] = useState(false)
 
@@ -53,7 +58,12 @@ export function ColonyTrendScreen({
       .then(([farms, colonies, recs]) => {
         if (cancelled) return
         setDataError(false)
-        setTrendData(buildColonyTrendData(farms as unknown[], colonies as unknown[], recs as unknown[]))
+        const built = buildColonyTrendData(farms as unknown[], colonies as unknown[], recs as unknown[])
+        setTrendData(built)
+        // start with colonies that really exist, preferring ones with records
+        const ids = [...built.series].sort((a, b) => b.points.strength.length - a.points.strength.length).map(s => s.colonyId)
+        setSelectedIds(prev => prev.some(id => ids.includes(id)) ? prev : ids.slice(0, 3))
+        setActiveDetailId(prev => ids.includes(prev) ? prev : ids[0] ?? '')
       })
       .catch(() => {
         if (!cancelled) setDataError(true)
@@ -61,10 +71,6 @@ export function ColonyTrendScreen({
     return () => { cancelled = true }
   }, [viewState])
 
-  // Selected colony IDs (with assigned colors)
-  const [selectedIds, setSelectedIds] = useState<string[]>([...DEFAULT_COLONY_IDS])
-  // Active colony for detail card (default: A-03)
-  const [activeDetailId, setActiveDetailId] = useState<string>('a3')
 
   // trendData is guaranteed non-null after early returns below (for the normal render path)
   const allSeries = trendData?.series ?? []

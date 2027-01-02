@@ -51,7 +51,7 @@
 }
 
 .headerSubtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   margin-top: 1px;
 }
@@ -93,7 +93,7 @@
 }
 
 .stepLabel {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--color-text-secondary, #66707A);
   white-space: nowrap;
@@ -143,7 +143,7 @@
 }
 
 .cardSubtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   font-weight: 400;
 }
@@ -188,7 +188,7 @@
 }
 
 .inspSub {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   margin-top: 1px;
 }
@@ -244,7 +244,7 @@
   position: absolute;
   bottom: 4px;
   left: 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: #FFFFFF;
   text-shadow: 0 1px 2px rgba(0,0,0,0.7);
@@ -295,13 +295,13 @@
 }
 
 .actionTileLabel {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .maxWarning {
   padding: 0 12px 8px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-danger, #DC2626);
 }
 
@@ -310,14 +310,14 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-ok, #16A34A);
 }
 
 .dataDesc {
   padding: 0 12px 2px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   line-height: 1.3;
 }
@@ -350,7 +350,7 @@
 }
 
 .dataCellLabel {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--color-text-secondary, #66707A);
   line-height: 1.2;
 }
@@ -363,7 +363,7 @@
 }
 
 .dataCellDiff {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -372,7 +372,7 @@
 .diffDown { color: var(--color-danger, #DC2626); }
 
 .queenBadge {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: #FFFFFF;
   background: var(--color-danger, #DC2626);
@@ -386,7 +386,7 @@
 }
 
 .dataLinkText {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: #2563EB;
   display: flex;
@@ -421,7 +421,7 @@
   border-radius: var(--radius-full, 9999px);
   border: 1.5px solid var(--color-border, #E3E5E8);
   background: var(--color-surface, #FFFFFF);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--color-text-secondary, #66707A);
   cursor: pointer;
@@ -456,7 +456,7 @@
 
 .targetsError {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-danger, #DC2626);
 }
 
@@ -478,7 +478,7 @@
 }
 
 .securityText {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   line-height: 1.4;
 }
@@ -618,7 +618,7 @@
   border: 1px solid #FDE68A;
   border-radius: var(--radius-sm, 8px);
   padding: 5px 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-warn, #D97706);
   display: flex;
   align-items: center;
@@ -631,7 +631,7 @@
   border: 1px solid #FECACA;
   border-radius: var(--radius-sm, 8px);
   padding: 5px 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-danger, #DC2626);
   display: flex;
   align-items: flex-start;

@@ -33,6 +33,8 @@ export interface AiDiagnosis {
 
 export interface NextInspectionSuggestion {
   daysBefore: number
+  /** set for a real inspection: enables the working reminder */
+  dateIso?: string
   suggestedDate: string   // "2026年9月22日（火）"
   userDate: string | null
 }

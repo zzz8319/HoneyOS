@@ -52,7 +52,7 @@
 }
 
 .headerSubtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   line-height: 1.4;
   margin-top: 1px;
@@ -152,13 +152,13 @@
 }
 
 .groupSubDate {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-secondary, #66707A);
   line-height: 1.3;
 }
 
 .groupCount {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   flex-shrink: 0;
 }
@@ -226,7 +226,7 @@
   position: absolute;
   bottom: 6px;
   left: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #FFFFFF;
   text-shadow: 0 1px 2px rgba(0,0,0,0.6);
@@ -286,7 +286,7 @@
 }
 
 .liveFeedBadge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-text-secondary, #66707A);
   background: var(--color-border, #E3E5E8);
@@ -295,7 +295,7 @@
 }
 
 .liveFeedDesc {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-text-secondary, #66707A);
   margin: 3px 0 0;
   line-height: 1.5;

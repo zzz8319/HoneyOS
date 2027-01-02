@@ -1,3 +1,4 @@
+import { WorkRecordSheet } from './WorkRecordSheet'
 import { ArrowLeft as ArrowLeftGlyph, ChartColumn as ChartColumnGlyph, Check as CheckGlyph, ChevronDown as ChevronDownGlyph, ChevronRight as ChevronRightGlyph, Droplet as DropletGlyph, EllipsisVertical as EllipsisVerticalGlyph, Plus as PlusGlyph, Search as SearchGlyph, Snowflake as SnowflakeGlyph, Split as SplitGlyph, Syringe as SyringeGlyph, Utensils as UtensilsGlyph, X as XGlyph } from 'lucide-react'
 import { useState, useMemo, useEffect } from 'react'
 import type { WorkHistoryViewState, WorkHistoryWorkType, WorkHistoryRecord, WorkHistoryFilters, PeriodOption } from './types'
@@ -229,7 +230,6 @@ interface WorkHistoryScreenProps {
   viewState: WorkHistoryViewState
   onBack: () => void
   onAddRecord: () => void
-  onRecordTap: (recordId: string) => void
   onAnalyze: () => void
   onTabChange: (tab: import('../../components').TabId) => void
 }
@@ -240,10 +240,10 @@ export function WorkHistoryScreen({
   viewState,
   onBack,
   onAddRecord,
-  onRecordTap,
   onAnalyze,
   onTabChange,
 }: WorkHistoryScreenProps) {
+  const [openRecord, setOpenRecord] = useState<WorkHistoryRecord | null>(null)
   const isOffline = viewState === 'offline' || viewState === 'offline-no-cache'
 
   const initFilters = (): WorkHistoryFilters => {
@@ -626,7 +626,7 @@ export function WorkHistoryScreen({
                   <button
                     key={rec.id}
                     className={styles.card}
-                    onClick={() => onRecordTap(rec.id)}
+                    onClick={() => setOpenRecord(rec)}
                     aria-label={`${subtitle} ${formatDayTime(rec.performedDate, rec.performedTime)}`}
                   >
                     <WorkTypeCircleIcon workType={rec.workType} />
@@ -677,6 +677,7 @@ export function WorkHistoryScreen({
       <div className={styles.navSpacer} aria-hidden="true" />
 
       <BottomNav activeTab="work" onTabChange={onTabChange} />
+      {openRecord && <WorkRecordSheet record={openRecord} onClose={() => setOpenRecord(null)} />}
     </div>
   )
 }

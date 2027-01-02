@@ -97,12 +97,12 @@ describe('colonyStatus', () => {
     expect(colonyStatus({ bee: 0, brood: 20, honey: 10, empty: 70 })).toBe('danger')
   })
 
-  it('bee<35 → warn', () => {
-    expect(colonyStatus({ bee: 30, brood: 20, honey: 15, empty: 35 })).toBe('warn')
+  it('score 40–59 → warn', () => {
+    expect(colonyStatus({ bee: 50, brood: 30, honey: 15, empty: 35 })).toBe('warn')
   })
 
   it('正常値 → good', () => {
-    expect(colonyStatus({ bee: 40, brood: 25, honey: 15, empty: 20 })).toBe('good')
+    expect(colonyStatus({ bee: 80, brood: 30, honey: 15, empty: 20 })).toBe('good')
   })
 })
 
@@ -172,12 +172,12 @@ describe('buildColonyListData — status判定', () => {
 
   // ケースE: 正常値
   it('ケースE: 正常値 → good', () => {
-    const insp = [{ id: 'r1', colony: 'c1', date: '2026-10-01', frames: [{ bee: 40, brood: 25, honey: 15 }] }]
+    const insp = [{ id: 'r1', colony: 'c1', date: '2026-10-01', frames: [{ bee: 80, brood: 30, honey: 15 }] }]
     expect(getStatus(FARM, [BASE_COLONY], insp)).toBe('good')
   })
 
   it('ケースE: 注意値 → warn', () => {
-    const insp = [{ id: 'r1', colony: 'c1', date: '2026-10-01', frames: [{ bee: 30, brood: 20, honey: 15 }] }]
+    const insp = [{ id: 'r1', colony: 'c1', date: '2026-10-01', frames: [{ bee: 50, brood: 30, honey: 15 }] }]
     expect(getStatus(FARM, [BASE_COLONY], insp)).toBe('warn')
   })
 

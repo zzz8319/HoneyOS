@@ -1,3 +1,4 @@
+import { AssignApiarySheet } from './AssignApiarySheet'
 import { Inbox as InboxGlyph, TriangleAlert as TriangleAlertGlyph, Search as SearchGlyph } from 'lucide-react'
 import { useState, useMemo, useEffect } from 'react'
 import { Search, Map, Plus } from 'lucide-react'
@@ -81,6 +82,8 @@ export function ColonySummaryScreen({
   const [openedAt] = useState(() => Date.now())
   const [listData, setListData] = useState<ColonyListData | null>(null)
   const [dataError, setDataError] = useState(false)
+  const [assigning, setAssigning] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
     if (viewState !== 'normal') return
@@ -100,7 +103,7 @@ export function ColonySummaryScreen({
         if (!cancelled) setDataError(true)
       })
     return () => { cancelled = true }
-  }, [viewState])
+  }, [viewState, reloadKey])
 
   const apiaries = useMemo(() => listData?.apiaries ?? [], [listData])
   const fetchedAt = listData?.fetchedAt ?? '—'
@@ -209,6 +212,10 @@ export function ColonySummaryScreen({
           </div>
 
           {/* フィルターチップ + 並べ替え */}
+          <button type="button" className={styles.assignBtn} onClick={() => setAssigning(true)}>
+            養蜂場に割り当て
+          </button>
+
           <div className={styles.filterRow}>
             <div className={styles.filterChips}>
               <select className={styles.filterChip} aria-label="状態" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
@@ -296,6 +303,12 @@ export function ColonySummaryScreen({
           </>
         )}
       </main>
+      {assigning && (
+        <AssignApiarySheet
+          onClose={() => { setAssigning(false); setReloadKey(k => k + 1) }}
+          onAssigned={() => { setAssigning(false); setApiaryTab('all'); setReloadKey(k => k + 1) }}
+        />
+      )}
 
       <BottomNav activeTab={activeTab} onTabChange={onTabChange ?? (() => {})} />
     </div>

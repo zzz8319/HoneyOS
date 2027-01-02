@@ -212,6 +212,7 @@
         ? r.space_levels
         : (r.frame_details && r.count_mode === 'space' ? r.frame_details : {}),
       structure: r.structure || {},
+      temperature: r.structure && r.structure.temperature != null ? r.structure.temperature : null,
       queenPresent: r.queen_present != null ? r.queen_present : null,
       queenStatus: r.queen_status || null,
       beesTotal: r.bees_total != null ? r.bees_total : null,
@@ -242,6 +243,11 @@
       }));
   }
 
+  function packStructure(record) {
+    const structure = record.structure || {};
+    return record.temperature == null ? structure : { ...structure, temperature: record.temperature };
+  }
+
   async function saveInspRecord(record) {
     const session = await getSession();
     if (!session) throw new Error('ログインが必要です');
@@ -255,7 +261,7 @@
       count_mode: record.countMode || 'frame',
       space_count: record.spaceCount || null,
       space_levels: record.spaceLevels || {},
-      structure: record.structure || {},
+      structure: packStructure(record),
       queen_present: record.queenPresent != null ? record.queenPresent : null,
       queen_status: record.queenStatus || null,
       bees_total: record.beesTotal != null ? record.beesTotal : null,
@@ -277,7 +283,7 @@
       count_mode: record.countMode || 'frame',
       space_count: record.spaceCount || null,
       space_levels: record.spaceLevels || {},
-      structure: record.structure || {},
+      structure: packStructure(record),
       queen_present: record.queenPresent != null ? record.queenPresent : null,
       queen_status: record.queenStatus || null,
       bees_total: record.beesTotal != null ? record.beesTotal : null,
